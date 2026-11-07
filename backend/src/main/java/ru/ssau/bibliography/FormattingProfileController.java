@@ -1,5 +1,8 @@
 package ru.ssau.bibliography;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonUnwrapped;
 import com.fasterxml.jackson.databind.JsonNode;
 import java.time.LocalDate;
 import java.util.*;
@@ -28,8 +31,12 @@ public class FormattingProfileController {
         Arrays.stream(ReferenceField.values()).map(Enum::name).toList());
   }
 
+  public record Response(
+      @JsonProperty("source_type") @JsonInclude(JsonInclude.Include.ALWAYS) String sourceType,
+      @JsonUnwrapped Result formatting) {}
+
   @PostMapping({"/format-profile", "/format-profile/"})
-  public Result format(@RequestBody JsonNode body) {
+  public Response format(@RequestBody JsonNode body) {
     if (body == null || !body.isObject())
       throw new ApiProblem(400, "Ожидается объект с profile, fields и context");
     for (var it = body.fieldNames(); it.hasNext(); )
@@ -73,7 +80,8 @@ public class FormattingProfileController {
               text(context, "republicationNote"),
               pagination == null || pagination.isNull() ? null : pagination.asBoolean(),
               text(context, "accessNote"));
-      return formatter.format(fields, input);
+      var result = formatter.formatLegacySource(fields, input);
+      return new Response(result.source().source().sourceType(), result.formatting());
     } catch (IllegalArgumentException | java.time.DateTimeException e) {
       throw new ApiProblem(
           400, e.getMessage() == null ? "Некорректный запрос оформления" : e.getMessage());

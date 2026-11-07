@@ -32,6 +32,7 @@ import {
   type Errors,
   type SourceConfig,
   type Imported,
+  type Formatted,
 } from "./api";
 import styles from "./App.module.css";
 
@@ -175,7 +176,11 @@ function Editor({
   const active = useRef(0);
   const formRef = useRef<HTMLFormElement>(null);
   const textRef = useRef<HTMLTextAreaElement>(null);
-  const config: SourceConfig = schema.types[type];
+  const importedType = initial?.source_type;
+  const importedTemplate = initial?.template_type ?? importedType;
+  const config: SourceConfig = schema.types[
+    importedTemplate && type === importedType ? importedTemplate : type
+  ];
   useEffect(() => () => controller.current?.abort(), []);
   function invalidate() {
     active.current++;
@@ -231,7 +236,7 @@ function Editor({
     setMessage("");
     setResult("");
     try {
-      const data = await api<{ formatted: string }>(
+      const data = await api<Formatted>(
         "format",
         { source_type: type, fields: values },
         abort.signal,
@@ -293,6 +298,9 @@ function Editor({
                 setErrors({});
               }}
             >
+              {importedType === "book-chapter" && importedTemplate && (
+                <option value={importedType}>Глава книги (шаблон материала сборника)</option>
+              )}
               {Object.entries(schema.types).map(([id, t]) => (
                 <option key={id} value={id}>
                   {t.label}

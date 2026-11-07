@@ -26,7 +26,25 @@ public class MetadataImporter {
       Map<String, String> fields,
       String provider,
       String sourceUrl,
-      String identifier) {}
+      String identifier,
+      SourceEnvelope source) {
+    public Imported {
+      fields = Map.copyOf(fields);
+      Objects.requireNonNull(source, "source");
+    }
+
+    public Imported(String sourceType, Map<String, String> fields, String provider,
+        String sourceUrl, String identifier) {
+      this(sourceType, fields, provider, sourceUrl, identifier,
+          withOrigin(SourceAdapters.manual(sourceType, fields), provider, sourceUrl, identifier));
+    }
+  }
+
+  private static SourceEnvelope withOrigin(
+      SourceEnvelope source, String provider, String sourceUrl, String identifier) {
+    return new SourceEnvelope(source.source(), new SourceEnvelope.Origin(provider, sourceUrl, identifier),
+        source.diagnostics(), source.legacyRemainder());
+  }
 
   public Imported importReference(String identifier) {
     String value = identifier.strip();
@@ -85,12 +103,10 @@ public class MetadataImporter {
           422,
           "Тип этой публикации пока не поддерживается автоматическим импортом. Используйте ручную"
               + " форму.");
-    String sourceType =
-        kind.equals("journal-article")
-            ? "journal-article"
-            : Set.of("book-chapter", "proceedings-article").contains(kind)
-                ? "collection-article"
-                : "book";
+    String sourceType = switch (kind) {
+      case "monograph", "edited-book", "reference-book" -> "book";
+      default -> BibliographicSource.resolveType(kind);
+    };
     List<String> authors = new ArrayList<>();
     for (JsonNode author : array(message.path("author"))) {
       if (!author.isObject()) continue;
@@ -138,8 +154,17 @@ public class MetadataImporter {
         fields.put("doi", doi);
       }
     }
-    return new Imported(
-        sourceType, fields, "Crossref", "https://doi.org/" + encode(doi).replace("%2F", "/"), doi);
+    // Build the complete source before the legacy form view loses DOI or article-number.
+    Map<String, String> fullFields = new LinkedHashMap<>(fields);
+    fullFields.put("doi", doi);
+    if (sourceType.equals("journal-article")) {
+      String articleNumber = plain(message.path("article-number"));
+      if (!articleNumber.isEmpty()) fullFields.put("articleNumber", articleNumber);
+      if (plain(message.path("page")).isEmpty()) fullFields.remove("pages");
+    }
+    String sourceUrl = "https://doi.org/" + encode(doi).replace("%2F", "/");
+    var source = withOrigin(SourceAdapters.manual(sourceType, fullFields), "Crossref", sourceUrl, doi);
+    return new Imported(sourceType, fields, "Crossref", sourceUrl, doi, source);
   }
 
   private Imported openLibrary(String isbn) {

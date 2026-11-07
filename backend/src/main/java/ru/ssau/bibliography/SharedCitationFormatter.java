@@ -103,7 +103,51 @@ public final class SharedCitationFormatter {
     UNKNOWN
   }
 
+  public record SourceResult(SourceEnvelope source, Result formatting) {}
+
+  /** Legacy entry preserves shared-short-v1 output, including its original type aliases. */
   public Result format(Map<ReferenceField, String> input, Context context) {
+    return formatLegacySource(input, context).formatting();
+  }
+
+  /** Retains the classified source alongside the unchanged shared-short-v1 result. */
+  SourceResult formatLegacySource(Map<ReferenceField, String> input, Context context) {
+    Objects.requireNonNull(input, "Поля не переданы");
+    SourceEnvelope source = SourceAdapters.research(input);
+    Map<ReferenceField, String> view = new EnumMap<>(ReferenceField.class);
+    view.putAll(SourceAdapters.researchView(source).fields());
+    // Keep old unsupported aliases and page labels exactly as the legacy policy interpreted them.
+    for (ReferenceField key : List.of(DOCUMENT_TYPE, PAGE_MEANING)) {
+      if (input.get(key) != null) view.put(key, input.get(key));
+    }
+    return formatSource(source, context, view, false);
+  }
+
+  /** Full internal entry: unsupported extra fields remain available and are explicitly reported. */
+  public SourceResult formatSource(SourceEnvelope source, Context context) {
+    return formatSource(source, context, SourceAdapters.researchView(source).fields(), true);
+  }
+
+  private SourceResult formatSource(
+      SourceEnvelope source, Context context, Map<ReferenceField, String> view, boolean fullInput) {
+    Result result = formatLegacy(view, context);
+    if (fullInput) {
+      Map<String, String> issues = new LinkedHashMap<>(result.issues());
+      source.diagnostics().forEach(d -> issues.put(d.path(), d.message()));
+      SourceAdapters.researchView(source).unrepresented().forEach(name -> issues.put(
+          "fields." + name, "Реквизит сохранён, но не поддержан кратким профилем: " + name));
+      if (Set.of("thesis", "abstract").contains(source.source().sourceType() == null
+          ? "" : source.source().sourceType()))
+        issues.put(DOCUMENT_TYPE.name(),
+            "Реквизиты сохранены в источнике; правила краткого профиля для диссертации требуют уточнения");
+      result = new Result(result.formatterVersion(), result.profile(), result.profileLabel(),
+          issues.isEmpty() ? "FORMATTED" : "NEEDS_REVIEW", result.formatted(), issues,
+          result.warnings(), context);
+    }
+    return new SourceResult(source, result);
+  }
+
+  private Result formatLegacy(Map<ReferenceField, String> input, Context context) {
     Objects.requireNonNull(input, "Поля не переданы");
     Objects.requireNonNull(context, "Контекст не передан");
     EnumMap<ReferenceField, String> fields = new EnumMap<>(ReferenceField.class);
@@ -275,19 +319,16 @@ public final class SharedCitationFormatter {
   }
 
   private static Kind kind(String value) {
-    if (value == null) return Kind.UNKNOWN;
-    return switch (value.strip().toLowerCase(Locale.ROOT)) {
-      case "книга", "сетевая книга", "book" -> Kind.BOOK;
-      case "журнальная статья",
-              "сетевая журнальная статья",
-              "статья из журнала",
-              "journal-article" ->
-          Kind.JOURNAL;
-      case "материал сборника", "статья из сборника", "collection-article" -> Kind.COLLECTION;
-      case "сайт", "электронный ресурс", "сетевой ресурс", "website" -> Kind.WEBSITE;
-      case "нормативный документ", "нормативный акт", "закон", "regulation" -> Kind.REGULATION;
-      case "диссертация", "thesis" -> Kind.THESIS;
-      case "автореферат", "автореферат диссертации", "abstract" -> Kind.ABSTRACT;
+    String code = BibliographicSource.resolveLegacyProfileType(value);
+    if (code == null) return Kind.UNKNOWN;
+    return switch (code) {
+      case "book" -> Kind.BOOK;
+      case "journal-article" -> Kind.JOURNAL;
+      case "collection-article" -> Kind.COLLECTION;
+      case "internet-resource" -> Kind.WEBSITE;
+      case "regulation" -> Kind.REGULATION;
+      case "thesis" -> Kind.THESIS;
+      case "abstract" -> Kind.ABSTRACT;
       default -> Kind.UNKNOWN;
     };
   }

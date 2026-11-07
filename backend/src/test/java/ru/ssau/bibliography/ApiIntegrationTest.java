@@ -11,6 +11,7 @@ import java.net.URI;
 import java.util.Map;
 import org.junit.jupiter.api.*;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
@@ -62,6 +63,7 @@ class ApiIntegrationTest {
   void publicFormatAndFieldErrors() throws Exception {
     postJson("/api/format/", Map.of("source_type", "book", "fields", FormatterTest.book()))
         .andExpect(status().isOk())
+        .andExpect(jsonPath("$.source_type").value("book"))
         .andExpect(
             jsonPath("$.formatted")
                 .value("Иванов И. И., Петров П. П. Пример книги. — Москва : Наука, 2024."));
@@ -171,6 +173,32 @@ class ApiIntegrationTest {
         .andExpect(jsonPath("$.errors").isEmpty())
         .andExpect(jsonPath("$.provider").value("Crossref"));
     verify(client).get(URI.create("https://api.crossref.org/works/10.1234%2Ftest"));
+  }
+
+  @ParameterizedTest
+  @CsvSource({"book-chapter, book-chapter", "proceedings-article, collection-article"})
+  void crossrefTypeRoundTripsThroughExistingCollectionTemplate(String providerType, String code)
+      throws Exception {
+    when(client.get(any())).thenReturn(mapper.readTree("""
+        {"message":{"type":"%s","title":["Глава"],"container-title":["Сборник"],
+        "author":[{"family":"Иванов","given":"Иван"}],"publisher":"Наука",
+        "publisher-location":"Самара","issued":{"date-parts":[[2024]]},"page":"10-12"}}
+        """.formatted(providerType)));
+    var response = postJson("/api/import/", Map.of("identifier", "10.1234/test"))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.source_type").value(code))
+        .andExpect(jsonPath("$.template_type").value("collection-article"))
+        .andExpect(jsonPath("$.fields.collection").value("Сборник"))
+        .andExpect(jsonPath("$.formatted").isString())
+        .andExpect(jsonPath("$.errors").isEmpty())
+        .andReturn().getResponse();
+    var imported = mapper.readTree(response.getContentAsByteArray());
+    for (String inputType : java.util.Set.of("collection-article", "book-chapter")) {
+      postJson("/api/format/", Map.of("source_type", inputType, "fields", imported.get("fields")))
+          .andExpect(status().isOk())
+          .andExpect(jsonPath("$.source_type").value(inputType))
+          .andExpect(jsonPath("$.formatted").value(imported.path("formatted").asText()));
+    }
   }
 
   @Test

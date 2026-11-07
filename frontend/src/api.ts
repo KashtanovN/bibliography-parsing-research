@@ -1,3 +1,5 @@
+import type { SourceType } from "./source";
+
 export type Field = {
   name: string;
   label: string;
@@ -16,7 +18,8 @@ export type Schema = {
 export type Values = Record<string, string>;
 export type Errors = Record<string, string>;
 export type Imported = {
-  source_type: string;
+  source_type: SourceType | null;
+  template_type?: string;
   fields: Values;
   provider: string;
   source_url: string;
@@ -25,6 +28,7 @@ export type Imported = {
   errors: Errors;
   warnings: string[];
 };
+export type Formatted = { source_type: SourceType | null; formatted: string };
 export class ApiError extends Error {
   constructor(
     message: string,

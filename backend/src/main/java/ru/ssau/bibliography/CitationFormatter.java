@@ -217,6 +217,22 @@ public class CitationFormatter {
     return clean;
   }
 
+  public record SourceResult(SourceEnvelope source, String formatted) {}
+
+  /** Retains the complete source; the manual configuration sees only its compatible view. */
+  public SourceResult formatSource(JsonNode config, SourceEnvelope source) {
+    var view = com.fasterxml.jackson.databind.node.JsonNodeFactory.instance.objectNode();
+    SourceAdapters.manualView(source.source(), config).forEach(view::put);
+    return new SourceResult(source, format(config, view));
+  }
+
+  /** Legacy import presentation can contain pages=article-number. It is not the source model. */
+  public SourceResult formatImported(JsonNode config, MetadataImporter.Imported imported) {
+    var view = com.fasterxml.jackson.databind.node.JsonNodeFactory.instance.objectNode();
+    SourceAdapters.importView(imported, config).forEach(view::put);
+    return new SourceResult(imported.source(), format(config, view));
+  }
+
   public String format(JsonNode config, JsonNode values) {
     var clean = cleanValues(config, values);
     List<String> blocks = new ArrayList<>();
