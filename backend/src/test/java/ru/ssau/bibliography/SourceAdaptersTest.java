@@ -220,7 +220,7 @@ class SourceAdaptersTest {
         .isEqualTo(imported.fields());
     var response = controller(new MetadataImporter(client, "")).importReference(
         JSON.readTree("{\"identifier\":\"10.1000/book\"}"));
-    assertThat(response).containsOnlyKeys("source_type", "template_type", "fields", "provider", "source_url",
+    assertThat(response).containsOnlyKeys("title", "source_type", "template_type", "fields", "provider", "source_url",
         "identifier", "standard", "version", "formatted", "errors", "warnings");
     assertThat(response.get("fields")).isEqualTo(imported.fields());
   }

@@ -6,6 +6,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 import com.fasterxml.jackson.databind.*;
+import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import java.net.URI;
 import java.util.Map;
@@ -70,6 +71,66 @@ class ApiIntegrationTest {
     postJson("/api/format/", Map.of("source_type", "book", "fields", Map.of()))
         .andExpect(status().isBadRequest())
         .andExpect(jsonPath("$.fields.title").exists());
+  }
+
+  @ParameterizedTest
+  @ValueSource(strings = {"/api/format", "/api/format/"})
+  void manualResponseExposesWorkTitleTypeAndWholeCitation(String path) throws Exception {
+    var fields = Map.of("authors", "Иванов И.И.", "title", "  Пример  статьи  ",
+        "journal", "Вестник", "year", "2024", "volume", "12", "issue", "3", "pages", "S12–S18");
+    var response = postJson(path, Map.of("source_type", "journal-article", "fields", fields))
+        .andExpect(status().isOk()).andReturn().getResponse();
+    assertThat(mapper.readTree(response.getContentAsByteArray())).isEqualTo(mapper.valueToTree(Map.of(
+        "title", "  Пример  статьи  ", "source_type", "journal-article",
+        "formatted", "Иванов И. И. Пример статьи // Вестник. — 2024. — Т. 12, № 3. — С. S12–S18.",
+        "standard", "gost-7-0-5-2008", "version", "1.0.0")));
+
+    var incomplete = FormatterTest.book();
+    incomplete.remove("title");
+    postJson(path, Map.of("source_type", "book", "fields", incomplete))
+        .andExpect(status().isBadRequest())
+        .andExpect(content().json("""
+            {"fields":{"title":"Заполните обязательное поле"}}
+            """, org.springframework.test.json.JsonCompareMode.STRICT));
+    incomplete.putNull("title");
+    postJson(path, Map.of("source_type", "book", "fields", incomplete))
+        .andExpect(status().isBadRequest())
+        .andExpect(content().json("""
+            {"fields":{"title":"Введите текстовое значение"}}
+            """, org.springframework.test.json.JsonCompareMode.STRICT));
+  }
+
+  @ParameterizedTest
+  @ValueSource(strings = {"/api/format", "/api/format/"})
+  void manualTitleIsIndependentOfFormattingTemplateAndMayBeNull(String path) throws Exception {
+    var schema = FormatterTest.SCHEMA.deepCopy();
+    var config = schema.path("types").path("book");
+    for (var field : config.path("fields")) {
+      if (field.path("name").asText().equals("title")) ((ObjectNode) field).put("required", false);
+    }
+    ((ArrayNode) config.path("parts").get(0).path("fields")).remove(1);
+    standards.load(schema, false);
+    var fields = FormatterTest.book();
+    String expected = "Иванов И. И., Петров П. П. — Москва : Наука, 2024.";
+    postJson(path, Map.of("source_type", "book", "fields", fields))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.title").value("Пример книги"))
+        .andExpect(jsonPath("$.source_type").value("book"))
+        .andExpect(jsonPath("$.formatted").value(expected));
+
+    fields.remove("title");
+    postJson(path, Map.of("source_type", "book", "fields", fields))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.title").hasJsonPath())
+        .andExpect(jsonPath("$.title").value(org.hamcrest.Matchers.nullValue()))
+        .andExpect(jsonPath("$.source_type").value("book"))
+        .andExpect(jsonPath("$.formatted").value(expected));
+    fields.put("title", "\u00a0\u202f");
+    postJson(path, Map.of("source_type", "book", "fields", fields))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.title").hasJsonPath())
+        .andExpect(jsonPath("$.title").value(org.hamcrest.Matchers.nullValue()))
+        .andExpect(jsonPath("$.formatted").value(expected));
   }
 
   @Test
@@ -157,6 +218,7 @@ class ApiIntegrationTest {
         .andExpect(status().isOk())
         .andReturn().getResponse().getContentAsByteArray());
     assertThat(manuallyFormatted).isEqualTo(mapper.valueToTree(Map.of(
+        "title", "Книга",
         "source_type", "book", "standard", "gost-7-0-5-2008", "version", "2.0-test",
         "formatted", "Тест: Иванов И. Книга. — Самара : Наука, 2024.")));
     postJson("/api/format-profile", Map.of("profile", "gost-7-0-5-2008",
@@ -232,6 +294,131 @@ class ApiIntegrationTest {
         .andExpect(jsonPath("$.errors").isEmpty())
         .andExpect(jsonPath("$.provider").value("Crossref"));
     verify(client).get(URI.create("https://api.crossref.org/works/10.1234%2Ftest"));
+  }
+
+  @ParameterizedTest
+  @ValueSource(strings = {"/api/import", "/api/import/"})
+  void doiResponseExposesWorkTitleTypeAndCitationWithoutChangingLegacyFields(String path) throws Exception {
+    when(client.get(any())).thenReturn(mapper.readTree("""
+        {"message":{"type":"journal-article","title":["A <i>test</i>"],
+        "author":[{"family":"Ivanov","given":"Ivan Ivanovich"}],"container-title":["Journal"],
+        "published":{"date-parts":[[2024]]},"volume":"5","issue":"2","page":"S1–S4"}}
+        """));
+    postJson(path, Map.of("identifier", "10.1234/test"))
+        .andExpect(status().isOk())
+        .andExpect(content().json("""
+            {"title":"A test","source_type":"journal-article","template_type":"journal-article",
+            "fields":{"title":"A test","authors":"Ivanov I. I.","journal":"Journal",
+            "year":"2024","volume":"5","issue":"2","pages":"S1–S4","doi":"10.1234/test"},
+            "provider":"Crossref","source_url":"https://doi.org/10.1234/test","identifier":"10.1234/test",
+            "standard":"gost-7-0-5-2008","version":"1.0.0",
+            "formatted":"Ivanov I. I. A test // Journal. — 2024. — Т. 5, № 2. — С. S1–S4. — DOI 10.1234/test.",
+            "errors":{},"warnings":["Проверьте импортированные сведения по первоисточнику."]}
+            """, org.springframework.test.json.JsonCompareMode.STRICT));
+
+    when(client.get(any())).thenReturn(mapper.readTree("""
+        {"message":{"type":"book-chapter","title":["Глава"],"container-title":["Сборник"],
+        "author":[{"family":"Иванов","given":"Иван"}],"publisher":"Наука",
+        "publisher-location":"Самара","issued":{"date-parts":[[2024]]},"page":"10-12"}}
+        """));
+    postJson(path, Map.of("identifier", "10.1234/chapter"))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.title").value("Глава"))
+        .andExpect(jsonPath("$.source_type").value("book-chapter"))
+        .andExpect(jsonPath("$.template_type").value("collection-article"))
+        .andExpect(jsonPath("$.fields.collection").value("Сборник"))
+        .andExpect(jsonPath("$.formatted").value(
+            "Иванов И. Глава // Сборник. — Самара : Наука, 2024. — С. 10-12. — DOI 10.1234/chapter."))
+        .andExpect(jsonPath("$.errors").isEmpty());
+  }
+
+  @ParameterizedTest
+  @ValueSource(strings = {"/api/import", "/api/import/"})
+  void importReviewKeepsTitleEvenWithoutFormatAndNeverUsesContainerAsTitle(String path) throws Exception {
+    when(client.get(any())).thenReturn(mapper.readTree("""
+        {"message":{"type":"journal-article","title":["Title"],"container-title":["Journal"]}}
+        """));
+    postJson(path, Map.of("identifier", "10.1234/test"))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.title").value("Title"))
+        .andExpect(jsonPath("$.source_type").value("journal-article"))
+        .andExpect(jsonPath("$.formatted").hasJsonPath())
+        .andExpect(jsonPath("$.formatted").value(org.hamcrest.Matchers.nullValue()))
+        .andExpect(jsonPath("$.errors.volume").value("Заполните обязательное поле"))
+        .andExpect(jsonPath("$.warnings.length()").value(2));
+    when(client.get(any())).thenReturn(mapper.readTree("""
+        {"message":{"type":"journal-article","container-title":["Journal"]}}
+        """));
+    postJson(path, Map.of("identifier", "10.1234/test"))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.title").hasJsonPath())
+        .andExpect(jsonPath("$.title").value(org.hamcrest.Matchers.nullValue()))
+        .andExpect(jsonPath("$.source_type").value("journal-article"))
+        .andExpect(jsonPath("$.formatted").hasJsonPath())
+        .andExpect(jsonPath("$.formatted").value(org.hamcrest.Matchers.nullValue()))
+        .andExpect(jsonPath("$.fields.title").value(""))
+        .andExpect(jsonPath("$.fields.journal").value("Journal"))
+        .andExpect(jsonPath("$.errors.title").value("Заполните обязательное поле"));
+
+    var schema = FormatterTest.SCHEMA.deepCopy();
+    ((ObjectNode) schema.path("types")).remove("journal-article");
+    standards.load(schema, false);
+    when(client.get(any())).thenReturn(mapper.readTree("""
+        {"message":{"type":"journal-article","title":["Title"]}}
+        """));
+    postJson(path, Map.of("identifier", "10.1234/test"))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.title").value("Title"))
+        .andExpect(jsonPath("$.source_type").value("journal-article"))
+        .andExpect(jsonPath("$.formatted").hasJsonPath())
+        .andExpect(jsonPath("$.formatted").value(org.hamcrest.Matchers.nullValue()))
+        .andExpect(jsonPath("$.fields").isEmpty())
+        .andExpect(jsonPath("$.errors.source_type").value("Выберите существующий тип источника"));
+  }
+
+  @ParameterizedTest
+  @ValueSource(strings = {"/api/import", "/api/import/"})
+  void isbnResponseExposesTitleForCompleteAndIncompleteProviderRecords(String path) throws Exception {
+    var provider = (ObjectNode) mapper.readTree("""
+        {"ISBN:9780140328721":{"title":"Fantastic Mr. Fox","authors":[{"name":"Roald Dahl"}],
+        "publish_date":"October 1, 1988","publishers":[{"name":"Puffin"}],
+        "publish_places":[{"name":"London"}],"number_of_pages":96}}
+        """);
+    when(client.get(any())).thenReturn(provider);
+    postJson(path, Map.of("identifier", "9780140328721"))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.title").value("Fantastic Mr. Fox"))
+        .andExpect(jsonPath("$.source_type").value("book"))
+        .andExpect(jsonPath("$.formatted").value(
+            "Roald Dahl Fantastic Mr. Fox. — London : Puffin, 1988. — 96 с. — ISBN 9780140328721."))
+        .andExpect(jsonPath("$.provider").value("Open Library"))
+        .andExpect(jsonPath("$.source_url").value("https://openlibrary.org/isbn/9780140328721"))
+        .andExpect(jsonPath("$.identifier").value("9780140328721"))
+        .andExpect(jsonPath("$.errors").isEmpty());
+    var record = (ObjectNode) provider.get("ISBN:9780140328721");
+    record.remove("publish_places");
+    postJson(path, Map.of("identifier", "9780140328721"))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.title").value("Fantastic Mr. Fox"))
+        .andExpect(jsonPath("$.source_type").value("book"))
+        .andExpect(jsonPath("$.formatted").hasJsonPath())
+        .andExpect(jsonPath("$.formatted").value(org.hamcrest.Matchers.nullValue()))
+        .andExpect(jsonPath("$.errors.city").value("Заполните обязательное поле"));
+    record.putNull("title");
+    postJson(path, Map.of("identifier", "9780140328721"))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.title").hasJsonPath())
+        .andExpect(jsonPath("$.title").value(org.hamcrest.Matchers.nullValue()))
+        .andExpect(jsonPath("$.source_type").value("book"))
+        .andExpect(jsonPath("$.formatted").hasJsonPath())
+        .andExpect(jsonPath("$.formatted").value(org.hamcrest.Matchers.nullValue()))
+        .andExpect(jsonPath("$.errors.title").value("Заполните обязательное поле"));
+    when(client.get(any())).thenReturn(mapper.createObjectNode());
+    postJson(path, Map.of("identifier", "9780140328721"))
+        .andExpect(status().isNotFound())
+        .andExpect(content().json("""
+            {"detail":"Не удалось найти источник. Проверьте идентификатор."}
+            """, org.springframework.test.json.JsonCompareMode.STRICT));
   }
 
   @ParameterizedTest

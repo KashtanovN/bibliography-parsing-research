@@ -147,6 +147,7 @@ class FormattingProfileControllerTest {
     var expected = formatter.format(fields, expectedContext);
     assertThat(expected.status()).isEqualTo(expectedStatus);
     var expectedJson = (ObjectNode) json.valueToTree(expected);
+    expectedJson.put("title", "Пример");
     expectedJson.put("source_type", sourceType);
     var response = mvc.perform(post("/api/format-profile/")
             .contentType(MediaType.APPLICATION_JSON)
@@ -154,6 +155,99 @@ class FormattingProfileControllerTest {
         .andExpect(status().isOk())
         .andReturn().getResponse();
     assertThat(json.readTree(response.getContentAsByteArray())).isEqualTo(expectedJson);
+  }
+
+  @ParameterizedTest
+  @CsvSource({"/api/format-profile, GOST705", "/api/format-profile/, GOST705",
+      "/api/format-profile, GOST108", "/api/format-profile/, GOST108"})
+  void returnsIndependentTitleTypeAndCitationForBothProfiles(String path, String profile) throws Exception {
+    var fields = new EnumMap<ReferenceField, String>(ReferenceField.class);
+    fields.put(TITLE, "  Название  статьи  ");
+    fields.put(CONTAINER_TITLE, "Название журнала");
+    fields.put(DOCUMENT_TYPE, "Журнальная статья");
+    fields.put(YEAR, "2024");
+    var context = Map.of("url", "https://example.test/article", "accessDate", "2026-10-27");
+    var expectedContext = new Context(Profile.parse(profile), "https://example.test/article",
+        LocalDate.of(2026, 10, 27));
+    String expectedCitation = "Название статьи // Название журнала. — 2024."
+        + (profile.equals("GOST108") ? " — URL: https://example.test/article (дата обращения: 27.10.2026)." : "");
+    var expected = (ObjectNode) json.valueToTree(formatter.format(fields, expectedContext));
+    expected.put("title", "  Название  статьи  ");
+    expected.put("source_type", "journal-article");
+    var result = mvc.perform(post(path).contentType(MediaType.APPLICATION_JSON)
+            .content(json.writeValueAsBytes(Map.of("profile", profile, "fields", fields, "context", context))))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.title").value("  Название  статьи  "))
+        .andExpect(jsonPath("$.source_type").value("journal-article"))
+        .andExpect(jsonPath("$.formatted").value(expectedCitation))
+        .andExpect(jsonPath("$.status").value("FORMATTED"))
+        .andReturn().getResponse();
+    assertThat(json.readTree(result.getContentAsByteArray())).isEqualTo(expected);
+
+    for (String documentType : List.of("Раздел книги", "Неизвестный источник")) {
+      fields.put(DOCUMENT_TYPE, documentType);
+      fields.put(TITLE, "Глава книги");
+      fields.put(CONTAINER_TITLE, "Сборник");
+      String sourceType = documentType.equals("Раздел книги") ? "book-chapter" : null;
+      var draft = formatter.format(fields, expectedContext);
+      var expectedDraft = (ObjectNode) json.valueToTree(draft);
+      expectedDraft.put("title", "Глава книги");
+      expectedDraft.put("source_type", sourceType);
+      var review = mvc.perform(post(path).contentType(MediaType.APPLICATION_JSON)
+              .content(json.writeValueAsBytes(Map.of("profile", profile, "fields", fields, "context", context))))
+          .andExpect(status().isOk())
+          .andExpect(jsonPath("$.title").value("Глава книги"))
+          .andExpect(jsonPath("$.source_type").hasJsonPath())
+          .andExpect(jsonPath("$.source_type").value(org.hamcrest.Matchers.is(sourceType)))
+          .andExpect(jsonPath("$.status").value("NEEDS_REVIEW"))
+          .andExpect(jsonPath("$.issues.DOCUMENT_TYPE").exists())
+          .andExpect(jsonPath("$.formatted").value(draft.formatted()))
+          .andReturn().getResponse();
+      assertThat(json.readTree(review.getContentAsByteArray())).isEqualTo(expectedDraft);
+    }
+  }
+
+  @ParameterizedTest
+  @CsvSource({"/api/format-profile, GOST705", "/api/format-profile/, GOST705",
+      "/api/format-profile, GOST108", "/api/format-profile/, GOST108"})
+  void incompleteProfilesReturnExplicitNullTitleWithoutSubstitutingContainerOrHostingResource(
+      String path, String profile) throws Exception {
+    var fields = json.createObjectNode().put("DOCUMENT_TYPE", "Журнальная статья")
+        .put("CONTAINER_TITLE", "Название журнала").put("YEAR", "2024");
+    var context = Map.of("hostingResource", "Сайт библиотеки");
+    for (var inputTitle : List.of(json.getNodeFactory().missingNode(), json.getNodeFactory().nullNode(),
+        json.getNodeFactory().textNode(""), json.getNodeFactory().textNode("\u00a0\u202f"))) {
+      if (inputTitle.isMissingNode()) fields.remove("TITLE");
+      else fields.set("TITLE", inputTitle);
+      var expectedFields = new EnumMap<ReferenceField, String>(ReferenceField.class);
+      fields.fields().forEachRemaining(field -> {
+        if (field.getValue().isTextual()) expectedFields.put(ReferenceField.valueOf(field.getKey()),
+            field.getValue().asText());
+      });
+      var expectedContext = new Context(Profile.parse(profile), "", null, "Сайт библиотеки", "", null, "");
+      var expected = formatter.format(expectedFields, expectedContext);
+      var expectedJson = (ObjectNode) json.valueToTree(expected);
+      expectedJson.putNull("title");
+      expectedJson.put("source_type", "journal-article");
+      var review = mvc.perform(post(path).contentType(MediaType.APPLICATION_JSON)
+              .content(json.writeValueAsBytes(Map.of("profile", profile, "fields", fields, "context", context))))
+          .andExpect(status().isOk())
+          .andExpect(jsonPath("$.title").hasJsonPath())
+          .andExpect(jsonPath("$.title").value(org.hamcrest.Matchers.nullValue()))
+          .andExpect(jsonPath("$.source_type").value("journal-article"))
+          .andExpect(jsonPath("$.formatted").value(expected.formatted()))
+          .andExpect(jsonPath("$.status").value("NEEDS_REVIEW"))
+          .andExpect(jsonPath("$.issues.TITLE").exists())
+          .andReturn().getResponse();
+      assertThat(json.readTree(review.getContentAsByteArray())).isEqualTo(expectedJson);
+    }
+    fields.put("TITLE", 42);
+    mvc.perform(post(path).contentType(MediaType.APPLICATION_JSON)
+            .content(json.writeValueAsBytes(Map.of("profile", profile, "fields", fields, "context", context))))
+        .andExpect(status().isBadRequest())
+        .andExpect(content().json("""
+            {"detail":"Реквизиты должны быть строками или null"}
+            """, org.springframework.test.json.JsonCompareMode.STRICT));
   }
 
   @Test

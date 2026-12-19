@@ -37,7 +37,9 @@ public class FormattingProfileController {
         Arrays.stream(ReferenceField.values()).map(Enum::name).toList());
   }
 
+  /** HTTP projection of the work title, canonical type and existing formatter result. */
   public record Response(
+      @JsonProperty("title") @JsonInclude(JsonInclude.Include.ALWAYS) String title,
       @JsonProperty("source_type") @JsonInclude(JsonInclude.Include.ALWAYS) String sourceType,
       @JsonUnwrapped Result formatting) {}
 
@@ -87,7 +89,8 @@ public class FormattingProfileController {
               pagination == null || pagination.isNull() ? null : pagination.asBoolean(),
               text(context, "accessNote"));
       var result = formatting.formatLegacyProfile(fields, input);
-      return new Response(result.source().source().sourceType(), result.formatting());
+      var source = result.source().source();
+      return new Response(SourceAdapters.responseTitle(source), source.sourceType(), result.formatting());
     } catch (IllegalArgumentException | java.time.DateTimeException e) {
       throw new ApiProblem(
           400, e.getMessage() == null ? "Некорректный запрос оформления" : e.getMessage());

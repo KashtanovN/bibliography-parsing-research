@@ -60,15 +60,13 @@ public class CitationController {
     var source = SourceAdapters.manual(kind, fields, config);
     var result = formatting.format(source, rules, formatting.currentContext());
     if (!result.issues().isEmpty()) throw ApiProblem.fields(result.issues());
-    return Map.of(
-        "source_type",
-        source.source().sourceType(),
-        "formatted",
-        result.formatted(),
-        "standard",
-        standard.key,
-        "version",
-        standard.version);
+    Map<String, Object> response = new LinkedHashMap<>();
+    response.put("title", SourceAdapters.responseTitle(source.source()));
+    response.put("source_type", source.source().sourceType());
+    response.put("formatted", result.formatted());
+    response.put("standard", standard.key);
+    response.put("version", standard.version);
+    return response;
   }
 
   @PostMapping({"/import/", "/import"})
@@ -83,7 +81,8 @@ public class CitationController {
     // The complete source drives the view; legacy-only empty keys/article-number remain compatible.
     Map<String, String> fields = config == null ? Map.of() : SourceAdapters.importView(imported, config);
     Map<String, Object> result = new LinkedHashMap<>();
-    result.put("source_type", imported.source().source().sourceType());
+    result.put("title", SourceAdapters.responseTitle(imported.source().source()));
+    result.put("source_type", type);
     result.put("template_type", templateType);
     result.put("fields", fields);
     result.put("provider", imported.provider());

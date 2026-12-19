@@ -91,7 +91,11 @@ fields retain their separate roles, including validation of required pages. This
 presentation is derived from the full source by the configured formatter, while the import
 response also restores the existing empty field keys. The canonical model keeps the article number
 and pages separate. The new internal shared source entry reports articleNumber as unsupported and
-never silently treats it as pages. No `source` property or new route has been added to the API.
+never silently treats it as pages. The three HTTP formatting responses also expose the
+work title (`title`), canonical type (`source_type`) and formatted text (`formatted`) as
+independent members. The title is read directly from the complete source, including when
+public form fields or the formatter do not expose it. An absent or whitespace-only title
+yields JSON `null`. No `source` property or new route has been added to the API.
 
 ## Context and research isolation
 

@@ -128,6 +128,12 @@ public final class SourceAdapters {
     return new ResearchView(fields, unrepresented);
   }
 
+  /** The work's title for HTTP responses, independently of its container or formatted text. */
+  static String responseTitle(BibliographicSource source) {
+    String title = source.fields().get("title");
+    return title == null || title.matches("(?U)\\s*") ? null : title;
+  }
+
   /** Only this view is filtered by UI schema; it must never overwrite the full source. */
   public static Map<String, String> manualView(BibliographicSource source, JsonNode config) {
     Map<String, String> result = new LinkedHashMap<>();
