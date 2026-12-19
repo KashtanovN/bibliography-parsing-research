@@ -6,6 +6,7 @@ import com.fasterxml.jackson.annotation.JsonUnwrapped;
 import com.fasterxml.jackson.databind.JsonNode;
 import java.time.LocalDate;
 import java.util.*;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import ru.ssau.bibliography.SharedCitationFormatter.*;
 import ru.ssau.bibliography.research.ReferenceField;
@@ -14,10 +15,15 @@ import ru.ssau.bibliography.research.ReferenceField;
 @RestController
 @RequestMapping("/api")
 public class FormattingProfileController {
-  private final SharedCitationFormatter formatter;
+  private final CitationFormattingService formatting;
+
+  @Autowired
+  public FormattingProfileController(CitationFormattingService formatting) {
+    this.formatting = formatting;
+  }
 
   public FormattingProfileController(SharedCitationFormatter formatter) {
-    this.formatter = formatter;
+    this(new CitationFormattingService(formatter.clock(), new CitationFormatter(formatter.clock()), formatter));
   }
 
   @GetMapping({"/formatting-profiles", "/formatting-profiles/"})
@@ -80,7 +86,7 @@ public class FormattingProfileController {
               text(context, "republicationNote"),
               pagination == null || pagination.isNull() ? null : pagination.asBoolean(),
               text(context, "accessNote"));
-      var result = formatter.formatLegacySource(fields, input);
+      var result = formatting.formatLegacyProfile(fields, input);
       return new Response(result.source().source().sourceType(), result.formatting());
     } catch (IllegalArgumentException | java.time.DateTimeException e) {
       throw new ApiProblem(

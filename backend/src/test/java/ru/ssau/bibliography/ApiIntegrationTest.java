@@ -133,6 +133,65 @@ class ApiIntegrationTest {
   }
 
   @Test
+  void configuredRuleVersionIsSharedByManualAndImportWithoutChangingShortProfile() throws Exception {
+    var schema = (ObjectNode) FormatterTest.SCHEMA.deepCopy();
+    schema.put("version", "2.0-test");
+    ((ObjectNode) schema.path("types").path("book").path("parts").get(0)).put("prefix", "Тест: ");
+    standards.load(schema, false);
+    mvc.perform(get("/api/schema"))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.version").value("2.0-test"));
+    when(client.get(any())).thenReturn(mapper.readTree("""
+        {"message":{"type":"book","title":["Книга"],"author":[{"family":"Иванов","given":"Иван"}],
+        "publisher":"Наука","publisher-location":"Самара","published":{"date-parts":[[2024]]}}}
+        """));
+    var imported = mapper.readTree(postJson("/api/import", Map.of("identifier", "10.1234/book"))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.standard").value("gost-7-0-5-2008"))
+        .andExpect(jsonPath("$.version").value("2.0-test"))
+        .andExpect(jsonPath("$.formatted").value("Тест: Иванов И. Книга. — Самара : Наука, 2024."))
+        .andExpect(jsonPath("$.errors").isEmpty())
+        .andReturn().getResponse().getContentAsByteArray());
+    var manuallyFormatted = mapper.readTree(postJson("/api/format", Map.of(
+        "source_type", "book", "fields", imported.get("fields")))
+        .andExpect(status().isOk())
+        .andReturn().getResponse().getContentAsByteArray());
+    assertThat(manuallyFormatted).isEqualTo(mapper.valueToTree(Map.of(
+        "source_type", "book", "standard", "gost-7-0-5-2008", "version", "2.0-test",
+        "formatted", "Тест: Иванов И. Книга. — Самара : Наука, 2024.")));
+    postJson("/api/format-profile", Map.of("profile", "gost-7-0-5-2008",
+        "fields", Map.of("DOCUMENT_TYPE", "Книга", "AUTHORS", "Иванов И.", "TITLE", "Книга",
+            "CITY", "Самара", "PUBLISHER", "Наука", "YEAR", "2024"), "context", Map.of()))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.formatterVersion").value("shared-short-v1"))
+        .andExpect(jsonPath("$.profile").value("gost-7-0-5-2008"))
+        .andExpect(jsonPath("$.status").value("FORMATTED"))
+        .andExpect(jsonPath("$.formatted").value("Иванов, И. Книга. — Самара : Наука, 2024."));
+  }
+
+  @Test
+  void missingConfiguredTemplateReturnsFieldErrorOrImportReview() throws Exception {
+    var schema = FormatterTest.SCHEMA.deepCopy();
+    ((ObjectNode) schema.path("types")).remove("book");
+    standards.load(schema, false);
+    postJson("/api/format/", Map.of("source_type", "book", "fields", FormatterTest.book()))
+        .andExpect(status().isBadRequest())
+        .andExpect(jsonPath("$.source_type").value("Выберите существующий тип источника"));
+    when(client.get(any())).thenReturn(mapper.readTree("""
+        {"message":{"type":"book","title":["Книга"]}}
+        """));
+    postJson("/api/import/", Map.of("identifier", "10.1234/book"))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.source_type").value("book"))
+        .andExpect(jsonPath("$.template_type").value("book"))
+        .andExpect(jsonPath("$.fields").isEmpty())
+        .andExpect(jsonPath("$.formatted").hasJsonPath())
+        .andExpect(jsonPath("$.formatted").isEmpty())
+        .andExpect(jsonPath("$.errors.source_type").value("Выберите существующий тип источника"))
+        .andExpect(jsonPath("$.warnings.length()").value(2));
+  }
+
+  @Test
   void startupKeepsReviewedRules() {
     var schema = FormatterTest.SCHEMA.deepCopy();
     ((ObjectNode) schema).put("label", "Проверенный профиль");
@@ -173,6 +232,90 @@ class ApiIntegrationTest {
         .andExpect(jsonPath("$.errors").isEmpty())
         .andExpect(jsonPath("$.provider").value("Crossref"));
     verify(client).get(URI.create("https://api.crossref.org/works/10.1234%2Ftest"));
+  }
+
+  @ParameterizedTest
+  @CsvSource({"'', e01234", "11-19, 11-19"})
+  void importedArticleNumbersKeepHistoricalPresentationAndManualRoundTrip(String page,
+      String presentedPages) throws Exception {
+    when(client.get(any())).thenReturn(mapper.readTree("""
+        {"message":{"type":"journal-article","title":["Статья"],"author":[{"family":"Иванов","given":"Иван"}],
+        "container-title":["Журнал"],"year":"2024","published":{"date-parts":[[2024]]},"volume":"5",
+        "issue":"2","article-number":"e01234","page":"%s"}}
+        """.formatted(page)));
+    String expected = "Иванов И. Статья // Журнал. — 2024. — Т. 5, № 2. — С. "
+        + presentedPages + ". — DOI 10.1234/article.";
+    var imported = mapper.readTree(postJson("/api/import/", Map.of("identifier", "10.1234/article"))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.source_type").value("journal-article"))
+        .andExpect(jsonPath("$.template_type").value("journal-article"))
+        .andExpect(jsonPath("$.fields.pages").value(presentedPages))
+        .andExpect(jsonPath("$.fields.articleNumber").doesNotHaveJsonPath())
+        .andExpect(jsonPath("$.standard").value("gost-7-0-5-2008"))
+        .andExpect(jsonPath("$.version").value("1.0.0"))
+        .andExpect(jsonPath("$.formatted").value(expected))
+        .andExpect(jsonPath("$.errors").isEmpty())
+        .andExpect(jsonPath("$.warnings.length()").value(1))
+        .andReturn().getResponse().getContentAsByteArray());
+    postJson("/api/format/", Map.of("source_type", "journal-article", "fields", imported.get("fields")))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.formatted").value(expected));
+  }
+
+  @ParameterizedTest
+  @CsvSource({"true, ''", "false, ''", "true, 11-19", "false, 11-19"})
+  void explicitArticleNumberAndPagesRoundTripSeparatelyWithCustomSchema(boolean pagesRequired,
+      String page) throws Exception {
+    standards.load(CitationFormattingServiceTest.schemaWithArticleNumber(pagesRequired), false);
+    var fields = mapper.createObjectNode().put("authors", "Иванов И.").put("title", "Статья")
+        .put("journal", "Журнал").put("year", "2024").put("volume", "5").put("issue", "2")
+        .put("doi", "10.1234/article").put("articleNumber", "e01234");
+    if (!page.isEmpty()) fields.put("pages", page);
+    boolean missingRequiredPages = pagesRequired && page.isEmpty();
+    String expected = "Иванов И. Статья // Журнал. — 2024. — Т. 5, № 2."
+        + (page.isEmpty() ? "" : " — С. " + page + ".") + " — DOI 10.1234/article. — Ст. e01234.";
+    var manuallyFormatted = postJson("/api/format/", Map.of("source_type", "journal-article", "fields", fields));
+    if (missingRequiredPages) {
+      manuallyFormatted.andExpect(status().isBadRequest())
+          .andExpect(jsonPath("$.fields.pages").value("Заполните обязательное поле"));
+    } else {
+      manuallyFormatted.andExpect(status().isOk())
+          .andExpect(jsonPath("$.version").value("2.1-number-test"))
+          .andExpect(jsonPath("$.formatted").value(expected));
+    }
+
+    when(client.get(any())).thenReturn(mapper.readTree("""
+        {"message":{"type":"journal-article","title":["Статья"],"author":[{"family":"Иванов","given":"Иван"}],
+        "container-title":["Журнал"],"published":{"date-parts":[[2024]]},"volume":"5","issue":"2",
+        "article-number":"e01234","page":"%s"}}
+        """.formatted(page)));
+    var response = postJson("/api/import/", Map.of("identifier", "10.1234/article"))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.source_type").value("journal-article"))
+        .andExpect(jsonPath("$.template_type").value("journal-article"))
+        .andExpect(jsonPath("$.version").value("2.1-number-test"))
+        .andExpect(jsonPath("$.fields.articleNumber").value("e01234"));
+    if (page.isEmpty()) response.andExpect(jsonPath("$.fields.pages").doesNotHaveJsonPath());
+    else response.andExpect(jsonPath("$.fields.pages").value(page));
+    if (missingRequiredPages) {
+      response.andExpect(jsonPath("$.formatted").hasJsonPath())
+          .andExpect(jsonPath("$.formatted").isEmpty())
+          .andExpect(jsonPath("$.errors.pages").value("Заполните обязательное поле"))
+          .andExpect(jsonPath("$.warnings.length()").value(2));
+    } else {
+      response.andExpect(jsonPath("$.formatted").value(expected))
+          .andExpect(jsonPath("$.errors").isEmpty())
+          .andExpect(jsonPath("$.warnings.length()").value(1));
+    }
+    var imported = mapper.readTree(response.andReturn().getResponse().getContentAsByteArray());
+    var roundTrip = postJson("/api/format/", Map.of("source_type", "journal-article",
+        "fields", imported.get("fields")));
+    if (missingRequiredPages) {
+      roundTrip.andExpect(status().isBadRequest())
+          .andExpect(jsonPath("$.fields.pages").value("Заполните обязательное поле"));
+    } else {
+      roundTrip.andExpect(status().isOk()).andExpect(jsonPath("$.formatted").value(expected));
+    }
   }
 
   @ParameterizedTest

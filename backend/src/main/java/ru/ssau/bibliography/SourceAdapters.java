@@ -144,17 +144,30 @@ public final class SourceAdapters {
     return Collections.unmodifiableMap(result);
   }
 
+  /** Retains the historical article-number display only in templates without its own field. */
+  static Map<String, String> configuredFormattingView(BibliographicSource source, JsonNode config) {
+    Map<String, String> result = new LinkedHashMap<>(manualView(source, config));
+    if ("journal-article".equals(source.sourceType()) && !result.containsKey("pages")
+        && !result.containsKey("articleNumber") && source.fields().containsKey("articleNumber")) {
+      for (JsonNode field : config.path("fields")) {
+        if ("pages".equals(field.path("name").asText())) {
+          result.put("pages", source.fields().get("articleNumber"));
+          break;
+        }
+      }
+    }
+    return Collections.unmodifiableMap(result);
+  }
+
   /** Reconstruct the old import view from the complete source; retain only legacy presentation gaps. */
   public static Map<String, String> importView(MetadataImporter.Imported imported, JsonNode config) {
-    Map<String, String> result = new LinkedHashMap<>(manualView(imported.source().source(), config));
+    Map<String, String> result = new LinkedHashMap<>(configuredFormattingView(imported.source().source(), config));
     for (JsonNode field : config.path("fields")) {
       String name = field.path("name").asText();
       if (!result.containsKey(name) && imported.fields().containsKey(name)) {
         String legacy = imported.fields().get(name);
-        // Old responses kept empty keys and presented article-number as pages.
-        if (legacy.isBlank() || (name.equals("pages")
-            && imported.source().source().fields().containsKey("articleNumber")))
-          result.put(name, legacy);
+        // Old responses kept empty keys even when a source field was absent.
+        if (legacy.isBlank()) result.put(name, legacy);
       }
     }
     return Collections.unmodifiableMap(result);

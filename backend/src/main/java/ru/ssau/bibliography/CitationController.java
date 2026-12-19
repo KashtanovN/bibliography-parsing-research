@@ -3,26 +3,30 @@ package ru.ssau.bibliography;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.util.*;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import ru.ssau.bibliography.CitationFormattingService.ConfiguredRules;
 
 @RestController
 @RequestMapping("/api")
 public class CitationController {
   private final StandardService standards;
-  private final CitationFormatter formatter;
+  private final CitationFormattingService formatting;
   private final MetadataImporter importer;
-  private final ObjectMapper mapper;
 
-  public CitationController(
-      StandardService standards,
-      CitationFormatter formatter,
-      MetadataImporter importer,
-      ObjectMapper mapper) {
+  @Autowired
+  public CitationController(StandardService standards, CitationFormattingService formatting,
+      MetadataImporter importer) {
     this.standards = standards;
-    this.formatter = formatter;
+    this.formatting = formatting;
     this.importer = importer;
-    this.mapper = mapper;
+  }
+
+  public CitationController(StandardService standards, CitationFormatter formatter,
+      MetadataImporter importer, ObjectMapper mapper) {
+    this(standards, new CitationFormattingService(formatter.clock(), formatter,
+        new SharedCitationFormatter(formatter.clock())), importer);
   }
 
   @GetMapping({"/health/", "/health"})
@@ -49,13 +53,16 @@ public class CitationController {
     if (fields == null || !fields.isObject())
       throw new ApiProblem(400, "Ожидается объект с полями источника");
     var standard = standards.current();
-    JsonNode config = standard.schema.path("types").get(templateType(kind));
+    var rules = new ConfiguredRules(standard.schema);
+    JsonNode config = rules.configFor(kind);
     if (config == null)
       throw new ApiProblem(400, Map.of("source_type", "Выберите существующий тип источника"));
-    var result = formatter.formatSource(config, SourceAdapters.manual(kind, fields, config));
+    var source = SourceAdapters.manual(kind, fields, config);
+    var result = formatting.format(source, rules, formatting.currentContext());
+    if (!result.issues().isEmpty()) throw ApiProblem.fields(result.issues());
     return Map.of(
         "source_type",
-        result.source().source().sourceType(),
+        source.source().sourceType(),
         "formatted",
         result.formatted(),
         "standard",
@@ -69,10 +76,12 @@ public class CitationController {
     String identifier = requiredText(body, "identifier", 512);
     var imported = importer.importReference(identifier);
     var standard = standards.current();
-    String templateType = templateType(imported.sourceType());
-    JsonNode config = standard.schema.path("types").get(templateType);
+    var rules = new ConfiguredRules(standard.schema);
+    String type = imported.source().source().sourceType();
+    String templateType = rules.templateType(type);
+    JsonNode config = rules.configFor(type);
     // The complete source drives the view; legacy-only empty keys/article-number remain compatible.
-    Map<String, String> fields = SourceAdapters.importView(imported, config);
+    Map<String, String> fields = config == null ? Map.of() : SourceAdapters.importView(imported, config);
     Map<String, Object> result = new LinkedHashMap<>();
     result.put("source_type", imported.source().source().sourceType());
     result.put("template_type", templateType);
@@ -82,28 +91,16 @@ public class CitationController {
     result.put("identifier", imported.identifier());
     result.put("standard", standard.key);
     result.put("version", standard.version);
-    Object errors = Map.of();
-    String formatted = null;
-    try {
-      formatted = formatter.formatImported(config, imported).formatted();
-    } catch (ApiProblem e) {
-      if (e.status() != 400) throw e;
-      errors = e.body().get("fields");
-    }
-    result.put("formatted", formatted);
-    result.put("errors", errors);
+    var formatted = formatting.format(imported.source(), rules, formatting.currentContext());
+    result.put("formatted", formatted.formatted());
+    result.put("errors", formatted.issues());
     List<String> warnings =
         new ArrayList<>(List.of("Проверьте импортированные сведения по первоисточнику."));
-    if (formatted == null)
+    if (formatted.formatted() == null)
       warnings.add(
           "Источник найден, но для оформления нужно заполнить или исправить отмеченные поля.");
     result.put("warnings", warnings);
     return result;
-  }
-
-  /** A chapter uses the existing collection template and field names. */
-  private static String templateType(String sourceType) {
-    return "book-chapter".equals(sourceType) ? "collection-article" : sourceType;
   }
 
   private String requiredText(JsonNode body, String name, int max) {

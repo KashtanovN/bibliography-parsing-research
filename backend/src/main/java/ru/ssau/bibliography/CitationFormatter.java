@@ -19,6 +19,8 @@ public class CitationFormatter {
     this.clock = clock;
   }
 
+  Clock clock() { return clock; }
+
   public static void validateSchema(JsonNode schema) {
     if (schema == null || !schema.isObject())
       throw new IllegalArgumentException("Standard must be an object");
@@ -130,6 +132,10 @@ public class CitationFormatter {
   }
 
   public Map<String, String> cleanValues(JsonNode config, JsonNode values) {
+    return cleanValues(config, values, LocalDate.now(clock));
+  }
+
+  private Map<String, String> cleanValues(JsonNode config, JsonNode values, LocalDate date) {
     if (values == null || !values.isObject())
       throw new ApiProblem(400, Map.of("fields", "Ожидается объект с полями источника"));
     Set<String> names = new HashSet<>();
@@ -168,7 +174,7 @@ public class CitationFormatter {
         if (name.equals("year")) {
           if (!value.matches("[0-9]{4}")
               || Integer.parseInt(value) < 1000
-              || Integer.parseInt(value) > LocalDate.now(clock).getYear() + 5)
+              || Integer.parseInt(value) > date.getYear() + 5)
             throw new IllegalArgumentException("Введите четырёхзначный год издания");
         } else if (type.equals("number")) {
           if (!value.matches("[0-9]+")
@@ -178,7 +184,7 @@ public class CitationFormatter {
         } else if (type.equals("date")) {
           if (!value.matches("[0-9]{4}-[0-9]{2}-[0-9]{2}")) throw new IllegalArgumentException();
           LocalDate parsed = LocalDate.parse(value);
-          if (name.equals("accessDate") && parsed.isAfter(LocalDate.now(clock)))
+          if (name.equals("accessDate") && parsed.isAfter(date))
             throw new IllegalArgumentException();
           value = parsed.format(DISPLAY_DATE);
         } else if (type.equals("url")) {
@@ -221,20 +227,26 @@ public class CitationFormatter {
 
   /** Retains the complete source; the manual configuration sees only its compatible view. */
   public SourceResult formatSource(JsonNode config, SourceEnvelope source) {
+    return formatSource(config, source, LocalDate.now(clock));
+  }
+
+  SourceResult formatSource(JsonNode config, SourceEnvelope source, LocalDate date) {
     var view = com.fasterxml.jackson.databind.node.JsonNodeFactory.instance.objectNode();
-    SourceAdapters.manualView(source.source(), config).forEach(view::put);
-    return new SourceResult(source, format(config, view));
+    SourceAdapters.configuredFormattingView(source.source(), config).forEach(view::put);
+    return new SourceResult(source, format(config, view, date));
   }
 
   /** Legacy import presentation can contain pages=article-number. It is not the source model. */
   public SourceResult formatImported(JsonNode config, MetadataImporter.Imported imported) {
-    var view = com.fasterxml.jackson.databind.node.JsonNodeFactory.instance.objectNode();
-    SourceAdapters.importView(imported, config).forEach(view::put);
-    return new SourceResult(imported.source(), format(config, view));
+    return formatSource(config, imported.source());
   }
 
   public String format(JsonNode config, JsonNode values) {
-    var clean = cleanValues(config, values);
+    return format(config, values, LocalDate.now(clock));
+  }
+
+  String format(JsonNode config, JsonNode values, LocalDate date) {
+    var clean = cleanValues(config, values, date);
     List<String> blocks = new ArrayList<>();
     for (JsonNode part : config.get("parts")) {
       boolean skip = false;

@@ -75,14 +75,22 @@ There is no full input snapshot or extra persistence layer.
   The registry tracks the exact alias subset supported by `shared-short-v1`. For example, a
   standard can return `source_type: "standard"` with the existing `NEEDS_REVIEW` status.
 
-The HTTP format and import routes use the existing form templates. A Crossref chapter carries
+The HTTP format and import routes select the existing form templates through
+`CitationFormattingService.ConfiguredRules`. The profile route also dispatches through this
+service to the legacy short-profile formatter. Its structured `format` and `formatList` entry
+points accept an explicit validation date. [Rules and internal API](API.md#внутренний-модуль-оформления-структурированных-источников).
+
+A Crossref chapter carries
 `source_type: "book-chapter"` and `template_type: "collection-article"` in its import response.
 The frontend selects the existing collection template and submits the original chapter code to
 `/api/format/`. A proceedings article uses the code `collection-article`. The manual schema
 continues to expose eight templates. Import responses retain their previous empty field keys and
-pages=article-number fallback, including the previous formatting, for API compatibility. This legacy
-presentation is constructed from the full source plus the existing import view; it is not the internal
-pagination model. The new internal shared source entry reports articleNumber as unsupported and
+pages=article-number fallback for templates without a separate `articleNumber` field, including
+previous formatting in the starter schema. When the schema exposes `articleNumber`, the two
+fields retain their separate roles, including validation of required pages. This legacy
+presentation is derived from the full source by the configured formatter, while the import
+response also restores the existing empty field keys. The canonical model keeps the article number
+and pages separate. The new internal shared source entry reports articleNumber as unsupported and
 never silently treats it as pages. No `source` property or new route has been added to the API.
 
 ## Context and research isolation

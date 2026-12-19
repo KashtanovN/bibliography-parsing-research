@@ -22,6 +22,8 @@ public final class SharedCitationFormatter {
     this.clock = clock;
   }
 
+  Clock clock() { return clock; }
+
   public enum Profile {
     GOST705("gost-7-0-5-2008", "ГОСТ Р 7.0.5–2008"),
     GOST108("gost-7-0-108-2022", "ГОСТ Р 7.0.108–2022");
@@ -67,14 +69,31 @@ public final class SharedCitationFormatter {
       hostingResource = clean(hostingResource);
       republicationNote = clean(republicationNote);
       accessNote = clean(accessNote);
-      if (java.util.stream.Stream.of(url, hostingResource, republicationNote, accessNote)
-          .anyMatch(v -> v.length() > 4000))
-        throw new IllegalArgumentException("Слишком длинное значение контекста");
+      Map<String, String> issues = new LinkedHashMap<>();
+      Map.of("context.url", url, "context.hostingResource", hostingResource,
+          "context.republicationNote", republicationNote, "context.accessNote", accessNote)
+          .forEach((name, value) -> {
+            if (value.length() > 4000) issues.put(name, ContextLengthException.MESSAGE);
+          });
+      if (!issues.isEmpty()) throw new ContextLengthException(issues);
     }
 
     public Context(Profile profile, String url, LocalDate date) {
       this(profile, url, date, "", "", null, "");
     }
+  }
+
+  /** Identifies invalid user input without catching unrelated formatting failures. */
+  static final class ContextLengthException extends IllegalArgumentException {
+    private static final String MESSAGE = "Слишком длинное значение контекста";
+    private final Map<String, String> issues;
+
+    ContextLengthException(Map<String, String> issues) {
+      super(MESSAGE);
+      this.issues = Map.copyOf(issues);
+    }
+
+    Map<String, String> issues() { return issues; }
   }
 
   public record Result(
@@ -113,24 +132,32 @@ public final class SharedCitationFormatter {
   /** Retains the classified source alongside the unchanged shared-short-v1 result. */
   SourceResult formatLegacySource(Map<ReferenceField, String> input, Context context) {
     Objects.requireNonNull(input, "Поля не переданы");
-    SourceEnvelope source = SourceAdapters.research(input);
+    return formatLegacySource(SourceAdapters.research(input), input, context, LocalDate.now(clock));
+  }
+
+  SourceResult formatLegacySource(SourceEnvelope source, Map<ReferenceField, String> input,
+      Context context, LocalDate date) {
     Map<ReferenceField, String> view = new EnumMap<>(ReferenceField.class);
     view.putAll(SourceAdapters.researchView(source).fields());
     // Keep old unsupported aliases and page labels exactly as the legacy policy interpreted them.
     for (ReferenceField key : List.of(DOCUMENT_TYPE, PAGE_MEANING)) {
       if (input.get(key) != null) view.put(key, input.get(key));
     }
-    return formatSource(source, context, view, false);
+    return formatSource(source, context, view, false, date);
   }
 
   /** Full internal entry: unsupported extra fields remain available and are explicitly reported. */
   public SourceResult formatSource(SourceEnvelope source, Context context) {
-    return formatSource(source, context, SourceAdapters.researchView(source).fields(), true);
+    return formatSource(source, context, LocalDate.now(clock));
+  }
+
+  SourceResult formatSource(SourceEnvelope source, Context context, LocalDate date) {
+    return formatSource(source, context, SourceAdapters.researchView(source).fields(), true, date);
   }
 
   private SourceResult formatSource(
-      SourceEnvelope source, Context context, Map<ReferenceField, String> view, boolean fullInput) {
-    Result result = formatLegacy(view, context);
+      SourceEnvelope source, Context context, Map<ReferenceField, String> view, boolean fullInput, LocalDate date) {
+    Result result = formatLegacy(view, context, date);
     if (fullInput) {
       Map<String, String> issues = new LinkedHashMap<>(result.issues());
       source.diagnostics().forEach(d -> issues.put(d.path(), d.message()));
@@ -147,7 +174,7 @@ public final class SharedCitationFormatter {
     return new SourceResult(source, result);
   }
 
-  private Result formatLegacy(Map<ReferenceField, String> input, Context context) {
+  private Result formatLegacy(Map<ReferenceField, String> input, Context context, LocalDate date) {
     Objects.requireNonNull(input, "Поля не переданы");
     Objects.requireNonNull(context, "Контекст не передан");
     EnumMap<ReferenceField, String> fields = new EnumMap<>(ReferenceField.class);
@@ -172,7 +199,7 @@ public final class SharedCitationFormatter {
     if (!year.isEmpty()
         && (!year.matches("[0-9]{4}")
             || Integer.parseInt(year) < 1000
-            || Integer.parseInt(year) > LocalDate.now(clock).getYear() + 5)) {
+            || Integer.parseInt(year) > date.getYear() + 5)) {
       issues.put(YEAR.name(), "Некорректный год");
       year = "";
     }
@@ -206,7 +233,7 @@ public final class SharedCitationFormatter {
       if (context.accessDate() == null)
         issues.put(
             "context.accessDate", "Для принятого сетевого профиля нужна явная дата обращения");
-      else if (context.accessDate().isAfter(LocalDate.now(clock)))
+      else if (context.accessDate().isAfter(date))
         issues.put("context.accessDate", "Дата обращения не может быть в будущем");
     } else if (!context.url().isEmpty() || context.accessDate() != null)
       warnings.add(
@@ -291,7 +318,7 @@ public final class SharedCitationFormatter {
       }
       if (validUrl(context.url())) {
         String address = "— URL: " + context.url();
-        if (context.accessDate() != null && !context.accessDate().isAfter(LocalDate.now(clock)))
+        if (context.accessDate() != null && !context.accessDate().isAfter(date))
           address +=
               " (дата обращения: "
                   + context.accessDate().format(DateTimeFormatter.ofPattern("dd.MM.uuuu"))
