@@ -4,7 +4,6 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonUnwrapped;
 import com.fasterxml.jackson.databind.JsonNode;
-import java.time.LocalDate;
 import java.util.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -83,7 +82,7 @@ public class FormattingProfileController {
           new Context(
               Profile.parse(body.get("profile").asText()),
               text(context, "url"),
-              date.isEmpty() ? null : LocalDate.parse(date),
+              date.isEmpty() ? null : CitationFormatter.parseAccessDate(date),
               text(context, "hostingResource"),
               text(context, "republicationNote"),
               pagination == null || pagination.isNull() ? null : pagination.asBoolean(),

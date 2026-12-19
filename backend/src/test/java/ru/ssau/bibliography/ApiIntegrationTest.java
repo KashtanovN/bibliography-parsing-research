@@ -73,6 +73,160 @@ class ApiIntegrationTest {
         .andExpect(jsonPath("$.fields.title").exists());
   }
 
+  private ObjectNode websiteFields() {
+    return mapper.createObjectNode().put("title", "Пример").put("url", "https://example.test");
+  }
+
+  @ParameterizedTest
+  @CsvSource({"2024-03-15,15.03.2024", "2026-10-27,27.10.2026",
+      "2024-02-29,29.02.2024", "0001-01-01,01.01.0001"})
+  void manualAccessDateIsFormattedFromTheExactInput(String input, String display) throws Exception {
+    var fields = websiteFields().put("accessDate", input);
+    for (String path : new String[] {"/api/format", "/api/format/"}) {
+      postJson(path, Map.of("source_type", "internet-resource", "fields", fields))
+          .andExpect(status().isOk())
+          .andExpect(jsonPath("$.source_type").value("internet-resource"))
+          .andExpect(jsonPath("$.formatted").value(
+              "Пример [Электронный ресурс]. — URL: https://example.test (дата обращения: "
+                  + display + ")."));
+    }
+  }
+
+  @ParameterizedTest
+  @ValueSource(strings = {"0000-01-01", "-0001-01-01", "+10000-01-01", "+2024-01-01",
+      "2024-2-29", "29.02.2024", "2023-02-29", "2024-02-30", "2024-13-01",
+      "٢٠٢٤-٠٣-١٥", "２０２４-０３-１５", " 2024-03-15", "2024-03-15 ",
+      " 2024-03-15 ", " ", "\t", "\u00a0", "\u2003", "9999-12-31"})
+  void manualAccessDateRejectsInvalidOrFutureValues(String date) throws Exception {
+    for (String path : new String[] {"/api/format", "/api/format/"}) {
+      postJson(path, Map.of("source_type", "internet-resource", "fields",
+              websiteFields().put("accessDate", date)))
+          .andExpect(status().isBadRequest())
+          .andExpect(jsonPath("$.fields.accessDate").value(
+              "Введите корректную дату (не позже сегодняшней для даты обращения)"));
+    }
+  }
+
+  @ParameterizedTest
+  @ValueSource(strings = {"/api/format", "/api/format/"})
+  void manualAccessDateRequiredAndTypeErrorsRespectSchema(String path) throws Exception {
+    var fields = websiteFields();
+    var body = Map.of("source_type", "internet-resource", "fields", fields);
+    postJson(path, body).andExpect(status().isBadRequest())
+        .andExpect(jsonPath("$.fields.accessDate").value("Заполните обязательное поле"));
+    fields.put("accessDate", "");
+    postJson(path, body).andExpect(status().isBadRequest())
+        .andExpect(jsonPath("$.fields.accessDate").value("Заполните обязательное поле"));
+    for (JsonNode input : new JsonNode[] {mapper.nullNode(), mapper.getNodeFactory().booleanNode(true),
+        mapper.createObjectNode(), mapper.createArrayNode()}) {
+      fields.set("accessDate", input);
+      postJson(path, body).andExpect(status().isBadRequest())
+          .andExpect(jsonPath("$.fields.accessDate").value("Введите текстовое значение"));
+    }
+    fields.put("accessDate", 20240315);
+    postJson(path, body).andExpect(status().isBadRequest())
+        .andExpect(jsonPath("$.fields.accessDate").value(
+            "Введите корректную дату (не позже сегодняшней для даты обращения)"));
+
+    var schema = FormatterTest.SCHEMA.deepCopy();
+    for (JsonNode field : schema.path("types").path("internet-resource").path("fields")) {
+      if (field.path("name").asText().equals("accessDate")) ((ObjectNode) field).put("required", false);
+    }
+    standards.load(schema, false);
+    fields.remove("accessDate");
+    postJson(path, body).andExpect(status().isOk())
+        .andExpect(jsonPath("$.formatted").value(
+            "Пример [Электронный ресурс]. — URL: https://example.test"));
+    fields.put("accessDate", "");
+    postJson(path, body).andExpect(status().isOk())
+        .andExpect(jsonPath("$.formatted").value(
+            "Пример [Электронный ресурс]. — URL: https://example.test"));
+    fields.put("accessDate", " ");
+    postJson(path, body).andExpect(status().isBadRequest())
+        .andExpect(jsonPath("$.fields.accessDate").value(
+            "Введите корректную дату (не позже сегодняшней для даты обращения)"));
+  }
+
+  @ParameterizedTest
+  @CsvSource({"/api/format, text", "/api/format/, text",
+      "/api/format, date", "/api/format/, date",
+      "/api/format, select", "/api/format/, select"})
+  void configuredAccessDateKeepsDisplayFormatAfterFieldTypeValidation(String path, String type)
+      throws Exception {
+    var schema = (ObjectNode) FormatterTest.SCHEMA.deepCopy();
+    String version = "custom-access-date-" + type;
+    schema.put("version", version);
+    for (JsonNode field : schema.path("types").path("internet-resource").path("fields")) {
+      if (field.path("name").asText().equals("accessDate")) {
+        var config = (ObjectNode) field;
+        config.put("type", type);
+        if (type.equals("select")) {
+          config.putArray("options").add("2024-03-15").add("2024-10-27")
+              .add("0000-01-01").add("9999-12-31");
+        }
+      }
+    }
+    standards.load(schema, false);
+    var schemaResponse = mvc.perform(get("/api/schema/")).andExpect(status().isOk())
+        .andReturn().getResponse();
+    assertThat(mapper.readTree(schemaResponse.getContentAsByteArray())).isEqualTo(schema);
+
+    var fields = websiteFields();
+    var body = Map.of("source_type", "internet-resource", "fields", fields);
+    fields.put("accessDate", "2024-03-15");
+    postJson(path, body).andExpect(status().isOk())
+        .andExpect(jsonPath("$.version").value(version))
+        .andExpect(jsonPath("$.formatted").value(
+            "Пример [Электронный ресурс]. — URL: https://example.test (дата обращения: 15.03.2024)."));
+    fields.put("accessDate", "2024-10-27");
+    postJson(path, body).andExpect(status().isOk())
+        .andExpect(jsonPath("$.version").value(version))
+        .andExpect(jsonPath("$.formatted").value(
+            "Пример [Электронный ресурс]. — URL: https://example.test (дата обращения: 27.10.2024)."));
+    for (String invalid : new String[] {"0000-01-01", "9999-12-31", "2024-02-30", " 2024-03-15 "}) {
+      fields.put("accessDate", invalid);
+      postJson(path, body).andExpect(status().isBadRequest())
+          .andExpect(jsonPath("$.fields.accessDate").value(
+              "Введите корректную дату (не позже сегодняшней для даты обращения)"));
+    }
+    if (type.equals("select")) {
+      // A calendar-valid date outside the configured ISO options must still be rejected.
+      fields.put("accessDate", "2024-03-16");
+      postJson(path, body).andExpect(status().isBadRequest())
+          .andExpect(jsonPath("$.fields.accessDate").value(
+              "Введите корректную дату (не позже сегодняшней для даты обращения)"));
+    }
+    fields.remove("accessDate");
+    postJson(path, body).andExpect(status().isBadRequest())
+        .andExpect(jsonPath("$.fields.accessDate").value("Заполните обязательное поле"));
+    fields.put("accessDate", "");
+    postJson(path, body).andExpect(status().isBadRequest())
+        .andExpect(jsonPath("$.fields.accessDate").value("Заполните обязательное поле"));
+  }
+
+  @ParameterizedTest
+  @ValueSource(strings = {"/api/format", "/api/format/"})
+  void accessDateDoesNotAlterOtherManualTemplateFields(String path) throws Exception {
+    var book = FormatterTest.book();
+    postJson(path, Map.of("source_type", "book", "fields", book))
+        .andExpect(status().isOk());
+    book.put("accessDate", "2024-03-15");
+    postJson(path, Map.of("source_type", "book", "fields", book))
+        .andExpect(status().isBadRequest())
+        .andExpect(jsonPath("$.fields").value("Неизвестные поля: accessDate"));
+
+    var patent = mapper.createObjectNode().put("country", "РФ").put("patentNumber", "123")
+        .put("title", "Устройство").put("authors", "Иванов И.И.").put("publishDate", " 2024-01-02 ");
+    var patentBody = Map.of("source_type", "patent", "fields", patent);
+    postJson(path, patentBody).andExpect(status().isOk())
+        .andExpect(jsonPath("$.formatted").value(
+            "Патент РФ 123. Устройство / Иванов И. И. ; опубл. 02.01.2024."));
+    patent.put("publishDate", "2024-02-30");
+    postJson(path, patentBody).andExpect(status().isBadRequest())
+        .andExpect(jsonPath("$.fields.publishDate").value(
+            "Введите корректную дату (не позже сегодняшней для даты обращения)"));
+  }
+
   @ParameterizedTest
   @ValueSource(strings = {"/api/format", "/api/format/"})
   void manualResponseExposesWorkTitleTypeAndWholeCitation(String path) throws Exception {

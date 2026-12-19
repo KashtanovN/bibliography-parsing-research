@@ -14,6 +14,7 @@ import org.springframework.stereotype.Service;
 public class CitationFormatter {
   private final Clock clock;
   private static final DateTimeFormatter DISPLAY_DATE = DateTimeFormatter.ofPattern("dd.MM.uuuu");
+  static final String INVALID_DATE = "Введите корректную дату (не позже сегодняшней для даты обращения)";
 
   public CitationFormatter(Clock clock) {
     this.clock = clock;
@@ -66,6 +67,14 @@ public class CitationFormatter {
             throw new IllegalArgumentException("Invalid block text");
       }
     }
+  }
+
+  /** Parses an explicitly supplied civil access date without normalizing the input text. */
+  static LocalDate parseAccessDate(String value) {
+    LocalDate date = LocalDate.parse(value);
+    if (!value.matches("[0-9]{4}-[0-9]{2}-[0-9]{2}") || date.getYear() < 1)
+      throw new IllegalArgumentException("Введите дату обращения в формате YYYY-MM-DD (год 0001–9999)");
+    return date;
   }
 
   public static String normalizeDoi(String value) {
@@ -160,7 +169,9 @@ public class CitationFormatter {
         errors.put(name, "Введите текстовое значение");
         continue;
       }
-      String value = raw == null ? "" : raw.asText().replaceAll("(?U)\\s+", " ").strip();
+      boolean accessDate = name.equals("accessDate");
+      String value = raw == null ? "" : raw.asText();
+      if (!accessDate) value = value.replaceAll("(?U)\\s+", " ").strip();
       if (value.isEmpty()) {
         if (field.path("required").asBoolean()) errors.put(name, "Заполните обязательное поле");
         clean.put(name, "");
@@ -171,6 +182,9 @@ public class CitationFormatter {
         continue;
       }
       try {
+        LocalDate parsedAccessDate = accessDate ? parseAccessDate(value) : null;
+        if (parsedAccessDate != null && parsedAccessDate.isAfter(date))
+          throw new IllegalArgumentException();
         if (name.equals("year")) {
           if (!value.matches("[0-9]{4}")
               || Integer.parseInt(value) < 1000
@@ -181,12 +195,9 @@ public class CitationFormatter {
               || new BigInteger(value).signum() < 1
               || new BigInteger(value).compareTo(BigInteger.valueOf(100000)) > 0)
             throw new IllegalArgumentException("Введите положительное целое число");
-        } else if (type.equals("date")) {
+        } else if (type.equals("date") && !accessDate) {
           if (!value.matches("[0-9]{4}-[0-9]{2}-[0-9]{2}")) throw new IllegalArgumentException();
-          LocalDate parsed = LocalDate.parse(value);
-          if (name.equals("accessDate") && parsed.isAfter(date))
-            throw new IllegalArgumentException();
-          value = parsed.format(DISPLAY_DATE);
+          value = LocalDate.parse(value).format(DISPLAY_DATE);
         } else if (type.equals("url")) {
           URI uri;
           try {
@@ -210,12 +221,12 @@ public class CitationFormatter {
         if (name.equals("isbn")) normalizeIsbn(value);
         if (name.equals("doi")) value = normalizeDoi(value);
         if (name.equals("authors") || name.equals("author")) value = normalizeAuthors(value);
+        // The configured field type validates the input; the access-date display is consistent.
+        if (parsedAccessDate != null) value = parsedAccessDate.format(DISPLAY_DATE);
       } catch (RuntimeException e) {
         errors.put(
             name,
-            type.equals("date")
-                ? "Введите корректную дату (не позже сегодняшней для даты обращения)"
-                : e.getMessage());
+            type.equals("date") || accessDate ? INVALID_DATE : e.getMessage());
       }
       clean.put(name, value);
     }

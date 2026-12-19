@@ -35,7 +35,13 @@ public final class SourceAdapters {
       if (!allowed.contains(entry.getKey())) unknown.add(entry.getKey());
       else if (!entry.getValue().isTextual() && !entry.getValue().isIntegralNumber())
         errors.put(entry.getKey(), "Введите текстовое значение");
-      else fields.put(entry.getKey(), entry.getValue().asText());
+      else {
+        String value = entry.getValue().asText();
+        // A nonempty whitespace-only access date would otherwise disappear in the source model.
+        if ("accessDate".equals(entry.getKey()) && !value.isEmpty() && value.isBlank())
+          errors.put(entry.getKey(), CitationFormatter.INVALID_DATE);
+        else fields.put(entry.getKey(), value);
+      }
     });
     if (!unknown.isEmpty()) {
       Collections.sort(unknown);

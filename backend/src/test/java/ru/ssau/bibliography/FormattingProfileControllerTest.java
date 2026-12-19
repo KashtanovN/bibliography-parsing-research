@@ -72,6 +72,111 @@ class FormattingProfileControllerTest {
         .andExpect(jsonPath("$.context.accessDate").value("2026-10-27"));
   }
 
+  private org.springframework.test.web.servlet.ResultActions postProfile(
+      String path, String profile, Object fields, ObjectNode context) throws Exception {
+    return mvc.perform(post(path).contentType(MediaType.APPLICATION_JSON)
+        .content(json.writeValueAsBytes(Map.of(
+            "profile", profile, "fields", fields, "context", context))));
+  }
+
+  private ObjectNode websiteContext() {
+    return json.createObjectNode().put("url", "https://example.test");
+  }
+
+  @ParameterizedTest
+  @CsvSource({"2024-03-15,15.03.2024", "2026-10-27,27.10.2026",
+      "2024-02-29,29.02.2024", "0001-01-01,01.01.0001"})
+  void networkAccessDateUsesExplicitContextAndNotPredictedDate(String input, String display)
+      throws Exception {
+    var fields = Map.of("DOCUMENT_TYPE", "Сайт", "TITLE", "Пример", "ACCESS_DATE", "2000-01-01");
+    for (String path : List.of("/api/format-profile", "/api/format-profile/")) {
+      postProfile(path, "gost-7-0-108-2022", fields, websiteContext().put("accessDate", input))
+          .andExpect(status().isOk())
+          .andExpect(jsonPath("$.status").value("FORMATTED"))
+          .andExpect(jsonPath("$.context.accessDate").value(input))
+          .andExpect(jsonPath("$.issues").isEmpty())
+          .andExpect(jsonPath("$.formatted").value(
+              "Пример : сайт. — URL: https://example.test (дата обращения: " + display + ")."));
+    }
+  }
+
+  @ParameterizedTest
+  @ValueSource(strings = {"0000-01-01", "-0001-01-01", "+10000-01-01", "+2024-01-01",
+      "2024-2-29", "29.02.2024", "2023-02-29", "2024-02-30", "2024-13-01",
+      "٢٠٢٤-٠٣-١٥", "２０２４-０３-１５", " 2024-03-15", "2024-03-15 ",
+      " 2024-03-15 ", " ", "\t", "\u00a0", "\u2003"})
+  void bothShortProfilesRejectMalformedNonemptyAccessDates(String date) throws Exception {
+    var fields = Map.of("DOCUMENT_TYPE", "Сайт", "TITLE", "Пример");
+    for (String path : List.of("/api/format-profile", "/api/format-profile/")) {
+      for (String profile : List.of("gost-7-0-5-2008", "gost-7-0-108-2022")) {
+        var result = postProfile(path, profile, fields, websiteContext().put("accessDate", date))
+            .andExpect(status().isBadRequest())
+            .andExpect(jsonPath("$.detail").isNotEmpty());
+        if (Set.of("0000-01-01", "-0001-01-01", "+10000-01-01").contains(date)) {
+          result.andExpect(jsonPath("$.detail").value(
+              "Введите дату обращения в формате YYYY-MM-DD (год 0001–9999)"));
+        }
+      }
+    }
+  }
+
+  @ParameterizedTest
+  @ValueSource(strings = {"/api/format-profile", "/api/format-profile/"})
+  void networkAccessDateMissingOrFutureDoesNotUsePredictedOrCurrentDate(String path)
+      throws Exception {
+    var fields = Map.of("DOCUMENT_TYPE", "Сайт", "TITLE", "Пример", "ACCESS_DATE", "2000-01-01");
+    var context = websiteContext();
+    for (var date : List.of(json.getNodeFactory().missingNode(), json.getNodeFactory().nullNode(),
+        json.getNodeFactory().textNode(""))) {
+      if (date.isMissingNode()) context.remove("accessDate");
+      else context.set("accessDate", date);
+      postProfile(path, "gost-7-0-108-2022", fields, context)
+          .andExpect(status().isOk())
+          .andExpect(jsonPath("$.status").value("NEEDS_REVIEW"))
+          .andExpect(jsonPath("$['issues']['context.accessDate']").value(
+              "Для принятого сетевого профиля нужна явная дата обращения"))
+          .andExpect(jsonPath("$.context.accessDate").hasJsonPath())
+          .andExpect(jsonPath("$.context.accessDate").value(org.hamcrest.Matchers.nullValue()))
+          .andExpect(jsonPath("$.formatted").value("Пример : сайт. — URL: https://example.test."));
+    }
+    postProfile(path, "gost-7-0-108-2022", fields, context.put("accessDate", "9999-12-31"))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.status").value("NEEDS_REVIEW"))
+        .andExpect(jsonPath("$['issues']['context.accessDate']").value(
+            "Дата обращения не может быть в будущем"))
+        .andExpect(jsonPath("$.context.accessDate").value("9999-12-31"))
+        .andExpect(jsonPath("$.formatted").value("Пример : сайт. — URL: https://example.test."));
+    for (var input : List.of(json.getNodeFactory().numberNode(20240315),
+        json.getNodeFactory().booleanNode(true), json.createObjectNode(), json.createArrayNode())) {
+      context.set("accessDate", input);
+      postProfile(path, "gost-7-0-108-2022", fields, context)
+          .andExpect(status().isBadRequest())
+          .andExpect(jsonPath("$.detail").value("Контекст должен содержать текстовые значения: accessDate"));
+    }
+  }
+
+  @ParameterizedTest
+  @ValueSource(strings = {"/api/format-profile", "/api/format-profile/"})
+  void printProfileDoesNotUseValidOrFutureAccessDate(String path) throws Exception {
+    var fields = Map.of("DOCUMENT_TYPE", "Журнальная статья", "TITLE", "Название статьи",
+        "CONTAINER_TITLE", "Журнал", "YEAR", "2024");
+    var context = json.createObjectNode();
+    String citation = "Название статьи // Журнал. — 2024.";
+    postProfile(path, "gost-7-0-5-2008", fields, context)
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.status").value("FORMATTED"))
+        .andExpect(jsonPath("$.formatted").value(citation))
+        .andExpect(jsonPath("$.warnings").isEmpty());
+    for (String date : List.of("2024-03-15", "2026-10-27", "9999-12-31")) {
+      postProfile(path, "gost-7-0-5-2008", fields, context.put("accessDate", date))
+          .andExpect(status().isOk())
+          .andExpect(jsonPath("$.status").value("FORMATTED"))
+          .andExpect(jsonPath("$.formatted").value(citation))
+          .andExpect(jsonPath("$.warnings[0]").value(
+              "Сетевой контекст не выводится в выбранном кратком профиле 7.0.5; профиль автоматически не менялся"));
+    }
+  }
+
   @ParameterizedTest
   @CsvSource({"Раздел книги, book-chapter", "Газетная публикация, newspaper-article",
       "Стандарт, standard", "Сетевой документ,"})
