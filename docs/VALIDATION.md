@@ -19,7 +19,7 @@ for script in scripts/*.sh; do bash -n "$script" || exit 1; done
 python3 -m unittest discover -s backend/src/test/python -v
 ```
 
-В CI дополнительно собирается и запускается Compose, проверяются конфигурация Nginx, главная страница, health и ограничения HTTP для обоих путей импорта. Сценарий `scripts/check-compose-http.sh` предназначен для выделенного тестового экземпляра. Эти проверки относятся к обслуживанию веб-сервиса и исследовательских скриптов. Для проверки готовности моделей отдельно выполните `bash scripts/check-research-environment.sh`.
+В задаче CI `compose` дополнительно собирается и запускается Compose, проверяются конфигурация исследовательского Compose, конфигурация Nginx, главная страница, health и ограничения HTTP для обоих путей импорта. Сценарий `scripts/check-compose-http.sh` предназначен для выделенного тестового экземпляра. Эти проверки относятся к обслуживанию веб-сервиса и исследовательских скриптов. Для проверки готовности моделей отдельно выполните `bash scripts/check-research-environment.sh`.
 
 Проверяются загрузка Excel без изменения байтов, все четыре адаптера, отсутствие передачи эталона, обработка HTTP/JSON и тайм-аутов, форматтер, TP/FP/FN, поддержка масок, протокол, контрольные суммы и сценарии запуска. Программные тесты используют отдельные фикстуры и тестовую PostgreSQL, не производственную базу.
 
@@ -32,3 +32,34 @@ python3 -m unittest discover -s backend/src/test/python -v
 Автоматические показатели находятся в `evaluation/` и `article/`. Доли корректного оформления и подтверждённых добавлений публикуются после заполнения бланка, согласно [протоколу](QUALITY_REVIEW.md). Результат автоматической загрузки не является независимой проверкой разметки или нормативной экспертизой.
 
 Проверено 31.10.2026: Maven verify — 165 тестов без ошибок и пропусков; пять проверок сценария и сводки на Python — успешно; frontend TypeScript/Vite — успешно. Среда сообщила READY_FOR_DEV, inferencePerformed=false: GROBID 0.9.1, Ollama 0.40.12, Qwen3:8b Q4_K_M, AnyStyle 1.6.0. Это проверки готовности, не результаты F1.
+
+## Выбор проверок в CI
+
+Workflow [Application checks](../.github/workflows/checks.yml) запускается на push, pull_request и вручную. Сначала задача `changes` определяет затронутые области. Она получает имена файлов через Git с полной историей и без распознавания переименований, поэтому учитываются оба пути переименованного файла и удаления. Для push в main сравниваются SHA до и после всех отправленных коммитов. Для каждого push в рабочую ветку (включая её создание) сравниваются уникальная общая точка с `origin/main` и новая вершина ветки. Это сохраняет проверки для накопленных изменений, даже если предыдущий запуск рабочей ветки был отменён. Для pull request используется общая точка base/head и вершина head.
+
+| Изменённые пути | Запускаемые проверки |
+| --- | --- |
+| `README.md`, `docs/**/*.md`, `docs/preview-java-import.png` | `docs` |
+| `backend/src/test/python/**` | `research-tools` |
+| `backend/src/test/java/**` | `backend` |
+| `backend/Dockerfile`, `backend/.dockerignore` | `compose` |
+| Остальные `backend/**` | `backend`, `compose` |
+| `frontend/tests/**` | `frontend` |
+| `frontend/Dockerfile`, `frontend/.dockerignore`, `frontend/nginx.conf`, `frontend/proxy_params_ssau` | `compose` |
+| Остальные `frontend/**` | `frontend`, `compose` |
+| `scripts/check-compose-http.sh` | `research-tools`, `compose` |
+| Остальные `scripts/**`, `Dataset.*` | `backend`, `research-tools` |
+| `compose.yaml`, `.env.example` | `compose` |
+| `compose.research.yml` | `research-tools`, `compose` |
+| `docs/source/**`, `.github/**`, неизвестные пути, пустой или недоступный diff, теги, ручной запуск | Все |
+
+Для нескольких файлов объединяются все требуемые проверки. Строка `docs/source/**` имеет приоритет перед Markdown. Задача `docs` проверяет относительные ссылки и якоря заголовков в README и Markdown из docs без сетевых запросов; примеры внутри блоков кода исключаются. Задача `research-tools` проверяет контрольную сумму датасета, Python-тесты и синтаксис shell-сценариев. Задача `compose` дополнительно выполняет `docker compose -f compose.research.yml config -q`.
+
+Если вычислить список файлов не удалось, выбирается полный набор. При сбое самой задачи `changes` запускаются все проверки, а итоговая задача `aggregate` фиксирует ошибку. Она завершается успешно только при успешном выполнении всех выбранных задач и корректном пропуске остальных. Устаревшие запуски одной рабочей ветки или одного pull request могут отменяться при новом событии. Запуски main, тегов и ручные запуски сохраняются.
+
+Для полного запуска в GitHub откройте Actions → Application checks → Run workflow, выберите ветку и подтвердите запуск. Изменение workflow также запускает полный набор. Для локальной проверки скриптов CI из корня репозитория выполните:
+
+```sh
+python3 -m unittest discover -s .github/scripts -v
+python3 .github/scripts/check_links.py
+```
