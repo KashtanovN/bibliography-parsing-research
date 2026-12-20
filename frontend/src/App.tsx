@@ -32,7 +32,8 @@ import {
   type Errors,
   type SourceConfig,
   type Imported,
-  type Formatted,
+  defaultSourceType,
+  hasImportTemplate,
 } from "./api";
 import styles from "./App.module.css";
 
@@ -156,15 +157,13 @@ function Header({
 function Editor({
   schema,
   initial,
-  type: initialType = "book",
   imported = false,
 }: {
   schema: Schema;
   initial?: Imported;
-  type?: string;
   imported?: boolean;
 }) {
-  const [type, setType] = useState(initial?.source_type || initialType);
+  const [type, setType] = useState(initial?.source_type || defaultSourceType(schema));
   const [values, setValues] = useState<Values>(initial?.fields || {});
   const [result, setResult] = useState(initial?.formatted || "");
   const [errors, setErrors] = useState<Errors>(initial?.errors || {});
@@ -177,7 +176,8 @@ function Editor({
   const formRef = useRef<HTMLFormElement>(null);
   const textRef = useRef<HTMLTextAreaElement>(null);
   const importedType = initial?.source_type;
-  const importedTemplate = initial?.template_type ?? importedType;
+  const importedTemplate = initial?.template_type ??
+    (importedType === "book-chapter" ? "collection-article" : importedType);
   const config: SourceConfig = schema.types[
     importedTemplate && type === importedType ? importedTemplate : type
   ];
@@ -236,7 +236,7 @@ function Editor({
     setMessage("");
     setResult("");
     try {
-      const data = await api<Formatted>(
+      const data = await api(
         "format",
         { source_type: type, fields: values },
         abort.signal,
@@ -504,6 +504,7 @@ function ImportPanel({ schema }: { schema: Schema }) {
   const [error, setError] = useState("");
   const [result, setResult] = useState<Imported | null>(null);
   const [revision, setRevision] = useState(0);
+  const compatible = result !== null && hasImportTemplate(schema, result);
   const controller = useRef<AbortController | null>(null);
   useEffect(() => () => controller.current?.abort(), []);
   function change(value: string) {
@@ -526,7 +527,7 @@ function ImportPanel({ schema }: { schema: Schema }) {
     setLoading(true);
     setResult(null);
     try {
-      const data = await api<Imported>(
+      const data = await api(
         "import",
         { identifier: identifier.trim() },
         abort.signal,
@@ -608,14 +609,33 @@ function ImportPanel({ schema }: { schema: Schema }) {
             <div>
               <strong>Источник найден</strong>
               <p>
-                {result.warnings.join(" ")}{" "}
+                {result.warnings
+                  .filter((warning) => compatible ||
+                    warning !== "Источник найден, но для оформления нужно заполнить или исправить отмеченные поля.")
+                  .join(" ")}{" "}
                 <a href={result.source_url} target="_blank" rel="noreferrer">
                   {result.provider} <ExternalLink size={12} />
                 </a>
               </p>
             </div>
           </div>
-          <Editor key={revision} schema={schema} initial={result} imported />
+          {compatible ? (
+            <Editor key={revision} schema={schema} initial={result} imported />
+          ) : (
+            <section className={styles.importCard} aria-label="Импортированные сведения">
+              <div role="alert" className={styles.error}>
+                В активной схеме нет подходящего шаблона для типа «{result.source_type}».
+                Автоматическое оформление недоступно.
+              </div>
+              <dl>
+                {result.title && <><dt>Название</dt><dd>{result.title}</dd></>}
+                <dt>Идентификатор</dt><dd>{result.identifier}</dd>
+                {Object.entries(result.fields).map(([name, value]) => (
+                  <div key={name}><dt>{name}</dt><dd>{value}</dd></div>
+                ))}
+              </dl>
+            </section>
+          )}
         </>
       ) : (
         <div className={styles.importEmpty}>
@@ -643,7 +663,7 @@ export default function App() {
   useEffect(() => {
     const abort = new AbortController();
     setError("");
-    api<Schema>("schema", undefined, abort.signal)
+    api("schema", undefined, abort.signal)
       .then(setSchema)
       .catch((e) => {
         if (!abort.signal.aborted) setError(e.message);
