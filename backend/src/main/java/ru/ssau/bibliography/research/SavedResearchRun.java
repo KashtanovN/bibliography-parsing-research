@@ -48,6 +48,9 @@ public record SavedResearchRun(
             || !Files.isRegularFile(run.resolve("summary.json"))))
       throw new IllegalArgumentException("Прогон не завершён");
     if (split == Split.TEST) {
+      if (!manifest.path("protocolSha256").isTextual()
+          || manifest.path("protocolSha256").asText().isBlank())
+        throw new IllegalArgumentException("TEST не записал hash сохранённого протокола");
       var protocol = ExperimentProtocol.read(run.resolve("protocol"));
       if (!ExperimentSnapshot.sha(run.resolve("protocol/protocol.json"))
           .equals(manifest.path("protocolSha256").asText()))
@@ -57,12 +60,23 @@ public record SavedResearchRun(
       if (!JSON.valueToTree(ExperimentSnapshot.implementation())
           .equals(manifest.get("implementation")))
         throw new IllegalArgumentException("Реализация TEST отличается от оценщика");
+      if (methods.has("hybrid")) {
+        if (!manifest.has("hybridImplementation")
+            || !JSON.valueToTree(ExperimentSnapshot.hybridImplementation())
+                .equals(manifest.get("hybridImplementation")))
+          throw new IllegalArgumentException(
+              "Код hybrid в TEST не записан или отличается от оценщика");
+        if (!protocol.has("hybridImplementation")
+            || !JSON.valueToTree(ExperimentSnapshot.hybridImplementation())
+                .equals(protocol.get("hybridImplementation")))
+          throw new IllegalArgumentException("Протокол не фиксирует код hybrid");
+      }
     }
     Map<String, List<Prediction>> predictions = new LinkedHashMap<>();
     var names = methods.fieldNames();
     while (names.hasNext()) {
       String method = names.next();
-      if (!Set.of("rules", "grobid", "ollama", "anystyle").contains(method))
+      if (!Set.of("rules", "grobid", "ollama", "anystyle", "hybrid").contains(method))
         throw new IllegalArgumentException("Неизвестный метод: " + method);
       List<Prediction> rows = new ArrayList<>();
       Set<String> ids = new HashSet<>();

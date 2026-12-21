@@ -48,6 +48,38 @@ python3 scripts/summarize-run.py research-runs/test-four-methods
 
 TEST работает сохранённым JAR, не допускает лимит и проверяет совпадение данных и настроек. Изменение файлов после фиксации отклоняется. Менять методы по увиденным ответам TEST нельзя в пределах данного опыта.
 
+## Отдельный hybrid
+
+`hybrid` не изменяет общий прогон четырёх методов и использует собственный протокол. Сначала полный DEV без `--limit` в отдельную папку:
+
+```sh
+cd backend
+java -jar target/bibliography-1.0.0.jar \
+  --parse-dataset=../Dataset.xlsx --method=hybrid --split=dev \
+  --model=qwen3:8b --timeout-seconds=180 \
+  --output=../research-runs/dev-hybrid
+```
+
+Затем зафиксируйте протокол из полученной папки:
+
+```sh
+java -jar target/bibliography-1.0.0.jar \
+  --freeze-experiment=../research-runs/dev-hybrid --dataset=../Dataset.xlsx
+```
+
+Полный TEST выполняется только с этим протоколом и пишется в отдельную папку:
+
+```sh
+java -jar ../research-runs/dev-hybrid/frozen-protocol/application.jar \
+  --parse-dataset=../Dataset.xlsx --method=hybrid --split=test \
+  --protocol=../research-runs/dev-hybrid/frozen-protocol \
+  --output=../research-runs/test-hybrid
+```
+
+Для hybrid фиксация требует, чтобы DEV-прогон записал `implementation`, `hybridImplementation` и `timeoutSeconds`, и сверяет их с текущим кодом и тайм-аутом до создания протокола. Протокол фиксирует оба отпечатка и проверяет совпадение модели/digest Ollama, `hybrid-rules-llm-v1`, `hybrid-merge-v1`, тайм-аута и данных; TEST с методом hybrid не принимается без `hybridImplementation` в `run.json` и протоколе. Старые протоколы четырёх методов не меняются; исторический прогон от 31.10.2026 остаётся привязанным к прежнему SHA. Техническую проверку на синтетике следует выполнить до полного DEV/TEST.
+
+Прерывание потока при обращении к Ollama не превращается в fallback-ответ: флаг `interrupted` восстанавливается, исключение пробрасывается выше, и запись не помечается `SUCCESS`. Обычная ошибка ввода-вывода или некорректный ответ Ollama по-прежнему сохраняет предварительные правила с явной ошибкой/предупреждением `hybrid-fallback`.
+
 ## Результаты
 
 Завершённый новый прогон 31.10.2026 опубликован в [results/2026-10-31](../results/2026-10-31/README.md). Все исходные ответы DEV/TEST и автоматические метрики относятся к текущему SHA-256 датасета; результаты прежних прогонов не включены.

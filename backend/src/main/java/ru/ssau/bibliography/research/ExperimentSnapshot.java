@@ -43,6 +43,13 @@ final class ExperimentSnapshot {
     return hashes;
   }
 
+  static Map<String, String> hybridImplementation() throws IOException {
+    Map<String, String> hashes = new TreeMap<>();
+    for (Class<?> type : List.of(HybridCitationParser.class, HybridMergePolicy.class))
+      capture(type, hashes);
+    return hashes;
+  }
+
   private static void capture(Class<?> type, Map<String, String> hashes) throws IOException {
     String name = type.getName().replace('.', '/');
     if (hashes.containsKey(name + ".class")) return;

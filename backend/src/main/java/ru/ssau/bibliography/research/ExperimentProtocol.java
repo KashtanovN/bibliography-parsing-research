@@ -47,9 +47,11 @@ public final class ExperimentProtocol {
         || saved.references().size() != saved.dataset().references(ResearchDataset.Split.DEV).size()
         || !(saved.predictions().keySet().equals(ALL)
             || saved.predictions().keySet().equals(LEGACY)
-            || saved.predictions().keySet().equals(Set.of("anystyle"))))
+            || saved.predictions().keySet().equals(Set.of("anystyle"))
+            || saved.predictions().keySet().equals(Set.of("hybrid"))))
       throw new IllegalArgumentException(
-          "Нужен полный DEV-прогон четырёх методов (либо архивных трёх или одного AnyStyle)");
+          "Нужен полный DEV-прогон четырёх методов (либо архивных трёх, одного AnyStyle или"
+              + " отдельного hybrid)");
     if (!Files.isRegularFile(run.resolve("summary.json")))
       throw new IllegalArgumentException("DEV-прогон не завершён: нет summary.json");
     if (!saved.manifest().path("setupWarnings").isArray()
@@ -66,8 +68,29 @@ public final class ExperimentProtocol {
     if (timeout < 1) throw new IllegalArgumentException("Тайм-аут должен быть положительным");
     Duration duration = Duration.ofSeconds(timeout);
     boolean supplemental = saved.predictions().keySet().equals(Set.of("anystyle"));
+    boolean hybridOnly = saved.predictions().keySet().equals(Set.of("hybrid"));
+    if (hybridOnly) {
+      requireRecordedHash(
+          saved.manifest(),
+          "implementation",
+          ExperimentSnapshot.implementation(),
+          "hybrid DEV не записал отпечаток основной реализации");
+      requireRecordedHash(
+          saved.manifest(),
+          "hybridImplementation",
+          ExperimentSnapshot.hybridImplementation(),
+          "hybrid DEV не записал отпечаток hybrid-реализации");
+      if (!saved.manifest().has("timeoutSeconds"))
+        throw new IllegalArgumentException("hybrid DEV не записал timeoutSeconds");
+    }
     List<CitationParser> current = new ArrayList<>(
-        supplemental
+        hybridOnly
+            ? List.of(
+                new HybridCitationParser(
+                    URI.create(methods.path("hybrid").path("endpoint").asText()),
+                    methods.path("hybrid").path("model").asText(),
+                    duration))
+            : supplemental
             ? List.of(
                 new AnyStyleCitationParser(
                     Path.of(methods.path("anystyle").path("command").asText()), duration))
@@ -79,7 +102,7 @@ public final class ExperimentProtocol {
                     URI.create(methods.path("ollama").path("endpoint").asText()),
                     methods.path("ollama").path("model").asText(),
                     duration)));
-    if (!supplemental && methods.has("anystyle"))
+    if (!supplemental && !hybridOnly && methods.has("anystyle"))
       current.add(new AnyStyleCitationParser(
           Path.of(methods.path("anystyle").path("command").asText()), duration));
     for (var parser : current) {
@@ -116,6 +139,11 @@ public final class ExperimentProtocol {
           "scope",
           "Supplemental AnyStyle comparison added after the initial three-method TEST; not a"
               + " preregistration of that earlier comparison");
+    if (hybridOnly)
+      protocol.put(
+          "scope",
+          "Separate experimental hybrid rules -> Qwen -> deterministic merge pipeline; not a"
+              + " modification of the four-method comparison");
     protocol.put("frozenAt", Instant.now().toString());
     protocol.put("datasetSha256", saved.dataset().sha256());
     protocol.put("devRecords", saved.references().size());
@@ -130,6 +158,8 @@ public final class ExperimentProtocol {
       throw new IllegalArgumentException("Тайм-аут отличается от DEV");
     protocol.set("methods", methods.deepCopy());
     protocol.set("implementation", JSON.valueToTree(ExperimentSnapshot.implementation()));
+    if (hybridOnly)
+      protocol.set("hybridImplementation", JSON.valueToTree(ExperimentSnapshot.hybridImplementation()));
     protocol.set("freezeEnvironment", JSON.valueToTree(ExperimentSnapshot.environment()));
     protocol.set("policies", JSON.valueToTree(policyHashes));
     ObjectNode evidence = protocol.putObject("devArtifacts");
@@ -196,6 +226,11 @@ public final class ExperimentProtocol {
         || !JSON.valueToTree(ExperimentSnapshot.implementation())
             .equals(protocol.get("implementation")))
       throw new IllegalArgumentException("Код/оценщик изменён после фиксации протокола");
+    if (methods.has("hybrid")
+        && (!protocol.has("hybridImplementation")
+            || !JSON.valueToTree(ExperimentSnapshot.hybridImplementation())
+                .equals(protocol.get("hybridImplementation"))))
+      throw new IllegalArgumentException("Код hybrid изменён после фиксации протокола");
     requireMetadata(methods);
     requireMetadata(protocol.path("methods"));
     if (!withoutEndpoints(methods).equals(withoutEndpoints(protocol.path("methods"))))
@@ -216,6 +251,15 @@ public final class ExperimentProtocol {
         throw new IllegalArgumentException("Нужны подтверждённые версии и модель AnyStyle");
       if (names.equals(Set.of("anystyle"))) return;
     }
+    if (methods.isObject() && names.equals(Set.of("hybrid"))) {
+      if (methods.path("hybrid").path("modelDigest").asText().isBlank()
+          || methods.path("hybrid").path("ollamaVersion").asText().isBlank()
+          || methods.path("hybrid").path("promptVersion").asText().isBlank()
+          || methods.path("hybrid").path("mergePolicyVersion").asText().isBlank())
+        throw new IllegalArgumentException(
+            "Нужны подтверждённые версии Ollama/модели и версии hybrid-промпта/merge");
+      return;
+    }
     if (!methods.isObject()
         || !(names.equals(ALL) || names.equals(LEGACY))
         || methods.path("grobid").path("serverVersion").asText().isBlank()
@@ -223,6 +267,13 @@ public final class ExperimentProtocol {
         || methods.path("ollama").path("ollamaVersion").asText().isBlank())
       throw new IllegalArgumentException(
           "Нужен полный набор методов и подтверждённые версии GROBID/Ollama/модели");
+  }
+
+  private static void requireRecordedHash(
+      JsonNode manifest, String key, Map<String, String> current, String message)
+      throws IOException {
+    if (!manifest.has(key) || !JSON.valueToTree(current).equals(manifest.get(key)))
+      throw new IllegalArgumentException(message);
   }
 
   private static ObjectNode withoutEndpoints(JsonNode methods) {

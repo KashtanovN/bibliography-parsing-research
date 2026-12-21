@@ -63,11 +63,12 @@ public final class ParseReferencesCommand {
     }
     if (finalTest
         && (!options.containsKey("protocol")
-            || !Set.of("all", "anystyle").contains(options.getOrDefault("method", "rules"))
+            || !Set.of("all", "anystyle", "hybrid")
+                .contains(options.getOrDefault("method", "rules"))
             || options.containsKey("limit")))
       throw new IllegalArgumentException(
-          "Для TEST нужны --method=all или anystyle и --protocol=ПАПКА, без --limit; настройка"
-              + " проводится на DEV");
+          "Для TEST нужны --method=all, anystyle или hybrid и --protocol=ПАПКА, без --limit;"
+              + " настройка проводится на DEV");
     if (!finalTest && options.containsKey("protocol"))
       throw new IllegalArgumentException("--protocol применяется только к итоговому TEST");
     int limit = positive(options.getOrDefault("limit", Integer.toString(inputs.size())), "limit");
@@ -95,6 +96,7 @@ public final class ParseReferencesCommand {
         try {
           if (parser instanceof GrobidCitationParser grobid) config.putAll(grobid.serverMetadata());
           if (parser instanceof OllamaCitationParser ollama) config.putAll(ollama.serverMetadata());
+          if (parser instanceof HybridCitationParser hybrid) config.putAll(hybrid.serverMetadata());
           if (parser instanceof AnyStyleCitationParser anystyle)
             config.putAll(anystyle.serverMetadata());
         } catch (IOException e) {
@@ -104,6 +106,8 @@ public final class ParseReferencesCommand {
       }
       metadata.put("methods", configurations);
       metadata.put("setupWarnings", setupWarnings);
+      if (configurations.containsKey("hybrid"))
+        metadata.put("hybridImplementation", ExperimentSnapshot.hybridImplementation());
       if (finalTest) {
         if (!setupWarnings.isEmpty())
           throw new IllegalArgumentException("Для TEST не удалось подтвердить версии сервисов");
@@ -240,6 +244,12 @@ public final class ParseReferencesCommand {
                   URI.create(options.getOrDefault("ollama-url", "http://127.0.0.1:11434")),
                   options.getOrDefault("model", "qwen3:8b"),
                   timeout));
+      case "hybrid" ->
+          List.of(
+              new HybridCitationParser(
+                  URI.create(options.getOrDefault("ollama-url", "http://127.0.0.1:11434")),
+                  options.getOrDefault("model", "qwen3:8b"),
+                  timeout));
       case "all" ->
           List.of(
               new RulesCitationParser(),
@@ -254,7 +264,8 @@ public final class ParseReferencesCommand {
                   timeout));
       default ->
           throw new IllegalArgumentException(
-              "--method должен быть rules, grobid, ollama, anystyle или all (все четыре метода)");
+              "--method должен быть rules, grobid, ollama, anystyle, hybrid или all (все четыре"
+                  + " метода; hybrid — отдельный метод)");
     };
   }
 }

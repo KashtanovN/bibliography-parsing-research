@@ -104,12 +104,17 @@ DOCUMENT_TYPE: 'Книга', 'Журнальная статья', 'Матери�
 
   public ParsedCitation parse(ResearchDataset.ParserInput input)
       throws IOException, InterruptedException {
+    return parseStructuredRequest(request(input.rawCitation()));
+  }
+
+  ParsedCitation parseStructuredRequest(ObjectNode request)
+      throws IOException, InterruptedException {
     var response =
         http.post(
             "api/chat",
             "application/json; charset=UTF-8",
             "application/json",
-            JSON.writeValueAsString(request(input.rawCitation())));
+            JSON.writeValueAsString(request));
     String body = ParserHttpClient.body(response);
     if (response.statusCode() != 200)
       throw new ParseFailure("Ollama HTTP " + response.statusCode(), body);
