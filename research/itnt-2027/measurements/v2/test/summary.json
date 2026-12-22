@@ -1,0 +1,12 @@
+{
+  "output" : "/Users/nikitakastanov/ChatGPT/NIR/output/bibliography-hybrid-itnt/research-runs/test-hybrid-replay-v2",
+  "records" : 400,
+  "replayVersion" : "hybrid-merge-v2",
+  "originalMergePolicyVersion" : "hybrid-merge-v1",
+  "replayMergeDurationMillis" : 94,
+  "statuses" : {
+    "hybrid" : {
+      "SUCCESS" : 400
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "records" : 90,
+  "output" : "/Users/nikitakastanov/ChatGPT/NIR/output/bibliography-hybrid-itnt/research-runs/dev-hybrid",
+  "statuses" : {
+    "hybrid" : {
+      "SUCCESS" : 90
+    }
+  }
+}

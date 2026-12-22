@@ -1,0 +1,1859 @@
+{
+  "createdAt" : "2026-12-22T00:04:06.467166Z",
+  "datasetSha256" : "0b2f9cb80ef53994e608f61677f7bc1b9d807b7bfcdcd08a97202d8d6f7a168d",
+  "split" : "test",
+  "records" : 400,
+  "normalizationVersion" : "field-evaluation-v2",
+  "results" : {
+    "hybrid" : {
+      "summary" : {
+        "records" : 400,
+        "success" : 400,
+        "empty" : 0,
+        "errors" : 0,
+        "tp" : 3731,
+        "fp" : 139,
+        "fn" : 191,
+        "precision" : 0.9640826873385013,
+        "recall" : 0.9513003569607343,
+        "microF1" : 0.9576488706365504,
+        "macroF1" : 0.953804132504882,
+        "macroFields" : 17,
+        "fullyCorrect" : 286,
+        "fullyCorrectEligible" : 400,
+        "fullyCorrectExcludedAmbiguous" : 0,
+        "fullyCorrectRate" : 0.715,
+        "extraFilledFields" : 8,
+        "conflictingFields" : 131
+      },
+      "fields" : {
+        "AUTHORS" : {
+          "tp" : 378,
+          "fp" : 8,
+          "fn" : 10,
+          "excludedAmbiguous" : 0,
+          "comparedNonEmptyPairs" : 388,
+          "precision" : 0.9792746113989638,
+          "recall" : 0.9742268041237113,
+          "f1" : 0.9767441860465116
+        },
+        "TITLE" : {
+          "tp" : 363,
+          "fp" : 37,
+          "fn" : 37,
+          "excludedAmbiguous" : 0,
+          "comparedNonEmptyPairs" : 400,
+          "precision" : 0.9075,
+          "recall" : 0.9075,
+          "f1" : 0.9075
+        },
+        "CONTAINER_TITLE" : {
+          "tp" : 248,
+          "fp" : 65,
+          "fn" : 63,
+          "excludedAmbiguous" : 0,
+          "comparedNonEmptyPairs" : 317,
+          "precision" : 0.792332268370607,
+          "recall" : 0.797427652733119,
+          "f1" : 0.7948717948717948
+        },
+        "YEAR" : {
+          "tp" : 394,
+          "fp" : 5,
+          "fn" : 4,
+          "excludedAmbiguous" : 0,
+          "comparedNonEmptyPairs" : 399,
+          "precision" : 0.9874686716791979,
+          "recall" : 0.9899497487437185,
+          "f1" : 0.9887076537013801
+        },
+        "VOLUME" : {
+          "tp" : 122,
+          "fp" : 1,
+          "fn" : 1,
+          "excludedAmbiguous" : 0,
+          "comparedNonEmptyPairs" : 124,
+          "precision" : 0.991869918699187,
+          "recall" : 0.991869918699187,
+          "f1" : 0.991869918699187
+        },
+        "ISSUE" : {
+          "tp" : 285,
+          "fp" : 3,
+          "fn" : 7,
+          "excludedAmbiguous" : 0,
+          "comparedNonEmptyPairs" : 292,
+          "precision" : 0.9895833333333334,
+          "recall" : 0.976027397260274,
+          "f1" : 0.9827586206896551
+        },
+        "PAGES" : {
+          "tp" : 383,
+          "fp" : 0,
+          "fn" : 8,
+          "excludedAmbiguous" : 0,
+          "comparedNonEmptyPairs" : 391,
+          "precision" : 1.0,
+          "recall" : 0.979539641943734,
+          "f1" : 0.9896640826873385
+        },
+        "PAGE_MEANING" : {
+          "tp" : 370,
+          "fp" : 0,
+          "fn" : 21,
+          "excludedAmbiguous" : 0,
+          "comparedNonEmptyPairs" : 391,
+          "precision" : 1.0,
+          "recall" : 0.9462915601023018,
+          "f1" : 0.9724047306176085
+        },
+        "PUBLISHER" : {
+          "tp" : 89,
+          "fp" : 1,
+          "fn" : 7,
+          "excludedAmbiguous" : 0,
+          "comparedNonEmptyPairs" : 96,
+          "precision" : 0.9888888888888889,
+          "recall" : 0.9270833333333334,
+          "f1" : 0.956989247311828
+        },
+        "CITY" : {
+          "tp" : 91,
+          "fp" : 0,
+          "fn" : 7,
+          "excludedAmbiguous" : 0,
+          "comparedNonEmptyPairs" : 98,
+          "precision" : 1.0,
+          "recall" : 0.9285714285714286,
+          "f1" : 0.9629629629629629
+        },
+        "EDITION" : {
+          "tp" : 3,
+          "fp" : 1,
+          "fn" : 1,
+          "excludedAmbiguous" : 0,
+          "comparedNonEmptyPairs" : 4,
+          "precision" : 0.75,
+          "recall" : 0.75,
+          "f1" : 0.75
+        },
+        "ISBN" : {
+          "tp" : 9,
+          "fp" : 0,
+          "fn" : 0,
+          "excludedAmbiguous" : 0,
+          "comparedNonEmptyPairs" : 9,
+          "precision" : 1.0,
+          "recall" : 1.0,
+          "f1" : 1.0
+        },
+        "URL" : {
+          "tp" : 198,
+          "fp" : 1,
+          "fn" : 2,
+          "excludedAmbiguous" : 0,
+          "comparedNonEmptyPairs" : 200,
+          "precision" : 0.9949748743718593,
+          "recall" : 0.99,
+          "f1" : 0.9924812030075187
+        },
+        "ACCESS_DATE" : {
+          "tp" : 22,
+          "fp" : 0,
+          "fn" : 0,
+          "excludedAmbiguous" : 0,
+          "comparedNonEmptyPairs" : 22,
+          "precision" : 1.0,
+          "recall" : 1.0,
+          "f1" : 1.0
+        },
+        "DOI" : {
+          "tp" : 178,
+          "fp" : 0,
+          "fn" : 0,
+          "excludedAmbiguous" : 0,
+          "comparedNonEmptyPairs" : 178,
+          "precision" : 1.0,
+          "recall" : 1.0,
+          "f1" : 1.0
+        },
+        "EDN" : {
+          "tp" : 219,
+          "fp" : 0,
+          "fn" : 2,
+          "excludedAmbiguous" : 0,
+          "comparedNonEmptyPairs" : 221,
+          "precision" : 1.0,
+          "recall" : 0.9909502262443439,
+          "f1" : 0.9954545454545455
+        },
+        "DOCUMENT_TYPE" : {
+          "tp" : 379,
+          "fp" : 17,
+          "fn" : 21,
+          "excludedAmbiguous" : 0,
+          "comparedNonEmptyPairs" : 400,
+          "precision" : 0.9570707070707071,
+          "recall" : 0.9475,
+          "f1" : 0.9522613065326633
+        }
+      },
+      "bySourceType" : {
+        "Диссертация" : {
+          "records" : 40,
+          "success" : 40,
+          "empty" : 0,
+          "errors" : 0,
+          "tp" : 267,
+          "fp" : 47,
+          "fn" : 49,
+          "precision" : 0.8503184713375797,
+          "recall" : 0.8449367088607594,
+          "microF1" : 0.8476190476190476,
+          "macroF1" : 0.8440490222135792,
+          "macroFields" : 11,
+          "fullyCorrect" : 1,
+          "fullyCorrectEligible" : 40,
+          "fullyCorrectExcludedAmbiguous" : 0,
+          "fullyCorrectRate" : 0.025,
+          "extraFilledFields" : 6,
+          "conflictingFields" : 41
+        },
+        "Журнальная статья" : {
+          "records" : 318,
+          "success" : 318,
+          "empty" : 0,
+          "errors" : 0,
+          "tp" : 3240,
+          "fp" : 24,
+          "fn" : 54,
+          "precision" : 0.9926470588235294,
+          "recall" : 0.9836065573770492,
+          "microF1" : 0.9881061299176578,
+          "macroF1" : 0.9900441778518487,
+          "macroFields" : 16,
+          "fullyCorrect" : 283,
+          "fullyCorrectEligible" : 318,
+          "fullyCorrectExcludedAmbiguous" : 0,
+          "fullyCorrectRate" : 0.889937106918239,
+          "extraFilledFields" : 0,
+          "conflictingFields" : 24
+        },
+        "ВКР" : {
+          "records" : 42,
+          "success" : 42,
+          "empty" : 0,
+          "errors" : 0,
+          "tp" : 224,
+          "fp" : 68,
+          "fn" : 88,
+          "precision" : 0.7671232876712328,
+          "recall" : 0.717948717948718,
+          "microF1" : 0.7417218543046358,
+          "macroF1" : 0.7393280772378347,
+          "macroFields" : 12,
+          "fullyCorrect" : 2,
+          "fullyCorrectEligible" : 42,
+          "fullyCorrectExcludedAmbiguous" : 0,
+          "fullyCorrectRate" : 0.047619047619047616,
+          "extraFilledFields" : 2,
+          "conflictingFields" : 66
+        }
+      },
+      "differences" : [ {
+        "id" : "R031",
+        "field" : "TITLE",
+        "kind" : "WRONG",
+        "expected" : "Влияние факторов среды на рост деревьев в сосняках Республики Марий Эл : монография",
+        "predicted" : "Влияние факторов среды на рост деревьев в сосняках Республики Марий Эл : монография. Йошкар-Ола : Поволжский государственный технологический университет",
+        "rawCitation" : "Демаков Ю.П. Влияние факторов среды на рост деревьев в сосняках Республики Марий Эл : монография. Йошкар-Ола : Поволжский государственный технологический университет, 2023. 480 с. URL: https://science.volgatech.net/editorialpublishingcenter/izdaniya/monografii/2023/DemakovYuP.pdf (дата обращения: 12.03.2025). EDN: QIZGAG",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R031",
+        "field" : "PAGE_MEANING",
+        "kind" : "MISSING",
+        "expected" : "Общий объём",
+        "predicted" : null,
+        "rawCitation" : "Демаков Ю.П. Влияние факторов среды на рост деревьев в сосняках Республики Марий Эл : монография. Йошкар-Ола : Поволжский государственный технологический университет, 2023. 480 с. URL: https://science.volgatech.net/editorialpublishingcenter/izdaniya/monografii/2023/DemakovYuP.pdf (дата обращения: 12.03.2025). EDN: QIZGAG",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R031",
+        "field" : "PUBLISHER",
+        "kind" : "MISSING",
+        "expected" : "Поволжский государственный технологический университет",
+        "predicted" : null,
+        "rawCitation" : "Демаков Ю.П. Влияние факторов среды на рост деревьев в сосняках Республики Марий Эл : монография. Йошкар-Ола : Поволжский государственный технологический университет, 2023. 480 с. URL: https://science.volgatech.net/editorialpublishingcenter/izdaniya/monografii/2023/DemakovYuP.pdf (дата обращения: 12.03.2025). EDN: QIZGAG",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R031",
+        "field" : "CITY",
+        "kind" : "MISSING",
+        "expected" : "Йошкар-Ола",
+        "predicted" : null,
+        "rawCitation" : "Демаков Ю.П. Влияние факторов среды на рост деревьев в сосняках Республики Марий Эл : монография. Йошкар-Ола : Поволжский государственный технологический университет, 2023. 480 с. URL: https://science.volgatech.net/editorialpublishingcenter/izdaniya/monografii/2023/DemakovYuP.pdf (дата обращения: 12.03.2025). EDN: QIZGAG",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R038",
+        "field" : "YEAR",
+        "kind" : "WRONG",
+        "expected" : "2024",
+        "predicted" : "1501",
+        "rawCitation" : "Шамаев Н.Д. Предпосылки существования вариаций врожденного иммунного ответа Galleria mellonella // Аграрный вестник Урала. 2024. Т. 24. № 11. С. 1492–1501. https://doi.org/10.32417/1997-4868-2024-24-11-1492-1501 EDN: WBXUNI",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R086",
+        "field" : "CONTAINER_TITLE",
+        "kind" : "WRONG",
+        "expected" : "Управление развитием крупномасштабных систем (MLSD’2023) : труды Шестнадцатой международной конференции",
+        "predicted" : "Управление развитием крупномасштабных систем (MLSD’2023) : труды Шестнадцатой международной конференции. Москва, 26–28 сентября 2023 года",
+        "rawCitation" : "Солдатов А.С., Солдатов Е.С., Богомолов А.В. Технологическая платформа синтеза цифрового двойника летательного аппарата на основе технологий киберфизических систем // Управление развитием крупномасштабных систем (MLSD’2023) : труды Шестнадцатой международной конференции. Москва, 26–28 сентября 2023 года. 2023. С. 1092–1099. https://doi.org/10.25728/mlsd.2023.1092",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R099",
+        "field" : "CONTAINER_TITLE",
+        "kind" : "WRONG",
+        "expected" : "Беларусь - 2030: государство, бизнес, наука, образование : материалы VI Международной научной конференции",
+        "predicted" : "Беларусь - 2030: государство, бизнес, наука, образование : материалы VI Международной научной конференции. Минск : Белорусский государственный университет",
+        "rawCitation" : "Борискевич А.И., Карпенко Е.М. Методы оценки лояльности персонала // Беларусь - 2030: государство, бизнес, наука, образование : материалы VI Международной научной конференции. Минск : Белорусский государственный университет, 2019. С. 292-294. EDN: QORSVY",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R099",
+        "field" : "PUBLISHER",
+        "kind" : "MISSING",
+        "expected" : "Белорусский государственный университет",
+        "predicted" : null,
+        "rawCitation" : "Борискевич А.И., Карпенко Е.М. Методы оценки лояльности персонала // Беларусь - 2030: государство, бизнес, наука, образование : материалы VI Международной научной конференции. Минск : Белорусский государственный университет, 2019. С. 292-294. EDN: QORSVY",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R099",
+        "field" : "CITY",
+        "kind" : "MISSING",
+        "expected" : "Минск",
+        "predicted" : null,
+        "rawCitation" : "Борискевич А.И., Карпенко Е.М. Методы оценки лояльности персонала // Беларусь - 2030: государство, бизнес, наука, образование : материалы VI Международной научной конференции. Минск : Белорусский государственный университет, 2019. С. 292-294. EDN: QORSVY",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R105",
+        "field" : "PAGE_MEANING",
+        "kind" : "MISSING",
+        "expected" : "Общий объём",
+        "predicted" : null,
+        "rawCitation" : "Воронов А.А. Введение в динамику сложных управляемых систем. Москва: Наука, 1985. 352 с. URL: https://reallib.org/reader?file=1212928&pg=3 (дата обращения: 21.11.2024).",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R110",
+        "field" : "PAGE_MEANING",
+        "kind" : "MISSING",
+        "expected" : "Общий объём",
+        "predicted" : null,
+        "rawCitation" : "Москаленко Г.М. Механика полета в атмосфере Венеры. Москва : Машиностроение, 1978. 232 с. URL: https://djvu.online/file/iE9FdDdSMGlrJ (дата обращения: 12.02.2025).",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R111",
+        "field" : "PAGE_MEANING",
+        "kind" : "MISSING",
+        "expected" : "Общий объём",
+        "predicted" : null,
+        "rawCitation" : "Полищук Г.М., Пичхадзе К.М. Автоматические космические аппараты для фундаментальных и прикладных научных исследований. Москва : МАИ-Принт, 2010. 660 с. URL: https://djvu.online/file/Mk44ff4exnXMB (дата обращения: 12.02.2025).",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R120",
+        "field" : "PAGE_MEANING",
+        "kind" : "MISSING",
+        "expected" : "Общий объём",
+        "predicted" : null,
+        "rawCitation" : "Липцер Р.Ш., Ширяев А.Н. Статистика случайных процессов: Нелинейная фильтрация и смежные вопросы. Москва : Наука,1974. 679 с. URL: https://djvu.online/file/368oebqImcvng (дата обращения: 20.03.2025).",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R122",
+        "field" : "PAGES",
+        "kind" : "MISSING",
+        "expected" : "736",
+        "predicted" : null,
+        "rawCitation" : "Лаврентьев М.А., Шабат Б.В. Методы теории функций комплексного переменного. Москва : Наука, 1987. 736 c. URL: https://djvu.online/file/MJmIl8DxPlJDL (дата обращения: 20.03.2025).",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R122",
+        "field" : "PAGE_MEANING",
+        "kind" : "MISSING",
+        "expected" : "Общий объём",
+        "predicted" : null,
+        "rawCitation" : "Лаврентьев М.А., Шабат Б.В. Методы теории функций комплексного переменного. Москва : Наука, 1987. 736 c. URL: https://djvu.online/file/MJmIl8DxPlJDL (дата обращения: 20.03.2025).",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R125",
+        "field" : "PAGE_MEANING",
+        "kind" : "MISSING",
+        "expected" : "Общий объём",
+        "predicted" : null,
+        "rawCitation" : "Колмогоров А.Н., Фомин С.В. Элементы теории функций и функционального анализа. Москва : Наука, 1976. 544 с. URL: https://djvu.online/file/acB4ODGXeJeSf (дата обращения: 20.03.2025).",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R126",
+        "field" : "PAGES",
+        "kind" : "MISSING",
+        "expected" : "528",
+        "predicted" : null,
+        "rawCitation" : "Джиган В.И. Адаптивная фильтрация сигналов: теория и алгоритмы. Москва : Техносфера, 2013. 528 c. ISBN 978-5-94836-342-4",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R126",
+        "field" : "PAGE_MEANING",
+        "kind" : "MISSING",
+        "expected" : "Общий объём",
+        "predicted" : null,
+        "rawCitation" : "Джиган В.И. Адаптивная фильтрация сигналов: теория и алгоритмы. Москва : Техносфера, 2013. 528 c. ISBN 978-5-94836-342-4",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R146",
+        "field" : "EDN",
+        "kind" : "MISSING",
+        "expected" : "KNJKIM",
+        "predicted" : null,
+        "rawCitation" : "Погорелова Л.А. Энтропийный подход к уп-равлению объемами незавершенного производства на предприятии // Вестник Сибирского института бизнеса и информационных технологий. 2025. Т. 14. № 4. С. 119-125. https://doi.org/10.24412/2225-8264-2025-4-1013 EDN KNJKIM",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R171",
+        "field" : "ISSUE",
+        "kind" : "MISSING",
+        "expected" : "2",
+        "predicted" : null,
+        "rawCitation" : "Босова Л.Л., Самылкина Н.Н., Босова А.Ю. Формирующее оценивание образовательных результатов обучающихся по информатике в основной школе // Информатика в школе. 2024. №. 2. С. 4–16. https://doi.org/10.32517/2221-1993-2024-23-2-4-16 EDN: AAMOKX",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R186",
+        "field" : "CONTAINER_TITLE",
+        "kind" : "WRONG",
+        "expected" : "Цифровая гуманитаристика и технологии в образовании (DHTE 2025) : сб. статей VI Междунар. науч.-практ. конф., 13–14 ноября 2025 г.",
+        "predicted" : "Цифровая гуманитаристика и технологии в образовании (DHTE 2025) : сб. статей VI Междунар. науч.-практ. конф., 13–14 ноября 2025 г",
+        "rawCitation" : "Глухов А.П., Синогина Е.С. Исследование готовности учащихся к внедрению интеллектуальных агентов педагогической поддержки в образовательную среду // Цифровая гуманитаристика и технологии в образовании (DHTE 2025) : сб. статей VI Междунар. науч.-практ. конф., 13–14 ноября 2025 г. / под ред. В.В. Рубцова, М.Г. Сороковой, Н.П. Радчиковой. М. : МГППУ, 2025. С. 119–132. URL: https://psyjournals.ru/nonserialpublications/dhte2025/contents/Glukhov_Sinogina (дата обращения: 07.01.2026).",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R186",
+        "field" : "DOCUMENT_TYPE",
+        "kind" : "WRONG",
+        "expected" : "Материал сборника",
+        "predicted" : "Журнальная статья",
+        "rawCitation" : "Глухов А.П., Синогина Е.С. Исследование готовности учащихся к внедрению интеллектуальных агентов педагогической поддержки в образовательную среду // Цифровая гуманитаристика и технологии в образовании (DHTE 2025) : сб. статей VI Междунар. науч.-практ. конф., 13–14 ноября 2025 г. / под ред. В.В. Рубцова, М.Г. Сороковой, Н.П. Радчиковой. М. : МГППУ, 2025. С. 119–132. URL: https://psyjournals.ru/nonserialpublications/dhte2025/contents/Glukhov_Sinogina (дата обращения: 07.01.2026).",
+        "lexicalPresence" : "DERIVED_FIELD"
+      }, {
+        "id" : "R191",
+        "field" : "ISSUE",
+        "kind" : "WRONG",
+        "expected" : "5-1(8)",
+        "predicted" : "5-1",
+        "rawCitation" : "Репкина Н.Г. Прогнозирование успешности образования студентов технических направлений подготовки с использованием искусственных нейронных сетей // Альманах мировой науки. 2016. № 5-1(8). С. 92–95. EDN: WBOOQH",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R201",
+        "field" : "PAGE_MEANING",
+        "kind" : "MISSING",
+        "expected" : "Общий объём",
+        "predicted" : null,
+        "rawCitation" : "Семенова А.А. Вселенная новых видов искусства: погружение в Digital art : монография. М. : Ай Пи Ар Медиа, 2022. 132 с. https://doi.org/10.23682/120283",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R218",
+        "field" : "ISSUE",
+        "kind" : "WRONG",
+        "expected" : "4-3 (30)",
+        "predicted" : "4-3",
+        "rawCitation" : "Вейнмейстер А.В. Эрнст Кассирер - неокантианец? // Исторические, философские, политические и юридические науки, культурология и искусствоведение. Вопросы теории и практики. 2013. № 4-3 (30). С. 32-35. EDN: PWRBGD",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R220",
+        "field" : "AUTHORS",
+        "kind" : "WRONG",
+        "expected" : "Тетюев Л. И.",
+        "predicted" : "Тетюев Л. И. Э.",
+        "rawCitation" : "Тетюев Л.И. Э. Кассирер и критическая этика Канта: вопрос об интерпретациях // Вестник Российского университета дружбы народов. Серия: Философия. 2018. Т. 22. № 1. С. 65–75. https://doi.org/10.22363/2313-2302-2018-22-1-65-75 EDN: YTYAPZ",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R220",
+        "field" : "TITLE",
+        "kind" : "WRONG",
+        "expected" : "Э. Кассирер и критическая этика Канта: вопрос об интерпретациях",
+        "predicted" : "Кассирер и критическая этика Канта: вопрос об интерпретациях",
+        "rawCitation" : "Тетюев Л.И. Э. Кассирер и критическая этика Канта: вопрос об интерпретациях // Вестник Российского университета дружбы народов. Серия: Философия. 2018. Т. 22. № 1. С. 65–75. https://doi.org/10.22363/2313-2302-2018-22-1-65-75 EDN: YTYAPZ",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R222",
+        "field" : "AUTHORS",
+        "kind" : "WRONG",
+        "expected" : "Линевская Д. О.",
+        "predicted" : "Линевская Д. О. Н. | Бердяев Н.",
+        "rawCitation" : "Линевская Д.О. Н. Бердяев, Н. Лосский и С. Франк о природе ценностей // Известия РГПУ им. А.И. Герцена. 2008. № 70-1. С. 218-222. EDN: KUVQVV",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R222",
+        "field" : "TITLE",
+        "kind" : "WRONG",
+        "expected" : "Н. Бердяев, Н. Лосский и С. Франк о природе ценностей",
+        "predicted" : "Лосский и С. Франк о природе ценностей",
+        "rawCitation" : "Линевская Д.О. Н. Бердяев, Н. Лосский и С. Франк о природе ценностей // Известия РГПУ им. А.И. Герцена. 2008. № 70-1. С. 218-222. EDN: KUVQVV",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R231",
+        "field" : "CONTAINER_TITLE",
+        "kind" : "WRONG",
+        "expected" : "«Я рад, что стал монголоведом». К 85-летию С.К. Рощина",
+        "predicted" : "«Я рад, что стал монголоведом». К 85-летию С.К. Рощина. Москва : 2015",
+        "rawCitation" : "Скородумова Л.Г. Евразийство в современной культуре Монголии // «Я рад, что стал монголоведом». К 85-летию С.К. Рощина. Москва : 2015. С. 166-176.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R231",
+        "field" : "DOCUMENT_TYPE",
+        "kind" : "WRONG",
+        "expected" : "Раздел книги",
+        "predicted" : "Журнальная статья",
+        "rawCitation" : "Скородумова Л.Г. Евразийство в современной культуре Монголии // «Я рад, что стал монголоведом». К 85-летию С.К. Рощина. Москва : 2015. С. 166-176.",
+        "lexicalPresence" : "DERIVED_FIELD"
+      }, {
+        "id" : "R239",
+        "field" : "ISSUE",
+        "kind" : "MISSING",
+        "expected" : "3",
+        "predicted" : null,
+        "rawCitation" : "Ениколопов С.Н., Ковалёв А.К., Кузнецова Ю.М., Старостина Е.В., Чудова Н.В. Признаки, характерные для текстов, написанных в состоянии фрустрации // Вестник Московского университета. Серия 14. Психология. 2019. №. 3 С. 66-85. https://doi.org/10.11621/vsp.2019.03.66 EDN: XDBMYJ",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R251",
+        "field" : "CONTAINER_TITLE",
+        "kind" : "WRONG",
+        "expected" : "Педагогика и логика",
+        "predicted" : "Педагогика и логика. Москва : Касталь",
+        "rawCitation" : "Щедровицкий Г.П. Система педагогических исследований (методологический анализ) // Педагогика и логика. Москва : Касталь, 1993. С. 16–200.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R251",
+        "field" : "DOCUMENT_TYPE",
+        "kind" : "WRONG",
+        "expected" : "Раздел книги",
+        "predicted" : "Журнальная статья",
+        "rawCitation" : "Щедровицкий Г.П. Система педагогических исследований (методологический анализ) // Педагогика и логика. Москва : Касталь, 1993. С. 16–200.",
+        "lexicalPresence" : "DERIVED_FIELD"
+      }, {
+        "id" : "R255",
+        "field" : "AUTHORS",
+        "kind" : "WRONG",
+        "expected" : "Моросанова В. И. | Кондратюк Н. Г.",
+        "predicted" : "Моросанова В. И. | Кондратюк Н. Г. | Опросник В. И.",
+        "rawCitation" : "Моросанова В.И., Кондратюк Н.Г. Опросник В.И. Моросановой «Стиль саморегуляции поведения – 2020» // Вопросы психологии. 2020. № 4. С. 155–167. EDN: XLPKCR",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R255",
+        "field" : "TITLE",
+        "kind" : "WRONG",
+        "expected" : "Опросник В.И. Моросановой «Стиль саморегуляции поведения – 2020»",
+        "predicted" : "Моросановой «Стиль саморегуляции поведения – 2020»",
+        "rawCitation" : "Моросанова В.И., Кондратюк Н.Г. Опросник В.И. Моросановой «Стиль саморегуляции поведения – 2020» // Вопросы психологии. 2020. № 4. С. 155–167. EDN: XLPKCR",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R256",
+        "field" : "ISSUE",
+        "kind" : "MISSING",
+        "expected" : "2",
+        "predicted" : null,
+        "rawCitation" : "Моросанова В.И., Кондратюк Н.Г., Потанина А.М. Регуляторные ресурсы профессионального самоопределения обучающихся в условиях стресса: исследовательские подходы и теоретические основания // Вестник Московского университета. Серия 14. Психология. 2024. №. 2. С. 31–60. https://doi.org/10.11621/LPJ-24-14 EDN: OXNFWD",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R265",
+        "field" : "ISSUE",
+        "kind" : "WRONG",
+        "expected" : "12-3 (114)",
+        "predicted" : "12-3",
+        "rawCitation" : "Куликова Т.И., Степанова Н.А. Психолого-педагогические проблемы интеграции детей-билингвов в образовательную среду // Международный научно-исследовательский журнал. 2021. № 12-3 (114). С. 159–165. https://doi.org/10.23670/IRJ.2021.114.12.110 EDN: EHWXMZ",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R276",
+        "field" : "AUTHORS",
+        "kind" : "WRONG",
+        "expected" : "Слабинский В. Ю.",
+        "predicted" : "Слабинский В. Ю. | Вклад А. Ф.",
+        "rawCitation" : "Слабинский В.Ю. Вклад А.Ф. Лазурского в становление Петербургской (Ленинградской) школы психотерапии: к 150-летию со дня рождения // Вестник Российского университета дружбы народов. Серия: Психология и педагогика, 2024. Т. 21. № 3. С. 949–959. http://doi.org/10.22363/2313-1683-2024-21-3-949-959 EDN: HUIZSY",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R276",
+        "field" : "TITLE",
+        "kind" : "WRONG",
+        "expected" : "Вклад А.Ф. Лазурского в становление Петербургской (Ленинградской) школы психотерапии: к 150-летию со дня рождения",
+        "predicted" : "Лазурского в становление Петербургской (Ленинградской) школы психотерапии: к 150-летию со дня рождения",
+        "rawCitation" : "Слабинский В.Ю. Вклад А.Ф. Лазурского в становление Петербургской (Ленинградской) школы психотерапии: к 150-летию со дня рождения // Вестник Российского университета дружбы народов. Серия: Психология и педагогика, 2024. Т. 21. № 3. С. 949–959. http://doi.org/10.22363/2313-1683-2024-21-3-949-959 EDN: HUIZSY",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R331",
+        "field" : "PAGE_MEANING",
+        "kind" : "MISSING",
+        "expected" : "Общий объём",
+        "predicted" : null,
+        "rawCitation" : "Ильина И.Н., Коно М. Трансформация подходов к развитию «умного города». М. : Изд. дом Высшей школы экономики, 2023. 273 с. https://doi.org/10.17323/978-5-7598-2579-1 EDN: WCUQKP",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R344",
+        "field" : "TITLE",
+        "kind" : "WRONG",
+        "expected" : "Прикладная механика твердого деформируемого тела : сопротивление материалов с элементами теории сплошных сред и строительной механики",
+        "predicted" : "Прикладная механика твердого деформируемого тела : сопротивление материалов с элементами теории сплошных сред и строительной механики. Т. III",
+        "rawCitation" : "Филин А.П. Прикладная механика твердого деформируемого тела : сопротивление материалов с элементами теории сплошных сред и строительной механики. Т. III. Москва : Наука, 1981. 480 с. URL: https://djvu.online/file/rrZaPLb2PDUM9 (дата обращения: 22.01.2025).",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R344",
+        "field" : "VOLUME",
+        "kind" : "MISSING",
+        "expected" : "III",
+        "predicted" : null,
+        "rawCitation" : "Филин А.П. Прикладная механика твердого деформируемого тела : сопротивление материалов с элементами теории сплошных сред и строительной механики. Т. III. Москва : Наука, 1981. 480 с. URL: https://djvu.online/file/rrZaPLb2PDUM9 (дата обращения: 22.01.2025).",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R344",
+        "field" : "PAGE_MEANING",
+        "kind" : "MISSING",
+        "expected" : "Общий объём",
+        "predicted" : null,
+        "rawCitation" : "Филин А.П. Прикладная механика твердого деформируемого тела : сопротивление материалов с элементами теории сплошных сред и строительной механики. Т. III. Москва : Наука, 1981. 480 с. URL: https://djvu.online/file/rrZaPLb2PDUM9 (дата обращения: 22.01.2025).",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R348",
+        "field" : "PAGE_MEANING",
+        "kind" : "MISSING",
+        "expected" : "Общий объём",
+        "predicted" : null,
+        "rawCitation" : "Власов В.З. Избранные труды : в 3 т. Москва : Изд-во АН СССР, 1962. 528 с. URL: https://thelib.net/1240368vlasov-vz-izbrannye-trudy-v-3-h-tomah.html (дата обращения: 20.02.2025).",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R350",
+        "field" : "PAGE_MEANING",
+        "kind" : "MISSING",
+        "expected" : "Общий объём",
+        "predicted" : null,
+        "rawCitation" : "Михлин С.Г. Численная реализация вариационных методов. Москва : Наука, 1966. 432 с. URL: https:// publ.lib.ru/ARCHIVES/M/MIHLIN_Solomon_Grigor'evich_(matematik)/ (дата обращения: 20.02.2025).",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R350",
+        "field" : "URL",
+        "kind" : "MISSING",
+        "expected" : "https://publ.lib.ru/ARCHIVES/M/MIHLIN_Solomon_Grigor'evich_(matematik)/",
+        "predicted" : null,
+        "rawCitation" : "Михлин С.Г. Численная реализация вариационных методов. Москва : Наука, 1966. 432 с. URL: https:// publ.lib.ru/ARCHIVES/M/MIHLIN_Solomon_Grigor'evich_(matematik)/ (дата обращения: 20.02.2025).",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R358",
+        "field" : "EDN",
+        "kind" : "MISSING",
+        "expected" : "RUOFTA",
+        "predicted" : null,
+        "rawCitation" : "Кужахметова Э.Р. Напряженно-деформированное состояние цилиндро-плитно-вантового покрытия здания (сооружения) с различными формами наружного опорного контура // Строительная механика инженерных конструкций и сооружений. 2020. Т. 16. № 2. С. 95-110. http://doi.org/10.22363/1815-5235-2020-16-2-95-110 EDN RUOFTA",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R360",
+        "field" : "PAGE_MEANING",
+        "kind" : "MISSING",
+        "expected" : "Общий объём",
+        "predicted" : null,
+        "rawCitation" : "Вознесенский Е.А. Поведение грунтов при динамических нагрузках. Москва : МГУ, 1997. 286 с. ISBN 5-211-03722 URL: https://djvu.online/file/1plA0BadJxR6c (дата обращения: 12.01.2025)",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R362",
+        "field" : "PAGE_MEANING",
+        "kind" : "MISSING",
+        "expected" : "Общий объём",
+        "predicted" : null,
+        "rawCitation" : "Прокопович А.А. Сопротивление изгибу железобетонных конструкций с различными условиями сцепления продольной арматуры с бетоном. Самара : НВФ «Сенсоры. Модули, Системы», 2000. 296 с. URL: https://djvu.online/file/XP8BprJZYRgEp (дата обращения: 20.04.2025).",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R395",
+        "field" : "PAGES",
+        "kind" : "MISSING",
+        "expected" : "404",
+        "predicted" : null,
+        "rawCitation" : "Кюри П. Избранные труды. Москва : Наука, 1966. 404 c.",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R395",
+        "field" : "PAGE_MEANING",
+        "kind" : "MISSING",
+        "expected" : "Общий объём",
+        "predicted" : null,
+        "rawCitation" : "Кюри П. Избранные труды. Москва : Наука, 1966. 404 c.",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R397",
+        "field" : "CONTAINER_TITLE",
+        "kind" : "WRONG",
+        "expected" : "Сварка в России - 2019: современное состояние и перспективы : тезисы докладов Междунар. конф.",
+        "predicted" : "Сварка в России - 2019: современное состояние и перспективы : тезисы докладов Междунар. конф., Томск, 03-07 сентября 2019 г. Томск : СТТ",
+        "rawCitation" : "Москвичев В.В. Ресурсное проектирование и безопасность крупногабаритных сварных конструкций // Сварка в России - 2019: современное состояние и перспективы : тезисы докладов Междунар. конф., Томск, 03-07 сентября 2019 г. Томск : СТТ, 2019. С. 209. EDN: RSOPYO",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R397",
+        "field" : "DOCUMENT_TYPE",
+        "kind" : "WRONG",
+        "expected" : "Материал сборника",
+        "predicted" : "Журнальная статья",
+        "rawCitation" : "Москвичев В.В. Ресурсное проектирование и безопасность крупногабаритных сварных конструкций // Сварка в России - 2019: современное состояние и перспективы : тезисы докладов Междунар. конф., Томск, 03-07 сентября 2019 г. Томск : СТТ, 2019. С. 209. EDN: RSOPYO",
+        "lexicalPresence" : "DERIVED_FIELD"
+      }, {
+        "id" : "R401",
+        "field" : "TITLE",
+        "kind" : "WRONG",
+        "expected" : "СТО 4.2–07–2014 Система менеджмента качества. Основные требования к построению, изложению и оформлению документов учебной деятельности",
+        "predicted" : "СТО 4.2–07–2014 Система менеджмента качества. Основные требова- ния к построению, изложению и оформлению документов учебной деятельно- сти. Введен 30.12",
+        "rawCitation" : "СТО 4.2–07–2014 Система менеджмента качества. Основные требова-\nния к построению, изложению и оформлению документов учебной деятельно-\nсти. Введен 30.12.2013. Красноярск: ИПК СФУ, 2014. – 60 с.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R401",
+        "field" : "DOCUMENT_TYPE",
+        "kind" : "WRONG",
+        "expected" : "Стандарт",
+        "predicted" : "Книга",
+        "rawCitation" : "СТО 4.2–07–2014 Система менеджмента качества. Основные требова-\nния к построению, изложению и оформлению документов учебной деятельно-\nсти. Введен 30.12.2013. Красноярск: ИПК СФУ, 2014. – 60 с.",
+        "lexicalPresence" : "DERIVED_FIELD"
+      }, {
+        "id" : "R402",
+        "field" : "TITLE",
+        "kind" : "WRONG",
+        "expected" : "Выполнение выпускной квалификационной работы по направлению 09.03.03 «Прикладная информатика»: учебно-методическое пособие",
+        "predicted" : "Выполнение выпускной квалификационной работы по направлению 09.03.03 «Прикладная информатика»: учебно-методическое пособие [Текст]",
+        "rawCitation" : "Выполнение выпускной квалификационной работы по направлению\n09.03.03 «Прикладная информатика»: учебно-методическое пособие [Текст] /\nсост. А. В. Федорова. – Красноярск: СФУ, 2016. – 36 с.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R403",
+        "field" : "TITLE",
+        "kind" : "WRONG",
+        "expected" : "Критерии оценки эффективности государственной поддержки",
+        "predicted" : "Критерии оценки эффектив- ности государственной поддержки",
+        "rawCitation" : "Пыжикова Н.И., Титова Е.В., Козлов М.А. Критерии оценки эффектив-\nности государственной поддержки // Успехи современной науки. – 2015. – № 3.\n– С. 5–7.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R403",
+        "field" : "CONTAINER_TITLE",
+        "kind" : "WRONG",
+        "expected" : "Успехи современной науки",
+        "predicted" : "Успехи современной науки. – 2015",
+        "rawCitation" : "Пыжикова Н.И., Титова Е.В., Козлов М.А. Критерии оценки эффектив-\nности государственной поддержки // Успехи современной науки. – 2015. – № 3.\n– С. 5–7.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R406",
+        "field" : "TITLE",
+        "kind" : "WRONG",
+        "expected" : "Управление: понятие, признаки, виды",
+        "predicted" : "Административное право РФ [Электронный ресурс] : Управление: по- нятие, признаки, виды",
+        "rawCitation" : "Административное право РФ [Электронный ресурс] : Управление: по-\nнятие, признаки, виды. – Режим доступа: http://lawbook.online/ administrativnoe-\npravo-uchebniki/upravlenie-ponyatie-priznaki-17407.html.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R406",
+        "field" : "CONTAINER_TITLE",
+        "kind" : "MISSING",
+        "expected" : "Административное право РФ",
+        "predicted" : null,
+        "rawCitation" : "Административное право РФ [Электронный ресурс] : Управление: по-\nнятие, признаки, виды. – Режим доступа: http://lawbook.online/ administrativnoe-\npravo-uchebniki/upravlenie-ponyatie-priznaki-17407.html.",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R406",
+        "field" : "URL",
+        "kind" : "WRONG",
+        "expected" : "http://lawbook.online/administrativnoe-pravo-uchebniki/upravlenie-ponyatie-priznaki-17407.html",
+        "predicted" : "http://lawbook.online/",
+        "rawCitation" : "Административное право РФ [Электронный ресурс] : Управление: по-\nнятие, признаки, виды. – Режим доступа: http://lawbook.online/ administrativnoe-\npravo-uchebniki/upravlenie-ponyatie-priznaki-17407.html.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R406",
+        "field" : "DOCUMENT_TYPE",
+        "kind" : "WRONG",
+        "expected" : "Сетевой документ",
+        "predicted" : "Сайт",
+        "rawCitation" : "Административное право РФ [Электронный ресурс] : Управление: по-\nнятие, признаки, виды. – Режим доступа: http://lawbook.online/ administrativnoe-\npravo-uchebniki/upravlenie-ponyatie-priznaki-17407.html.",
+        "lexicalPresence" : "DERIVED_FIELD"
+      }, {
+        "id" : "R407",
+        "field" : "AUTHORS",
+        "kind" : "WRONG",
+        "expected" : "Берваль А. В. | Романова А. И.",
+        "predicted" : "Берваль А. В.",
+        "rawCitation" : "Берваль, А.В. Управление рисками основных участников рынка доле-\nвого строительства жилья : монография / А.В. Берваль, А.И. Романова. – М.:\nНИЦ ИНФРА–М, 2014. – 154 с.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R407",
+        "field" : "TITLE",
+        "kind" : "WRONG",
+        "expected" : "Управление рисками основных участников рынка долевого строительства жилья: монография",
+        "predicted" : "Управление рисками основных участников рынка доле- вого строительства жилья : монография",
+        "rawCitation" : "Берваль, А.В. Управление рисками основных участников рынка доле-\nвого строительства жилья : монография / А.В. Берваль, А.И. Романова. – М.:\nНИЦ ИНФРА–М, 2014. – 154 с.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R408",
+        "field" : "CONTAINER_TITLE",
+        "kind" : "WRONG",
+        "expected" : "Социология управления: Учебник",
+        "predicted" : "Социология управления : Учебник. – М. : Изд-во РАГС",
+        "rawCitation" : "Волков, Ю. Е. Управление как вид социальной деятельности / Ю. Е.\nВолков // Социология управления : Учебник. – М. : Изд-во РАГС, 2006. – С. 83–\n103.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R408",
+        "field" : "DOCUMENT_TYPE",
+        "kind" : "WRONG",
+        "expected" : "Раздел книги",
+        "predicted" : "Журнальная статья",
+        "rawCitation" : "Волков, Ю. Е. Управление как вид социальной деятельности / Ю. Е.\nВолков // Социология управления : Учебник. – М. : Изд-во РАГС, 2006. – С. 83–\n103.",
+        "lexicalPresence" : "DERIVED_FIELD"
+      }, {
+        "id" : "R411",
+        "field" : "TITLE",
+        "kind" : "WRONG",
+        "expected" : "Система государственного и муниципального управления: учебник",
+        "predicted" : "Система государственного и муниципального управле- ния: учебник",
+        "rawCitation" : "Чиркин В. Е. Система государственного и муниципального управле-\nния: учебник / В. Е. Чиркин. − 5-е изд., пересмотр. − М.: Норма: ИНФРА–М,\n2013. − 432 с.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R413",
+        "field" : "TITLE",
+        "kind" : "WRONG",
+        "expected" : "Система государственного и муниципального управления: учебное пособие",
+        "predicted" : "Система государственного и муниципального управления : учебное пособие",
+        "rawCitation" : "Рой, О. М. Система государственного и муниципального управления :\nучебное пособие / О. М. Рой. – 3-е изд. – СПб. : Питер. – 2009. – 14 с.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R414",
+        "field" : "AUTHORS",
+        "kind" : "WRONG",
+        "expected" : "Шедько Ю. Н. | Миндлин Ю. Б. | Цыпин И. С. | [и др.]",
+        "predicted" : "Шедько Ю. Н. | [и др.]",
+        "rawCitation" : "Шедько, Ю.Н. Система государственного и муниципального управле-\nния: учебник для бакалавров / Ю. Н. Шедько, Ю. Б. Миндлин, И. С. Цыпин [и\nдр.]; под ред. Ю. Н. Шедько. − М.: Издательство Юрайт, 2013. − 570 с.",
+        "lexicalPresence" : "NOT_LEXICALLY_FOUND"
+      }, {
+        "id" : "R414",
+        "field" : "TITLE",
+        "kind" : "WRONG",
+        "expected" : "Система государственного и муниципального управления: учебник для бакалавров",
+        "predicted" : "Система государственного и муниципального управле- ния: учебник для бакалавров",
+        "rawCitation" : "Шедько, Ю.Н. Система государственного и муниципального управле-\nния: учебник для бакалавров / Ю. Н. Шедько, Ю. Б. Миндлин, И. С. Цыпин [и\nдр.]; под ред. Ю. Н. Шедько. − М.: Издательство Юрайт, 2013. − 570 с.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R417",
+        "field" : "TITLE",
+        "kind" : "WRONG",
+        "expected" : "Административное право: пособие для сдачи экзамена",
+        "predicted" : "Административное право: пособие для сдачи экзаме- на",
+        "rawCitation" : "Макарейко, Н.В. Административное право: пособие для сдачи экзаме-\nна / Н.В. Макарейко. – 3-е изд., перераб. и доп. – М., 2014. – 212 с.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R417",
+        "field" : "CITY",
+        "kind" : "MISSING",
+        "expected" : "М.",
+        "predicted" : null,
+        "rawCitation" : "Макарейко, Н.В. Административное право: пособие для сдачи экзаме-\nна / Н.В. Макарейко. – 3-е изд., перераб. и доп. – М., 2014. – 212 с.",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R417",
+        "field" : "EDITION",
+        "kind" : "WRONG",
+        "expected" : "3-е изд., перераб. и доп.",
+        "predicted" : "3-е изд., перераб.",
+        "rawCitation" : "Макарейко, Н.В. Административное право: пособие для сдачи экзаме-\nна / Н.В. Макарейко. – 3-е изд., перераб. и доп. – М., 2014. – 212 с.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R419",
+        "field" : "TITLE",
+        "kind" : "WRONG",
+        "expected" : "Табель о рангах всех чинов 24 января 1722 г.",
+        "predicted" : "Исторический факультет МГУ им. М.В. Ломоносова [Электронный ресурс] : Табель о рангах всех чинов 24 января 1722 г",
+        "rawCitation" : "Исторический факультет МГУ им. М.В. Ломоносова [Электронный\nресурс] : Табель о рангах всех чинов 24 января 1722 г. – Режим доступа:\nhttp://www.hist.msu.ru/ER/Etext/tabel.htm.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R419",
+        "field" : "CONTAINER_TITLE",
+        "kind" : "MISSING",
+        "expected" : "Исторический факультет МГУ им. М.В. Ломоносова",
+        "predicted" : null,
+        "rawCitation" : "Исторический факультет МГУ им. М.В. Ломоносова [Электронный\nресурс] : Табель о рангах всех чинов 24 января 1722 г. – Режим доступа:\nhttp://www.hist.msu.ru/ER/Etext/tabel.htm.",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R419",
+        "field" : "YEAR",
+        "kind" : "EXTRA",
+        "expected" : null,
+        "predicted" : "1722",
+        "rawCitation" : "Исторический факультет МГУ им. М.В. Ломоносова [Электронный\nресурс] : Табель о рангах всех чинов 24 января 1722 г. – Режим доступа:\nhttp://www.hist.msu.ru/ER/Etext/tabel.htm.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R419",
+        "field" : "DOCUMENT_TYPE",
+        "kind" : "WRONG",
+        "expected" : "Сетевой документ",
+        "predicted" : "Сайт",
+        "rawCitation" : "Исторический факультет МГУ им. М.В. Ломоносова [Электронный\nресурс] : Табель о рангах всех чинов 24 января 1722 г. – Режим доступа:\nhttp://www.hist.msu.ru/ER/Etext/tabel.htm.",
+        "lexicalPresence" : "DERIVED_FIELD"
+      }, {
+        "id" : "R421",
+        "field" : "TITLE",
+        "kind" : "WRONG",
+        "expected" : "Русское государственное право ч. 1 Верховная власть и ее органы",
+        "predicted" : "Русское государственное право ч. 1 Верховная власть и ее органы. Казань",
+        "rawCitation" : "Ивановский В.В. Русское государственное право ч. 1 Верховная\nвласть и ее органы. Казань, 1896. – 578 с.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R421",
+        "field" : "CITY",
+        "kind" : "MISSING",
+        "expected" : "Казань",
+        "predicted" : null,
+        "rawCitation" : "Ивановский В.В. Русское государственное право ч. 1 Верховная\nвласть и ее органы. Казань, 1896. – 578 с.",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R421",
+        "field" : "DOCUMENT_TYPE",
+        "kind" : "MISSING",
+        "expected" : "Книга",
+        "predicted" : null,
+        "rawCitation" : "Ивановский В.В. Русское государственное право ч. 1 Верховная\nвласть и ее органы. Казань, 1896. – 578 с.",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R422",
+        "field" : "TITLE",
+        "kind" : "WRONG",
+        "expected" : "Государственная и муниципальная служба",
+        "predicted" : "Государственная и муниципальная служба. Феникс",
+        "rawCitation" : "Щербаков Ю.Н. Государственная и муниципальная служба. Феникс,\n2007. – 8 с.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R422",
+        "field" : "PUBLISHER",
+        "kind" : "MISSING",
+        "expected" : "Феникс",
+        "predicted" : null,
+        "rawCitation" : "Щербаков Ю.Н. Государственная и муниципальная служба. Феникс,\n2007. – 8 с.",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R422",
+        "field" : "DOCUMENT_TYPE",
+        "kind" : "MISSING",
+        "expected" : "Книга",
+        "predicted" : null,
+        "rawCitation" : "Щербаков Ю.Н. Государственная и муниципальная служба. Феникс,\n2007. – 8 с.",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R424",
+        "field" : "TITLE",
+        "kind" : "WRONG",
+        "expected" : "Конституция Российской Федерации: принята всенародным голосованием 12.12.1993",
+        "predicted" : "Конституция Российской Федерации: принята всенародным голосова- нием 12.12.1993",
+        "rawCitation" : "Конституция Российской Федерации: принята всенародным голосова-\nнием 12.12.1993 // Собрание законодательства РФ. – 2014. − № 31. – Ст. 4398.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R424",
+        "field" : "CONTAINER_TITLE",
+        "kind" : "WRONG",
+        "expected" : "Собрание законодательства РФ",
+        "predicted" : "Собрание законодательства РФ. – 2014. − № 31. – Ст. 4398",
+        "rawCitation" : "Конституция Российской Федерации: принята всенародным голосова-\nнием 12.12.1993 // Собрание законодательства РФ. – 2014. − № 31. – Ст. 4398.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R424",
+        "field" : "PAGES",
+        "kind" : "MISSING",
+        "expected" : "4398",
+        "predicted" : null,
+        "rawCitation" : "Конституция Российской Федерации: принята всенародным голосова-\nнием 12.12.1993 // Собрание законодательства РФ. – 2014. − № 31. – Ст. 4398.",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R424",
+        "field" : "PAGE_MEANING",
+        "kind" : "MISSING",
+        "expected" : "Номер статьи нормативного издания",
+        "predicted" : null,
+        "rawCitation" : "Конституция Российской Федерации: принята всенародным голосова-\nнием 12.12.1993 // Собрание законодательства РФ. – 2014. − № 31. – Ст. 4398.",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R425",
+        "field" : "TITLE",
+        "kind" : "WRONG",
+        "expected" : "Федеральный закон «О государственной гражданской службе Российской Федерации»: федеральный закон от 27.07.2004 №79-ФЗ",
+        "predicted" : "Федеральный закон «О государственной гражданской службе Россий- ской Федерации»: федеральный закон от 27.07.2004 №79-ФЗ",
+        "rawCitation" : "Федеральный закон «О государственной гражданской службе Россий-\nской Федерации»: федеральный закон от 27.07.2004 №79-ФЗ// Собрание зако-\nнодательства РФ. – 2004. − № 31. – Ст. 3215.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R425",
+        "field" : "CONTAINER_TITLE",
+        "kind" : "WRONG",
+        "expected" : "Собрание законодательства РФ",
+        "predicted" : "Собрание зако- нодательства РФ. – 2004. − № 31. – Ст. 3215",
+        "rawCitation" : "Федеральный закон «О государственной гражданской службе Россий-\nской Федерации»: федеральный закон от 27.07.2004 №79-ФЗ// Собрание зако-\nнодательства РФ. – 2004. − № 31. – Ст. 3215.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R425",
+        "field" : "PAGES",
+        "kind" : "MISSING",
+        "expected" : "3215",
+        "predicted" : null,
+        "rawCitation" : "Федеральный закон «О государственной гражданской службе Россий-\nской Федерации»: федеральный закон от 27.07.2004 №79-ФЗ// Собрание зако-\nнодательства РФ. – 2004. − № 31. – Ст. 3215.",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R425",
+        "field" : "PAGE_MEANING",
+        "kind" : "MISSING",
+        "expected" : "Номер статьи нормативного издания",
+        "predicted" : null,
+        "rawCitation" : "Федеральный закон «О государственной гражданской службе Россий-\nской Федерации»: федеральный закон от 27.07.2004 №79-ФЗ// Собрание зако-\nнодательства РФ. – 2004. − № 31. – Ст. 3215.",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R425",
+        "field" : "DOCUMENT_TYPE",
+        "kind" : "WRONG",
+        "expected" : "Нормативный акт",
+        "predicted" : "Нормативный документ",
+        "rawCitation" : "Федеральный закон «О государственной гражданской службе Россий-\nской Федерации»: федеральный закон от 27.07.2004 №79-ФЗ// Собрание зако-\nнодательства РФ. – 2004. − № 31. – Ст. 3215.",
+        "lexicalPresence" : "DERIVED_FIELD"
+      }, {
+        "id" : "R426",
+        "field" : "TITLE",
+        "kind" : "WRONG",
+        "expected" : "Федеральный закон «О системе государственной службы РФ»: Федеральный закон от 27.05.2003 № 58-ФЗ",
+        "predicted" : "Федеральный закон «О системе государственной службы РФ»: Феде- ральный закон от 27.05.2003 № 58-ФЗ",
+        "rawCitation" : "Федеральный закон «О системе государственной службы РФ»: Феде-\nральный закон от 27.05.2003 № 58-ФЗ // Российская газета . – 2003. −№ 103.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R426",
+        "field" : "CONTAINER_TITLE",
+        "kind" : "WRONG",
+        "expected" : "Российская газета",
+        "predicted" : "Российская газета . – 2003. −№ 103",
+        "rawCitation" : "Федеральный закон «О системе государственной службы РФ»: Феде-\nральный закон от 27.05.2003 № 58-ФЗ // Российская газета . – 2003. −№ 103.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R426",
+        "field" : "DOCUMENT_TYPE",
+        "kind" : "WRONG",
+        "expected" : "Нормативный акт",
+        "predicted" : "Нормативный документ",
+        "rawCitation" : "Федеральный закон «О системе государственной службы РФ»: Феде-\nральный закон от 27.05.2003 № 58-ФЗ // Российская газета . – 2003. −№ 103.",
+        "lexicalPresence" : "DERIVED_FIELD"
+      }, {
+        "id" : "R428",
+        "field" : "CONTAINER_TITLE",
+        "kind" : "WRONG",
+        "expected" : "Российская газета – Федеральный выпуск",
+        "predicted" : "Российская газета – Федеральный выпуск. – 2006",
+        "rawCitation" : "Указ Президента Российской Федерации от 31 декабря 2005 г. N 1574\n«О Реестре должностей федеральной государственной гражданской службы» //\nРоссийская газета – Федеральный выпуск. – 2006. – № 3968.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R428",
+        "field" : "DOCUMENT_TYPE",
+        "kind" : "WRONG",
+        "expected" : "Нормативный акт",
+        "predicted" : "Нормативный документ",
+        "rawCitation" : "Указ Президента Российской Федерации от 31 декабря 2005 г. N 1574\n«О Реестре должностей федеральной государственной гражданской службы» //\nРоссийская газета – Федеральный выпуск. – 2006. – № 3968.",
+        "lexicalPresence" : "DERIVED_FIELD"
+      }, {
+        "id" : "R431",
+        "field" : "TITLE",
+        "kind" : "WRONG",
+        "expected" : "Федеральный закон «О муниципальной службе Российской Федерации»: федеральный закон от 02.03.2007 №25-ФЗ",
+        "predicted" : "Федеральный закон «О муниципальной службе Российской Федера- ции»: федеральный закон от 02.03.2007 №25-ФЗ",
+        "rawCitation" : "Федеральный закон «О муниципальной службе Российской Федера-\nции»: федеральный закон от 02.03.2007 №25-ФЗ// Российская газета – Феде-\nральный выпуск. – 2007. − № 4310.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R431",
+        "field" : "CONTAINER_TITLE",
+        "kind" : "WRONG",
+        "expected" : "Российская газета – Федеральный выпуск",
+        "predicted" : "Российская газета – Феде- ральный выпуск. – 2007. − № 4310",
+        "rawCitation" : "Федеральный закон «О муниципальной службе Российской Федера-\nции»: федеральный закон от 02.03.2007 №25-ФЗ// Российская газета – Феде-\nральный выпуск. – 2007. − № 4310.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R431",
+        "field" : "DOCUMENT_TYPE",
+        "kind" : "WRONG",
+        "expected" : "Нормативный акт",
+        "predicted" : "Нормативный документ",
+        "rawCitation" : "Федеральный закон «О муниципальной службе Российской Федера-\nции»: федеральный закон от 02.03.2007 №25-ФЗ// Российская газета – Феде-\nральный выпуск. – 2007. − № 4310.",
+        "lexicalPresence" : "DERIVED_FIELD"
+      }, {
+        "id" : "R432",
+        "field" : "TITLE",
+        "kind" : "WRONG",
+        "expected" : "Федеральный закон «Об общих принципах организации местного самоуправления в Российской Федерации»: федеральный закон от 06.10.2003 № 131-ФЗ",
+        "predicted" : "Федеральный закон «Об общих принципах организации местного са- моуправления в Российской Федерации»: федеральный закон от 06.10.2003 № 131-ФЗ",
+        "rawCitation" : "Федеральный закон «Об общих принципах организации местного са-\nмоуправления в Российской Федерации»: федеральный закон от 06.10.2003 №\n131-ФЗ // Российская газета – Дополнительный выпуск № 3316. – 2003.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R432",
+        "field" : "CONTAINER_TITLE",
+        "kind" : "WRONG",
+        "expected" : "Российская газета – Дополнительный выпуск",
+        "predicted" : "Российская газета – Дополнительный выпуск № 3316. – 2003",
+        "rawCitation" : "Федеральный закон «Об общих принципах организации местного са-\nмоуправления в Российской Федерации»: федеральный закон от 06.10.2003 №\n131-ФЗ // Российская газета – Дополнительный выпуск № 3316. – 2003.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R432",
+        "field" : "DOCUMENT_TYPE",
+        "kind" : "WRONG",
+        "expected" : "Нормативный акт",
+        "predicted" : "Нормативный документ",
+        "rawCitation" : "Федеральный закон «Об общих принципах организации местного са-\nмоуправления в Российской Федерации»: федеральный закон от 06.10.2003 №\n131-ФЗ // Российская газета – Дополнительный выпуск № 3316. – 2003.",
+        "lexicalPresence" : "DERIVED_FIELD"
+      }, {
+        "id" : "R434",
+        "field" : "TITLE",
+        "kind" : "WRONG",
+        "expected" : "Основные направления развития государственного управления в системе государственной службы РФ",
+        "predicted" : "Основные направления развития государственного управления в системе государственной службы РФ, Вестник Саратовской госу- дарственной юридической академии · № 6 (101)",
+        "rawCitation" : "Арутюнова С.Э. Основные направления развития государственного\nуправления в системе государственной службы РФ, Вестник Саратовской госу-\nдарственной юридической академии · № 6 (101), 2014. – С. 102-107.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R434",
+        "field" : "CONTAINER_TITLE",
+        "kind" : "MISSING",
+        "expected" : "Вестник Саратовской государственной юридической академии",
+        "predicted" : null,
+        "rawCitation" : "Арутюнова С.Э. Основные направления развития государственного\nуправления в системе государственной службы РФ, Вестник Саратовской госу-\nдарственной юридической академии · № 6 (101), 2014. – С. 102-107.",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R434",
+        "field" : "DOCUMENT_TYPE",
+        "kind" : "MISSING",
+        "expected" : "Журнальная статья",
+        "predicted" : null,
+        "rawCitation" : "Арутюнова С.Э. Основные направления развития государственного\nуправления в системе государственной службы РФ, Вестник Саратовской госу-\nдарственной юридической академии · № 6 (101), 2014. – С. 102-107.",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R435",
+        "field" : "TITLE",
+        "kind" : "WRONG",
+        "expected" : "Демократия и качество государства. О ротации федеральных государственных гражданских служащих (фрагменты статьи)",
+        "predicted" : "Демократия и качество государства. О ротации федераль- ных государственных гражданских служащих (фрагменты статьи)",
+        "rawCitation" : "Путин, В.В. Демократия и качество государства. О ротации федераль-\nных государственных гражданских служащих (фрагменты статьи) // Государст-\nвенная служба. 2012. № 1, С. 4–9.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R435",
+        "field" : "CONTAINER_TITLE",
+        "kind" : "WRONG",
+        "expected" : "Государственная служба",
+        "predicted" : "Государст- венная служба",
+        "rawCitation" : "Путин, В.В. Демократия и качество государства. О ротации федераль-\nных государственных гражданских служащих (фрагменты статьи) // Государст-\nвенная служба. 2012. № 1, С. 4–9.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R436",
+        "field" : "AUTHORS",
+        "kind" : "WRONG",
+        "expected" : "Алехин А. П. | Кармолицкий А. А. | Козлов Ю. М.",
+        "predicted" : "Алехин А. П.",
+        "rawCitation" : "Алехин, А. П. Административное право РФ: Учебник. А.П. Алехин, А.\nА. Кармолицкий, Ю.М. Козлов – М.: ИКД «Зерцало-М». 2009. – 608 с.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R436",
+        "field" : "TITLE",
+        "kind" : "WRONG",
+        "expected" : "Административное право РФ: Учебник",
+        "predicted" : "Административное право РФ: Учебник. А.П. Алехин, А. А. Кармолицкий, Ю.М. Козлов",
+        "rawCitation" : "Алехин, А. П. Административное право РФ: Учебник. А.П. Алехин, А.\nА. Кармолицкий, Ю.М. Козлов – М.: ИКД «Зерцало-М». 2009. – 608 с.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R438",
+        "field" : "TITLE",
+        "kind" : "WRONG",
+        "expected" : "Социальная защита государственных служащих: теоретические основы построения системы, практика осуществления и проблемы правового регулирования: монография",
+        "predicted" : "Социальная защита государственных служащих: теоре- тические основы построения системы, практика осуществления и проблемы правового регулирования: монография",
+        "rawCitation" : "Матвеев С.П. Социальная защита государственных служащих: теоре-\nтические основы построения системы, практика осуществления и проблемы\nправового регулирования: монография. – Воронеж: Воронежский институт\nМВД России, 2011. – 213 с.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R438",
+        "field" : "PUBLISHER",
+        "kind" : "MISSING",
+        "expected" : "Воронежский институт МВД России",
+        "predicted" : null,
+        "rawCitation" : "Матвеев С.П. Социальная защита государственных служащих: теоре-\nтические основы построения системы, практика осуществления и проблемы\nправового регулирования: монография. – Воронеж: Воронежский институт\nМВД России, 2011. – 213 с.",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R438",
+        "field" : "CITY",
+        "kind" : "MISSING",
+        "expected" : "Воронеж",
+        "predicted" : null,
+        "rawCitation" : "Матвеев С.П. Социальная защита государственных служащих: теоре-\nтические основы построения системы, практика осуществления и проблемы\nправового регулирования: монография. – Воронеж: Воронежский институт\nМВД России, 2011. – 213 с.",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R439",
+        "field" : "DOCUMENT_TYPE",
+        "kind" : "WRONG",
+        "expected" : "Газетная публикация",
+        "predicted" : "Журнальная статья",
+        "rawCitation" : "Послание Президента РФ В.В. Путина Федеральному Собранию РФ\nот 12 декабря 2013 года // Российская газета. 2013. 13 дек.",
+        "lexicalPresence" : "DERIVED_FIELD"
+      }, {
+        "id" : "R440",
+        "field" : "CONTAINER_TITLE",
+        "kind" : "WRONG",
+        "expected" : "Риск и право",
+        "predicted" : "Риск и право. М",
+        "rawCitation" : "Тихомиров Ю.А., Шахрай С.М. Риск – ориентированное публичное\nуправление// Риск и право. М., 2015. – №3 (68). – С. 81–86.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R440",
+        "field" : "CITY",
+        "kind" : "MISSING",
+        "expected" : "М.",
+        "predicted" : null,
+        "rawCitation" : "Тихомиров Ю.А., Шахрай С.М. Риск – ориентированное публичное\nуправление// Риск и право. М., 2015. – №3 (68). – С. 81–86.",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R441",
+        "field" : "TITLE",
+        "kind" : "WRONG",
+        "expected" : "Некоторые аспекты профилактики коррупции в органах государственной власти",
+        "predicted" : "Некоторые аспекты профилактики коррупции в орга- нах государственной власти",
+        "rawCitation" : "Булгакова И.Г. Некоторые аспекты профилактики коррупции в орга-\nнах государственной власти // Журнал российского права. 2012. – № 8. – С. 75–\n80.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R442",
+        "field" : "TITLE",
+        "kind" : "WRONG",
+        "expected" : "О механизме применения мер поощрения к государственным служащим",
+        "predicted" : "О механизме применения мер поощрения к государст- венным служащим",
+        "rawCitation" : "Волкова В.В. О механизме применения мер поощрения к государст-\nвенным служащим// Бизнес в законе. Экономико-юридический журнал. 2012. –\n№6 – С. 62–65.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R461",
+        "field" : "CONTAINER_TITLE",
+        "kind" : "WRONG",
+        "expected" : "Автоматизация в промышленности",
+        "predicted" : "Автоматизация в промышленности. – 2015",
+        "rawCitation" : "Логунов П.Л., Шаманин М.В., Кнеллер Д.В., Сетин С.П., Шундерюк М.М.\nУсовершенствованное управление ТП: от контура регулирования до\nобщезаводской оптимизации // Автоматизация в промышленности. – 2015. –\n№4. – C. 4-14.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R462",
+        "field" : "CONTAINER_TITLE",
+        "kind" : "WRONG",
+        "expected" : "Автоматизация в промышленности",
+        "predicted" : "Автоматизация в промышленности. – 2013",
+        "rawCitation" : "Файрузов Д.Х., Бельков Ю.Н., Кнеллер Д.В., Торгашов А.Ю. Система\nусовершенствованного управления установкой первичной переработки нефти:\nсоздание, внедрение, сопровождение // Автоматизация в промышленности. –\n2013. – №8. – С. 3-10.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R463",
+        "field" : "CONTAINER_TITLE",
+        "kind" : "WRONG",
+        "expected" : "Нефтепереработка и нефтехимия. Научно-технические достижения и передовой опыт",
+        "predicted" : "Нефтепереработка и нефтехимия. Научно-технические достижения и передовой опыт. – 2015",
+        "rawCitation" : "Голованов Ю.В., Храпов Д.В. Система управления качеством //\nНефтепереработка и нефтехимия. Научно-технические достижения и\nпередовой опыт. – 2015. – №8. – C. 10-12.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R465",
+        "field" : "CONTAINER_TITLE",
+        "kind" : "WRONG",
+        "expected" : "Концепции развития и эффективного использования научного потенциала общества",
+        "predicted" : "Концепции развития и эффективного использования научного потенциала общества. – 2021",
+        "rawCitation" : "Веревкин А.П., Тигулева Д.В. Получение формальных моделей с\nиспользованием бутстраповского подхода // Концепции развития и\nэффективного использования научного потенциала общества. – 2021. – С. 44-\n46.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R465",
+        "field" : "DOCUMENT_TYPE",
+        "kind" : "WRONG",
+        "expected" : "Материал сборника",
+        "predicted" : "Журнальная статья",
+        "rawCitation" : "Веревкин А.П., Тигулева Д.В. Получение формальных моделей с\nиспользованием бутстраповского подхода // Концепции развития и\nэффективного использования научного потенциала общества. – 2021. – С. 44-\n46.",
+        "lexicalPresence" : "DERIVED_FIELD"
+      }, {
+        "id" : "R466",
+        "field" : "CONTAINER_TITLE",
+        "kind" : "WRONG",
+        "expected" : "Вестник Пермского национального исследовательского политехнического университета. Химическая технология и биотехнология",
+        "predicted" : "Вестник Пермского национального исследовательского политехнического университета. Химическая технология и биотехнология. – 2017",
+        "rawCitation" : "Шумихин А.Г., Зорин М.П., Немтин А.М., Плехов В.Г. Опыт разработки\nсистемы виртуального анализа показателей качества продуктов установок\nкаталитического риформинга бензиновых фракций и системы их подстройки в\nрежиме реального времени // Вестник Пермского национального\nисследовательского политехнического университета. Химическая технология и\nбиотехнология. – 2017. – № 2. – С. 45-62.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R467",
+        "field" : "CONTAINER_TITLE",
+        "kind" : "WRONG",
+        "expected" : "Автоматизация, телемеханизация и связь в нефтяной промышленности",
+        "predicted" : "Автоматизация, телемеханизация и связь в нефтяной промышленности. – 2020",
+        "rawCitation" : "Гончаров А.А., Богомолов А.С., Чумаков М.Д. Использование метода ансамбля\nпри разработке адаптивного виртуального анализатора // Автоматизация,\nтелемеханизация и связь в нефтяной промышленности. – 2020. – № 7(564). – С.\n34-37.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R468",
+        "field" : "CONTAINER_TITLE",
+        "kind" : "WRONG",
+        "expected" : "Автоматизация в промышленности",
+        "predicted" : "Автоматизация в промышленности. – 2020",
+        "rawCitation" : "Снегирев О.Ю., Торгашов А.Ю. Разработка адаптивных виртуальных\nанализаторов для промышленных ректификационных колонн с применением\nкластеризации // Автоматизация в промышленности. – 2020. – № 8. – С. 44-50\n(Eng. ed.: Snegirev O.Yu., Torgashov A.Yu. Development of Clustering-Based\nAdaptive Soft Sensors for Industrial Distillation Columns // Automation and Remote\nControl. – 2021. – № 82. – P. 1763-1773)",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R468",
+        "field" : "YEAR",
+        "kind" : "WRONG",
+        "expected" : "2020",
+        "predicted" : "1773",
+        "rawCitation" : "Снегирев О.Ю., Торгашов А.Ю. Разработка адаптивных виртуальных\nанализаторов для промышленных ректификационных колонн с применением\nкластеризации // Автоматизация в промышленности. – 2020. – № 8. – С. 44-50\n(Eng. ed.: Snegirev O.Yu., Torgashov A.Yu. Development of Clustering-Based\nAdaptive Soft Sensors for Industrial Distillation Columns // Automation and Remote\nControl. – 2021. – № 82. – P. 1763-1773)",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R469",
+        "field" : "CONTAINER_TITLE",
+        "kind" : "WRONG",
+        "expected" : "Автоматизация в промышленности",
+        "predicted" : "Автоматизация в промышленности. – 2021",
+        "rawCitation" : "Снегирев О.Ю., Торгашов А.Ю. Адаптация структуры и параметров\nнелинейных виртуальных анализаторов на примере промышленного\nреакционно-ректификационного технологического процесса // Автоматизация\nв промышленности. – 2021. – № 3. – С. 3-11 (Eng. ed.: Snegirev O.Yu.,\nTorgashov A.Yu. Adaptation of the Structure and Parameters of Nonlinear Soft\nSensors by the Example of an Industrial Reactive Distillation Process // Automation\nand Remote Control. – 2021. – № 82. – P. 1774-1786)",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R469",
+        "field" : "YEAR",
+        "kind" : "WRONG",
+        "expected" : "2021",
+        "predicted" : "1786",
+        "rawCitation" : "Снегирев О.Ю., Торгашов А.Ю. Адаптация структуры и параметров\nнелинейных виртуальных анализаторов на примере промышленного\nреакционно-ректификационного технологического процесса // Автоматизация\nв промышленности. – 2021. – № 3. – С. 3-11 (Eng. ed.: Snegirev O.Yu.,\nTorgashov A.Yu. Adaptation of the Structure and Parameters of Nonlinear Soft\nSensors by the Example of an Industrial Reactive Distillation Process // Automation\nand Remote Control. – 2021. – № 82. – P. 1774-1786)",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R470",
+        "field" : "CONTAINER_TITLE",
+        "kind" : "WRONG",
+        "expected" : "Математические методы в технике и технологиях – ММТТ",
+        "predicted" : "Математические методы в технике и технологиях – ММТТ. – 2020",
+        "rawCitation" : "Снегирев О.Ю., Торгашов А.Ю. Аппроксимация оптимальных преобразований\nпри построении нелинейных виртуальных анализаторов // Математические\nметоды в технике и технологиях – ММТТ. – 2020. – № 12-1. – С. 17-21.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R471",
+        "field" : "CONTAINER_TITLE",
+        "kind" : "WRONG",
+        "expected" : "Научно-технический вестник Поволжья",
+        "predicted" : "Научно-технический вестник Поволжья. – 2021",
+        "rawCitation" : "Снегирев О.Ю., Козенко И.Ж., Попов В.В. Применение методов кластеризации\nв разработке адаптивных виртуальных анализаторов для установки первичной\nпереработки нефти // Научно-технический вестник Поволжья. – 2021. – № 2. –\nС. 37-41.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R472",
+        "field" : "CONTAINER_TITLE",
+        "kind" : "WRONG",
+        "expected" : "Научно-технический вестник Поволжья",
+        "predicted" : "Научно-технический вестник Поволжья. – 2021",
+        "rawCitation" : "Снегирев О.Ю., Козенко И.Ж., Попов В.В. Разработка адаптивного\nвиртуального анализатора для массообменного технологического процесса //\nНаучно-технический вестник Поволжья. – 2021. – № 2. – С. 33-36.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R473",
+        "field" : "CONTAINER_TITLE",
+        "kind" : "WRONG",
+        "expected" : "Математические методы в технике и технологиях – ММТТ",
+        "predicted" : "Математические методы в технике и технологиях – ММТТ. – 2019",
+        "rawCitation" : "Снегирев О.Ю., Торгашов А.Ю. Разработка адаптивного виртуального\nанализатора показателя качества выходного продукта процесса ректификации\n// Математические методы в технике и технологиях – ММТТ. – 2019. – № 4. –\nС. 49-52.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R474",
+        "field" : "CONTAINER_TITLE",
+        "kind" : "WRONG",
+        "expected" : "Сборник трудов XIII Всероссийского совещания по проблемам управления ВСПУ-2019",
+        "predicted" : "Сборник трудов XIII Всероссийского совещания по проблемам управления ВСПУ-2019. Институт проблем управления им. В.А. Трапезникова РАН. – 2019",
+        "rawCitation" : "Снегирев О.Ю., Торгашов А.Ю. Определение оптимальных параметров\nадаптивного виртуального анализатора для массообменного технологического\nпроцесса // Сборник трудов XIII Всероссийского совещания по проблемам\nуправления ВСПУ-2019. Институт проблем управления им. В.А. Трапезникова\nРАН. – 2019. – С. 2655-2659.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R474",
+        "field" : "PUBLISHER",
+        "kind" : "MISSING",
+        "expected" : "Институт проблем управления им. В.А. Трапезникова РАН",
+        "predicted" : null,
+        "rawCitation" : "Снегирев О.Ю., Торгашов А.Ю. Определение оптимальных параметров\nадаптивного виртуального анализатора для массообменного технологического\nпроцесса // Сборник трудов XIII Всероссийского совещания по проблемам\nуправления ВСПУ-2019. Институт проблем управления им. В.А. Трапезникова\nРАН. – 2019. – С. 2655-2659.",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R475",
+        "field" : "CONTAINER_TITLE",
+        "kind" : "WRONG",
+        "expected" : "Автоматика и телемеханика",
+        "predicted" : "Автоматика и телемеханика. – 2022",
+        "rawCitation" : "Климченко В.В., Снегирев О.Ю., Шевлягина С.А., Торгашов А.Ю. Разработка\nадаптивного виртуального анализатора с использованием прогнозирующего\nфильтра для нестационарного технологического процесса // Автоматика и\nтелемеханика. – 2022. – № 12. – С. 141-155. (Eng. ed.: Klimchenko V.V.,\nSnegirev O.Yu., Shevlyagina, S.A., Torgashov A.Yu. Developing an adaptive soft\nsensor using a predictive filter for a nonstationary process // Automation and Remote\nControl. – 2022. – Vol.83. – № 12. – P. 1984-1994.)",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R475",
+        "field" : "YEAR",
+        "kind" : "WRONG",
+        "expected" : "2022",
+        "predicted" : "1994",
+        "rawCitation" : "Климченко В.В., Снегирев О.Ю., Шевлягина С.А., Торгашов А.Ю. Разработка\nадаптивного виртуального анализатора с использованием прогнозирующего\nфильтра для нестационарного технологического процесса // Автоматика и\nтелемеханика. – 2022. – № 12. – С. 141-155. (Eng. ed.: Klimchenko V.V.,\nSnegirev O.Yu., Shevlyagina, S.A., Torgashov A.Yu. Developing an adaptive soft\nsensor using a predictive filter for a nonstationary process // Automation and Remote\nControl. – 2022. – Vol.83. – № 12. – P. 1984-1994.)",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R475",
+        "field" : "VOLUME",
+        "kind" : "EXTRA",
+        "expected" : null,
+        "predicted" : "83",
+        "rawCitation" : "Климченко В.В., Снегирев О.Ю., Шевлягина С.А., Торгашов А.Ю. Разработка\nадаптивного виртуального анализатора с использованием прогнозирующего\nфильтра для нестационарного технологического процесса // Автоматика и\nтелемеханика. – 2022. – № 12. – С. 141-155. (Eng. ed.: Klimchenko V.V.,\nSnegirev O.Yu., Shevlyagina, S.A., Torgashov A.Yu. Developing an adaptive soft\nsensor using a predictive filter for a nonstationary process // Automation and Remote\nControl. – 2022. – Vol.83. – № 12. – P. 1984-1994.)",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R476",
+        "field" : "CONTAINER_TITLE",
+        "kind" : "WRONG",
+        "expected" : "Математические методы в технологиях и технике – ММТТ",
+        "predicted" : "Математические методы в технологиях и технике – ММТТ. – 2022",
+        "rawCitation" : "Снегирев О.Ю. Разработка адаптивных виртуальных анализаторов для систем\nусовершенствованного управления ректификационными колоннами //\nМатематические методы в технологиях и технике – ММТТ. – 2022. – № 7. – С.\n80-84.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R477",
+        "field" : "CONTAINER_TITLE",
+        "kind" : "WRONG",
+        "expected" : "Математические методы в технологиях и технике – ММТТ",
+        "predicted" : "Математические методы в технологиях и технике – ММТТ. – 2022",
+        "rawCitation" : "Снегирев О.Ю., Климченко В.В., Торгашов А.Ю. Построение адаптивного\nвиртуального анализатора в условиях неравноотстоящих измерений выхода //\nМатематические методы в технологиях и технике – ММТТ. – 2022. – № 2. – С.\n15-18.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R478",
+        "field" : "CONTAINER_TITLE",
+        "kind" : "WRONG",
+        "expected" : "Русский инженер",
+        "predicted" : "Русский инженер. – 2019",
+        "rawCitation" : "Шинкевич А.И., Барсегян Н.В. Пути повышения эффективности организации\nпроизводственных процессов на нефтехимических предприятиях за счёт\nприменения систем автоматизации // Русский инженер. – 2019. – №4 (65). – C.\n48-51.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R479",
+        "field" : "CONTAINER_TITLE",
+        "kind" : "WRONG",
+        "expected" : "Cборник научных трудов VIII Международной научно-практической конференции «Экономическое Развитие в XXI Веке: Тенденции, Вызовы и Перспективы»",
+        "predicted" : "Cборник научных трудов VIII Международной научно-практической конференции «Экономическое Развитие в XXI Веке: Тенденции, Вызовы и Перспективы». – 2020",
+        "rawCitation" : "Константинов А.Е., Лыжина Н.В. СУУТП как инструмент повышения\nэффективности производства // Cборник научных трудов VIII Международной\nнаучно-практической конференции «Экономическое Развитие в XXI Веке:\nТенденции, Вызовы и Перспективы». – 2020. – Т. 1. – C. 95-99.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R480",
+        "field" : "CONTAINER_TITLE",
+        "kind" : "WRONG",
+        "expected" : "Проблемы автоматизации технологических процессов добычи, транспорта и переработки нефти и газа: сборник трудов II Всероссийской научно-практической интернет-конференции",
+        "predicted" : "Проблемы автоматизации технологических процессов добычи, транспорта и переработки нефти и газа: сборник трудов II Всероссийской научно-практической интернет-конференции. – 2014",
+        "rawCitation" : "Веревкин А.П. Системотехника «продвинутого» управления в\nнефтепереработке // Проблемы автоматизации технологических процессов\nдобычи, транспорта и переработки нефти и газа: сборник трудов II\nВсероссийской научно-практической интернет-конференции. – 2014. – С. 5-19.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R481",
+        "field" : "CONTAINER_TITLE",
+        "kind" : "WRONG",
+        "expected" : "Электротехнические и информационные комплексы и системы",
+        "predicted" : "Электротехнические и информационные комплексы и системы. – 2013",
+        "rawCitation" : "Тугашова Л.Г. Виртуальные анализаторы показателей качества процесса\nректификации // Электротехнические и информационные комплексы и\nсистемы. – 2013. – №3. – C. 97-103.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R482",
+        "field" : "CONTAINER_TITLE",
+        "kind" : "WRONG",
+        "expected" : "Известия Тульского государственного университета. Технические науки",
+        "predicted" : "Известия Тульского государственного университета. Технические науки. – 2021",
+        "rawCitation" : "Улазевич В.Ю. Идентификация виртуального анализатора с применением EM-\nалгоритма на обучающих выборках различной частоты // Известия Тульского\nгосударственного университета. Технические науки. – 2021. – № 3. – С. 348-\n353.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R483",
+        "field" : "CONTAINER_TITLE",
+        "kind" : "WRONG",
+        "expected" : "Динамика систем, механизмов и машин",
+        "predicted" : "Динамика систем, механизмов и машин. – 2016. – Vol. 1",
+        "rawCitation" : "Гурьева Е.М., Кольцов А.Г. Применение виртуальных анализаторов для\nопределения качества нефтепродуктов // Динамика систем, механизмов и\nмашин. – 2016. – Vol. 1. – № 1. – С. 296-301.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R484",
+        "field" : "CONTAINER_TITLE",
+        "kind" : "WRONG",
+        "expected" : "Вестник Дальневосточного отделения Российской академии наук",
+        "predicted" : "Вестник Дальневосточного отделения Российской академии наук. – 2018",
+        "rawCitation" : "Торгашов А.Ю., Гончаров А.А., Самотылова С.А. Современные методы\nпостроения систем усовершенствованного управления технологическими\nпроцессами // Вестник Дальневосточного отделения Российской академии\nнаук. – 2018. – № 4 (188). – С. 102-107.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R485",
+        "field" : "CONTAINER_TITLE",
+        "kind" : "WRONG",
+        "expected" : "Известия Санкт-Петербургского государственного технологического института (технического университета)",
+        "predicted" : "Известия Санкт- Петербургского государственного технологического института (технического университета). – 2019",
+        "rawCitation" : "Самотылова С.А., Торгашов А.Ю. Алгоритм построения виртуального\nанализатора показателя качества выходного продукта ректификационной\nколонны в условиях малой обучающей выборки // Известия Санкт-\nПетербургского государственного технологического института (технического\nуниверситета). – 2019. – № 48 (74). – С. 36-41.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R486",
+        "field" : "CONTAINER_TITLE",
+        "kind" : "WRONG",
+        "expected" : "Известия Тульского государственного университета. Технические науки",
+        "predicted" : "Известия Тульского государственного университета. Технические науки. – 2018",
+        "rawCitation" : "Агафонов Е.Д., Медведев А.В., Орловская Н.Ф., Синюта В.Р., Ярещенко Д.И.\nПрогнозная модель процесса каталитической гидродепарафинизации в\nусловиях недостатка априорных сведений // Известия Тульского\nгосударственного университета. Технические науки. – 2018. – № 9. – С. 456-\n468.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R487",
+        "field" : "CONTAINER_TITLE",
+        "kind" : "EXTRA",
+        "expected" : null,
+        "predicted" : "Красноярск, Сиб. гос. аэрокосмич. ун-т – 2015. – 526 с",
+        "rawCitation" : "Медведев А.В. Основы теории адаптивных систем: монография. // Красноярск,\nСиб. гос. аэрокосмич. ун-т – 2015. – 526 с",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R487",
+        "field" : "PAGES",
+        "kind" : "MISSING",
+        "expected" : "526",
+        "predicted" : null,
+        "rawCitation" : "Медведев А.В. Основы теории адаптивных систем: монография. // Красноярск,\nСиб. гос. аэрокосмич. ун-т – 2015. – 526 с",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R487",
+        "field" : "PAGE_MEANING",
+        "kind" : "MISSING",
+        "expected" : "Общий объём",
+        "predicted" : null,
+        "rawCitation" : "Медведев А.В. Основы теории адаптивных систем: монография. // Красноярск,\nСиб. гос. аэрокосмич. ун-т – 2015. – 526 с",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R487",
+        "field" : "PUBLISHER",
+        "kind" : "MISSING",
+        "expected" : "Сиб. гос. аэрокосмич. ун-т",
+        "predicted" : null,
+        "rawCitation" : "Медведев А.В. Основы теории адаптивных систем: монография. // Красноярск,\nСиб. гос. аэрокосмич. ун-т – 2015. – 526 с",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R487",
+        "field" : "CITY",
+        "kind" : "MISSING",
+        "expected" : "Красноярск",
+        "predicted" : null,
+        "rawCitation" : "Медведев А.В. Основы теории адаптивных систем: монография. // Красноярск,\nСиб. гос. аэрокосмич. ун-т – 2015. – 526 с",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R488",
+        "field" : "CONTAINER_TITLE",
+        "kind" : "WRONG",
+        "expected" : "Автоматизация в промышленности",
+        "predicted" : "Автоматизация в промышленности. – 2015",
+        "rawCitation" : "Диго Г.Б., Диго Н.Б., Торгашов А.Ю., Козлов А.В., Самотылова С.А.\nСтруктурно-параметрическая идентификация моделей виртуальных\nанализаторов технологических объектов управления на основе робастной\nрегрессии и информационных критериев // Автоматизация в промышленности.\n– 2015. – №10. – C. 58-62.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R490",
+        "field" : "CONTAINER_TITLE",
+        "kind" : "WRONG",
+        "expected" : "Математическое Моделирование",
+        "predicted" : "Математическое Моделирование. – 2020",
+        "rawCitation" : "Можаровский И.С., Самотылова С.А., Торгашов А.Ю. Предсказательное\nмоделирование массообменного технологического объекта с использованием\nалгоритма чередующихся условных математических ожиданий //\nМатематическое Моделирование. – 2020. – № 3. – C. 127-142.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R492",
+        "field" : "CONTAINER_TITLE",
+        "kind" : "EXTRA",
+        "expected" : null,
+        "predicted" : "М.: Финансы и статистика, Инфра-М. – 2010. – 320 c",
+        "rawCitation" : "Афанасьев В.Н., Юзбашев М.М. Анализ временных рядов и\nпрогнозирование // М.: Финансы и статистика, Инфра-М. – 2010. – 320 c.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R492",
+        "field" : "PAGES",
+        "kind" : "MISSING",
+        "expected" : "320",
+        "predicted" : null,
+        "rawCitation" : "Афанасьев В.Н., Юзбашев М.М. Анализ временных рядов и\nпрогнозирование // М.: Финансы и статистика, Инфра-М. – 2010. – 320 c.",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R492",
+        "field" : "PAGE_MEANING",
+        "kind" : "MISSING",
+        "expected" : "Общий объём",
+        "predicted" : null,
+        "rawCitation" : "Афанасьев В.Н., Юзбашев М.М. Анализ временных рядов и\nпрогнозирование // М.: Финансы и статистика, Инфра-М. – 2010. – 320 c.",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R493",
+        "field" : "CONTAINER_TITLE",
+        "kind" : "WRONG",
+        "expected" : "Вестн. Моск. ун-та, сеp. Физ.-астр",
+        "predicted" : "Вестн. Моск. ун-та, сеp. Физ.-астр. – 2002",
+        "rawCitation" : "Лоскутов А.Ю., Котляров О.Л., Истомин И.А., Журавлев Д.И. Проблемы\nнелинейной динамики. III. Локальные методы прогнозирования временных\nрядов // Вестн. Моск. ун-та, сеp. Физ.-астр. – 2002. – № 6. – C. 3–21.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R494",
+        "field" : "AUTHORS",
+        "kind" : "MISSING",
+        "expected" : "Бокс Дж. | Дженкинс Г. М.",
+        "predicted" : null,
+        "rawCitation" : "Бокс Дж., Дженкинс Г.М. Анализ временных рядов, прогноз и управление /\n// М.: Мир. – 1974. – C. 157-160",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R494",
+        "field" : "TITLE",
+        "kind" : "WRONG",
+        "expected" : "Анализ временных рядов, прогноз и управление",
+        "predicted" : "Бокс Дж., Дженкинс Г.М. Анализ временных рядов, прогноз и управление",
+        "rawCitation" : "Бокс Дж., Дженкинс Г.М. Анализ временных рядов, прогноз и управление /\n// М.: Мир. – 1974. – C. 157-160",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R494",
+        "field" : "CONTAINER_TITLE",
+        "kind" : "EXTRA",
+        "expected" : null,
+        "predicted" : "М.: Мир. – 1974",
+        "rawCitation" : "Бокс Дж., Дженкинс Г.М. Анализ временных рядов, прогноз и управление /\n// М.: Мир. – 1974. – C. 157-160",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R495",
+        "field" : "CONTAINER_TITLE",
+        "kind" : "WRONG",
+        "expected" : "Автоматизация в промышленности",
+        "predicted" : "Автоматизация в промышленности. – 2014. - № 7",
+        "rawCitation" : "Гончаров А.А., Диго Г.Б., Диго Н.Б., Торгашов А.Ю. Идентификация\nпараметров моделей динамических виртуальных анализаторов\nтехнологических объектов управления // Автоматизация в промышленности. –\n2014. - № 7. – С. 31-33.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R496",
+        "field" : "PUBLISHER",
+        "kind" : "WRONG",
+        "expected" : "Верх. Волж. кн. изд.",
+        "predicted" : "Верх. Волж. кн. изд",
+        "rawCitation" : "Музыкин С.Н., Родионова Ю.М. Моделирование динамических систем.\nЯрославль: Верх. Волж. кн. изд. – 1984.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R497",
+        "field" : "CONTAINER_TITLE",
+        "kind" : "WRONG",
+        "expected" : "Фундаментальные и прикладные проблемы техники и технологии",
+        "predicted" : "Фундаментальные и прикладные проблемы техники и технологии. – 2014",
+        "rawCitation" : "Кривоносов В.А., Бабенков В.А. Непрерывно-дискретный наблюдатель\nсостояния химико-технологического процесса // Фундаментальные и\nприкладные проблемы техники и технологии. – 2014. – Т. 136. – С. 128.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R498",
+        "field" : "CONTAINER_TITLE",
+        "kind" : "WRONG",
+        "expected" : "Известия Томского политехнического университета. Инжиниринг георесурсов",
+        "predicted" : "Известия Томского политехнического университета. Инжиниринг георесурсов. – 2011. – Vol. 319",
+        "rawCitation" : "Самборская М.А., Кравцов А.В., Митянина О.Е. Формирование\nматематической модели и исследование множественности стационарных\nсостояний реакционно-ректификационного процесса // Известия Томского\nполитехнического университета. Инжиниринг георесурсов. – 2011. – Vol. 319.\n– № 3. – C. 90-95.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R499",
+        "field" : "CONTAINER_TITLE",
+        "kind" : "EXTRA",
+        "expected" : null,
+        "predicted" : "Томский политехнический университет. − Томск: Изд-во Томского политехнического университета. – 2014",
+        "rawCitation" : "Ушева Н.В., Мойзес О.Е., Митянина О.Е., Кузьменко Е.А. Математическое\nмоделирование химико-технологических процессов: учебное пособие //\nТомский политехнический университет. − Томск: Изд-во Томского\nполитехнического университета. – 2014 – C. 40-42.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R499",
+        "field" : "DOCUMENT_TYPE",
+        "kind" : "WRONG",
+        "expected" : "Книга",
+        "predicted" : "Журнальная статья",
+        "rawCitation" : "Ушева Н.В., Мойзес О.Е., Митянина О.Е., Кузьменко Е.А. Математическое\nмоделирование химико-технологических процессов: учебное пособие //\nТомский политехнический университет. − Томск: Изд-во Томского\nполитехнического университета. – 2014 – C. 40-42.",
+        "lexicalPresence" : "DERIVED_FIELD"
+      }, {
+        "id" : "R500",
+        "field" : "CONTAINER_TITLE",
+        "kind" : "EXTRA",
+        "expected" : null,
+        "predicted" : "М.: Наука – 2002",
+        "rawCitation" : "Поляк Б.Т., Щербаков П.С. Робастная устойчивость и управление // М.:\nНаука – 2002.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R500",
+        "field" : "DOCUMENT_TYPE",
+        "kind" : "WRONG",
+        "expected" : "Книга",
+        "predicted" : "Журнальная статья",
+        "rawCitation" : "Поляк Б.Т., Щербаков П.С. Робастная устойчивость и управление // М.:\nНаука – 2002.",
+        "lexicalPresence" : "DERIVED_FIELD"
+      }, {
+        "id" : "R501",
+        "field" : "AUTHORS",
+        "kind" : "MISSING",
+        "expected" : "Мангушева Т. С.",
+        "predicted" : null,
+        "rawCitation" : "Т.С. Мангушева. Вопросы децентрализации в сфере охраны общест-\nвенного порядка. Вестник Саратовской государственной юридической акаде-\nмии. 2014. – № 6 (101) – С. 96-101.",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R501",
+        "field" : "TITLE",
+        "kind" : "WRONG",
+        "expected" : "Вопросы децентрализации в сфере охраны общественного порядка",
+        "predicted" : "Т.С. Мангушева. Вопросы децентрализации в сфере охраны общест- венного порядка. Вестник Саратовской государственной юридической акаде- мии",
+        "rawCitation" : "Т.С. Мангушева. Вопросы децентрализации в сфере охраны общест-\nвенного порядка. Вестник Саратовской государственной юридической акаде-\nмии. 2014. – № 6 (101) – С. 96-101.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R501",
+        "field" : "CONTAINER_TITLE",
+        "kind" : "MISSING",
+        "expected" : "Вестник Саратовской государственной юридической академии",
+        "predicted" : null,
+        "rawCitation" : "Т.С. Мангушева. Вопросы децентрализации в сфере охраны общест-\nвенного порядка. Вестник Саратовской государственной юридической акаде-\nмии. 2014. – № 6 (101) – С. 96-101.",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R501",
+        "field" : "DOCUMENT_TYPE",
+        "kind" : "MISSING",
+        "expected" : "Журнальная статья",
+        "predicted" : null,
+        "rawCitation" : "Т.С. Мангушева. Вопросы децентрализации в сфере охраны общест-\nвенного порядка. Вестник Саратовской государственной юридической акаде-\nмии. 2014. – № 6 (101) – С. 96-101.",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R502",
+        "field" : "TITLE",
+        "kind" : "WRONG",
+        "expected" : "Приказ Министерства связи и массовых коммуникаций РФ от 24 декабря 2015 года № 584 «Об утверждении временного порядка работы пилотной версии единой информационной системы управления кадровым составом государственной гражданской службы РФ на период ее опытной эксплуатации»",
+        "predicted" : "Приказ Министерства связи и массовых коммуникаций РФ от 24 де- кабря 2015 года № 584 «Об утверждении временного порядка работы пилотной версии единой информационной системы управления кадровым составом госу- дарственной гражданской службы РФ на период ее опытной эксплуатации»",
+        "rawCitation" : "Приказ Министерства связи и массовых коммуникаций РФ от 24 де-\nкабря 2015 года № 584 «Об утверждении временного порядка работы пилотной\nверсии единой информационной системы управления кадровым составом госу-\nдарственной гражданской службы РФ на период ее опытной эксплуатации»//\nСобрание законодательства Российской Федерации. – 2015. – № 26. ст. 3896.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R502",
+        "field" : "CONTAINER_TITLE",
+        "kind" : "WRONG",
+        "expected" : "Собрание законодательства Российской Федерации",
+        "predicted" : "Собрание законодательства Российской Федерации. – 2015",
+        "rawCitation" : "Приказ Министерства связи и массовых коммуникаций РФ от 24 де-\nкабря 2015 года № 584 «Об утверждении временного порядка работы пилотной\nверсии единой информационной системы управления кадровым составом госу-\nдарственной гражданской службы РФ на период ее опытной эксплуатации»//\nСобрание законодательства Российской Федерации. – 2015. – № 26. ст. 3896.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R502",
+        "field" : "PAGES",
+        "kind" : "MISSING",
+        "expected" : "3896",
+        "predicted" : null,
+        "rawCitation" : "Приказ Министерства связи и массовых коммуникаций РФ от 24 де-\nкабря 2015 года № 584 «Об утверждении временного порядка работы пилотной\nверсии единой информационной системы управления кадровым составом госу-\nдарственной гражданской службы РФ на период ее опытной эксплуатации»//\nСобрание законодательства Российской Федерации. – 2015. – № 26. ст. 3896.",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R502",
+        "field" : "PAGE_MEANING",
+        "kind" : "MISSING",
+        "expected" : "Номер статьи нормативного издания",
+        "predicted" : null,
+        "rawCitation" : "Приказ Министерства связи и массовых коммуникаций РФ от 24 де-\nкабря 2015 года № 584 «Об утверждении временного порядка работы пилотной\nверсии единой информационной системы управления кадровым составом госу-\nдарственной гражданской службы РФ на период ее опытной эксплуатации»//\nСобрание законодательства Российской Федерации. – 2015. – № 26. ст. 3896.",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R503",
+        "field" : "AUTHORS",
+        "kind" : "WRONG",
+        "expected" : "Макаров А. А. | Чупров В. М.",
+        "predicted" : "Макаров А. А.",
+        "rawCitation" : "Макаров, А.А. Административно-правовое регулирование противо-\nдействия коррупции в полиции зарубежных стран / А.А. Макаров, В.М. Чупров\n// Административное и муниципальное право. – 2010. – № 3. – С. 79–85.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R503",
+        "field" : "TITLE",
+        "kind" : "WRONG",
+        "expected" : "Административно-правовое регулирование противодействия коррупции в полиции зарубежных стран",
+        "predicted" : "Административно-правовое регулирование противо- действия коррупции в полиции зарубежных стран",
+        "rawCitation" : "Макаров, А.А. Административно-правовое регулирование противо-\nдействия коррупции в полиции зарубежных стран / А.А. Макаров, В.М. Чупров\n// Административное и муниципальное право. – 2010. – № 3. – С. 79–85.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R503",
+        "field" : "CONTAINER_TITLE",
+        "kind" : "WRONG",
+        "expected" : "Административное и муниципальное право",
+        "predicted" : "Административное и муниципальное право. – 2010",
+        "rawCitation" : "Макаров, А.А. Административно-правовое регулирование противо-\nдействия коррупции в полиции зарубежных стран / А.А. Макаров, В.М. Чупров\n// Административное и муниципальное право. – 2010. – № 3. – С. 79–85.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R504",
+        "field" : "CONTAINER_TITLE",
+        "kind" : "WRONG",
+        "expected" : "Экономика, управление и право в современных условиях: межвузовский сборник статей",
+        "predicted" : "Экономика, управление и право в совре- менных условиях: межвузовский сборник статей",
+        "rawCitation" : "Сарксян, Л.Д. Методы и механизмы борьбы с коррупцией на примере\nРФ и Грузии. Сравнительный анализ// Экономика, управление и право в совре-\nменных условиях: межвузовский сборник статей / Под общ. ред. В.Б. Тасеева.\nВыпуск 4 (25). – Самара: Институт анализа экономики города и региона, 2014. –\nС. 94-102.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R504",
+        "field" : "ISSUE",
+        "kind" : "MISSING",
+        "expected" : "4 (25)",
+        "predicted" : null,
+        "rawCitation" : "Сарксян, Л.Д. Методы и механизмы борьбы с коррупцией на примере\nРФ и Грузии. Сравнительный анализ// Экономика, управление и право в совре-\nменных условиях: межвузовский сборник статей / Под общ. ред. В.Б. Тасеева.\nВыпуск 4 (25). – Самара: Институт анализа экономики города и региона, 2014. –\nС. 94-102.",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R505",
+        "field" : "CONTAINER_TITLE",
+        "kind" : "WRONG",
+        "expected" : "Научно-политический журнал «Государственная служба»",
+        "predicted" : "Научно-политический журнал «Государственная служба». – 2011",
+        "rawCitation" : "Япиева Д.Ф. Программа подготовки кадров для государственной\nслужбы. // Научно-политический журнал «Государственная служба». – 2011. –\n№1. – С. 48–49.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R506",
+        "field" : "CONTAINER_TITLE",
+        "kind" : "WRONG",
+        "expected" : "Вестник экспертного совета",
+        "predicted" : "Вестник экспертного совета. – 2016",
+        "rawCitation" : "Правдин, А.А. Зарубежный опыт профессиональной подготовки\nгосударственных и муниципальных служащих// Вестник экспертного совета. –\n2016. – №2 (5). – С. 91–94.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R507",
+        "field" : "CONTAINER_TITLE",
+        "kind" : "WRONG",
+        "expected" : "Теория и практика общественного развития",
+        "predicted" : "Теория и практика общественного развития. – 2015",
+        "rawCitation" : "Журавлев, Д.М. Эффективное электронное правительство в системе\nуправления крупного города// Теория и практика общественного развития. –\n2015. – № 20. – С. 174–176.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R508",
+        "field" : "TITLE",
+        "kind" : "WRONG",
+        "expected" : "Электронное правительство как новая форма публичной коммуникации",
+        "predicted" : "Электронное правительство как новая форма пуб- личной коммуникации",
+        "rawCitation" : "Лявданский, К.Э. Электронное правительство как новая форма пуб-\nличной коммуникации // Научно-технические вдомости Санкт-Петербургского\nгосударственного политехнического университета. Гуманитарные и общест-\nвенные науки. – 2012. – № 3 (155). – С. 21–25.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R508",
+        "field" : "CONTAINER_TITLE",
+        "kind" : "WRONG",
+        "expected" : "Научно-технические вдомости Санкт-Петербургского государственного политехнического университета. Гуманитарные и общественные науки",
+        "predicted" : "Научно-технические вдомости Санкт-Петербургского государственного политехнического университета. Гуманитарные и общест- венные науки. – 2012",
+        "rawCitation" : "Лявданский, К.Э. Электронное правительство как новая форма пуб-\nличной коммуникации // Научно-технические вдомости Санкт-Петербургского\nгосударственного политехнического университета. Гуманитарные и общест-\nвенные науки. – 2012. – № 3 (155). – С. 21–25.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R509",
+        "field" : "TITLE",
+        "kind" : "WRONG",
+        "expected" : "Возможности электронного правительства в Сингапуре",
+        "predicted" : "Возможности электронного правительства в Синга- пуре",
+        "rawCitation" : "Афанасьева, А. С. Возможности электронного правительства в Синга-\nпуре// Теория и практика общественного развития. – 2015. – № 20. – С. 174–176.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R509",
+        "field" : "CONTAINER_TITLE",
+        "kind" : "WRONG",
+        "expected" : "Теория и практика общественного развития",
+        "predicted" : "Теория и практика общественного развития. – 2015",
+        "rawCitation" : "Афанасьева, А. С. Возможности электронного правительства в Синга-\nпуре// Теория и практика общественного развития. – 2015. – № 20. – С. 174–176.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R510",
+        "field" : "CONTAINER_TITLE",
+        "kind" : "WRONG",
+        "expected" : "Вестник Адыгейского государственного университета",
+        "predicted" : "Вестник Адыгейского государственного университета. – 2013",
+        "rawCitation" : "Сединкин, М.А. Возможности применения зарубежного опыта\nформирования электронного правительства в России// Вестник Адыгейского\nгосударственного университета. – 2013. – №3. С. 349–360.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R511",
+        "field" : "CONTAINER_TITLE",
+        "kind" : "EXTRA",
+        "expected" : null,
+        "predicted" : "СибАГС.– Новосибирск: изд-во СИУ РАНХиГС",
+        "rawCitation" : "Новокрещёнов, А. В. Государственная кадровая политика: учеб.\nпособие / А. В. Новокрещёнов// СибАГС.– Новосибирск: изд-во СИУ\nРАНХиГС, 2014. – 226 с.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R512",
+        "field" : "TITLE",
+        "kind" : "WRONG",
+        "expected" : "Трансформация системы подготовки кадров государственного и муниципального управления в условиях административной реформы",
+        "predicted" : "Трансформация системы подготовки кадров государственного и муниципального управления в условиях административной реформы [Текст]",
+        "rawCitation" : "Рой, О. М. Трансформация системы подготовки кадров\nгосударственного и муниципального управления в условиях административной\nреформы [Текст] /О. М. Рой. //Вопросы государственного и муниципального\nуправления. − 2009. − № 1. С. 151–156.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R512",
+        "field" : "CONTAINER_TITLE",
+        "kind" : "WRONG",
+        "expected" : "Вопросы государственного и муниципального управления",
+        "predicted" : "Вопросы государственного и муниципального управления. − 2009. − № 1",
+        "rawCitation" : "Рой, О. М. Трансформация системы подготовки кадров\nгосударственного и муниципального управления в условиях административной\nреформы [Текст] /О. М. Рой. //Вопросы государственного и муниципального\nуправления. − 2009. − № 1. С. 151–156.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R513",
+        "field" : "TITLE",
+        "kind" : "WRONG",
+        "expected" : "Программирование в Delphi: процедурное, объектно-ориентированное, визуальное: Учебное пособие для вузов",
+        "predicted" : "Программирование в Delphi: процедурное, объектно- ориентированное, визуальное: Учебное пособие для вузов",
+        "rawCitation" : "Программирование в Delphi: процедурное, объектно-\nориентированное, визуальное: Учебное пособие для вузов / В.В. Белов, В.И.\nЧистякова. - 2-e изд., стер. - М.: Гор. линия-Телеком. – 2015. – 240 с.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R515",
+        "field" : "CONTAINER_TITLE",
+        "kind" : "WRONG",
+        "expected" : "Информатика и системы управления",
+        "predicted" : "Информатика и системы управления. – 2018",
+        "rawCitation" : "Снегирев О.Ю., Торгашов А.Ю. Наблюдаемость непрерывного\nтехнологического процесса многокомпонентной ректификации // Информатика\nи системы управления. – 2018. – №2(56). – C. 62-72.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R516",
+        "field" : "CONTAINER_TITLE",
+        "kind" : "WRONG",
+        "expected" : "Известия высших учебных заведений. Северо-Кавказский регион. Технические науки",
+        "predicted" : "Известия высших учебных заведений. Северо-Кавказский регион. Технические науки. – 2022",
+        "rawCitation" : "Булыга Ф.С., Курейчик В.М. Кластеризация корпуса текстовых документов\nпри помощи алгоритма k-means // Известия высших учебных заведений.\nСеверо-Кавказский регион. Технические науки. – 2022. – № 3 (215). – P. 33-40.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      } ]
+    }
+  },
+  "scope" : "Extraction only, not GOST formatting correctness. EXTRA fields are candidates for manual review, not automatically proven hallucinations."
+}

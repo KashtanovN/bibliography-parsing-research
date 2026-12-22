@@ -194,7 +194,7 @@ class HybridCitationParserTest {
                 .get("schema")));
     assertEquals("hybrid", parser.name());
     assertEquals("hybrid-rules-llm-v1", config.get("promptVersion"));
-    assertEquals("hybrid-merge-v1", config.get("mergePolicyVersion"));
+    assertEquals("hybrid-merge-v2", config.get("mergePolicyVersion"));
     assertEquals("rules-v1", config.get("rulesVersion"));
     assertEquals("hybrid-trace-v1", config.get("traceVersion"));
     assertEquals("ollama-json-v1", config.get("adapterVersion"));
@@ -240,7 +240,7 @@ class HybridCitationParserTest {
     JsonNode trace = JSON.readTree(parsed.rawResponse());
     assertEquals("hybrid-trace-v1", trace.path("traceVersion").asText());
     assertEquals("hybrid-rules-llm-v1", trace.path("promptVersion").asText());
-    assertEquals("hybrid-merge-v1", trace.path("mergePolicyVersion").asText());
+    assertEquals("hybrid-merge-v2", trace.path("mergePolicyVersion").asText());
     assertEquals("rules-v1", trace.path("rulesVersion").asText());
     assertEquals("MODEL_SUCCESS", trace.path("status").asText());
     assertEquals(JOURNAL, trace.path("rawCitation").asText());

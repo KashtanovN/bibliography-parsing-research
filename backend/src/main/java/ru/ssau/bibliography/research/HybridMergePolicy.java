@@ -12,11 +12,12 @@ import java.util.regex.Pattern;
  * Deterministic rules -> Qwen -> rules merge.
  *
  * <p>The merge sees only the raw citation and two predictions. It never sees dataset metadata,
- * expected fields, formatting context, or the split. The policy is intentionally conservative and
- * is frozen as {@code hybrid-merge-v1}; any tuning is a new DEV cycle, not a post-hoc TEST change.
+ * expected fields, formatting context, or the split. The policy is intentionally conservative.
+ * Version {@code hybrid-merge-v1} is preserved in history; the current policy is
+ * {@code hybrid-merge-v2}.
  */
 final class HybridMergePolicy {
-  static final String VERSION = "hybrid-merge-v1";
+  static final String VERSION = "hybrid-merge-v2";
 
   static final Set<ReferenceField> FORMAL_FIELDS =
       EnumSet.of(
@@ -60,6 +61,8 @@ final class HybridMergePolicy {
       Pattern.compile("(?iu)(\\d+)\\s*(?:с|стр|p)\\.(?:\\s|$)");
   private static final Pattern URL_MARKER =
       Pattern.compile("https?://[^\\s<>]+", Pattern.CASE_INSENSITIVE);
+  private static final Pattern SCHEME_MARKER =
+      Pattern.compile("(?iu)https?\\s*:\\s*//");
   private static final Pattern DOI_MARKER =
       Pattern.compile("10\\.\\d{4,9}/[^\\s<>]+", Pattern.CASE_INSENSITIVE);
   private static final Pattern ISBN_MARKER =
@@ -567,12 +570,7 @@ final class HybridMergePolicy {
   }
 
   private static boolean hasArticleDivider(String source) {
-    int index = source.indexOf("//");
-    while (index >= 0) {
-      if (index == 0 || source.charAt(index - 1) != ':') return true;
-      index = source.indexOf("//", index + 2);
-    }
-    return false;
+    return bibliographicSeparatorIndex(source) >= 0;
   }
 
   private static boolean imprintPresent(String source) {
@@ -733,12 +731,12 @@ final class HybridMergePolicy {
   }
 
   private static String titleContext(String source) {
-    int slash = source.indexOf("//");
+    int slash = bibliographicSeparatorIndex(source);
     return (slash >= 0 ? source.substring(0, slash) : source).strip();
   }
 
   private static String containerContext(String source) {
-    int slash = source.indexOf("//");
+    int slash = bibliographicSeparatorIndex(source);
     if (slash < 0) return "";
     String publication = outputContext(source);
     String[] parts =
@@ -749,11 +747,43 @@ final class HybridMergePolicy {
   }
 
   private static String outputContext(String source) {
-    int slash = source.indexOf("//");
+    int slash = bibliographicSeparatorIndex(source);
     String context = slash >= 0 ? source.substring(slash + 2) : source;
     context = URL_MARKER.matcher(context).replaceAll(" ");
     context = DOI_MARKER.matcher(context).replaceAll(" ");
     return context.replaceAll("\\s+", " ").strip();
+  }
+
+  private static int bibliographicSeparatorIndex(String source) {
+    int cursor = 0;
+    while (cursor < source.length()) {
+      int slash = source.indexOf("//", cursor);
+      if (slash < 0) return -1;
+      if (isSchemeSeparatorAt(source, slash) || isInsideUrl(source, slash)) {
+        cursor = slash + 2;
+        continue;
+      }
+      return slash;
+    }
+    return -1;
+  }
+
+  private static boolean isSchemeSeparatorAt(String source, int slash) {
+    Matcher matcher = SCHEME_MARKER.matcher(source);
+    while (matcher.find()) {
+      if (matcher.end() == slash + 2) return true;
+      if (matcher.start() > slash) break;
+    }
+    return false;
+  }
+
+  private static boolean isInsideUrl(String source, int slash) {
+    Matcher matcher = URL_MARKER.matcher(source);
+    while (matcher.find()) {
+      if (matcher.start() <= slash && slash < matcher.end()) return true;
+      if (matcher.start() > slash) break;
+    }
+    return false;
   }
 
   private static boolean regulatoryNumberScope(String source) {
@@ -761,7 +791,7 @@ final class HybridMergePolicy {
     if (!containsAny(
         lower, "закон", "указ", "постановление", "приказ", "кодекс", "гост", "стандарт", "технические условия"))
       return false;
-    int slash = source.indexOf("//");
+    int slash = bibliographicSeparatorIndex(source);
     if (slash >= 0
         && containsAny(
             source.substring(slash + 2).toLowerCase(Locale.ROOT),

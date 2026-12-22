@@ -534,4 +534,76 @@ class HybridMergePolicyTest {
     assertEquals("MODEL_ADDED_CONFIRMED", decision(added, ReferenceField.PAGES).action());
     assertEquals("Указатель страниц", added.fields().get(ReferenceField.PAGE_MEANING));
   }
+
+  @Test
+  void keepsExtentBeforeUrlWhenSchemeLooksLikeSeparator() {
+    String raw =
+        "Воронов А.А. Введение в динамику сложных управляемых систем. Москва: Наука,"
+            + " 1985. 352 с. URL: https://reallib.org/reader?file=1212928&pg=3";
+    var merge =
+        HybridMergePolicy.merge(
+            raw,
+            fieldMap(ReferenceField.PAGES, "352", ReferenceField.PAGE_MEANING, "Общий объём"),
+            fieldMap(ReferenceField.PAGES, "352", ReferenceField.PAGE_MEANING, "Общий объём"));
+    assertEquals("352", merge.fields().get(ReferenceField.PAGES));
+    assertEquals("Общий объём", merge.fields().get(ReferenceField.PAGE_MEANING));
+    assertEquals("PAGE_MEANING_DERIVED", decision(merge, ReferenceField.PAGE_MEANING).action());
+  }
+
+  @Test
+  void keepsExtentBeforeDoiUrl() {
+    String raw = "Семенова А.А. Вселенная новых видов искусства. М.: Ай Пи Ар Медиа, 2022. 132 с. https://doi.org/10.23682/120283";
+    var merge =
+        HybridMergePolicy.merge(
+            raw,
+            fieldMap(ReferenceField.PAGES, "132", ReferenceField.PAGE_MEANING, "Общий объём"),
+            fieldMap(ReferenceField.PAGES, "132", ReferenceField.PAGE_MEANING, "Общий объём"));
+    assertEquals("Общий объём", merge.fields().get(ReferenceField.PAGE_MEANING));
+    assertEquals("132", merge.fields().get(ReferenceField.PAGES));
+  }
+
+  @Test
+  void ignoresErroneousSpaceAfterSchemeBeforeSlashes() {
+    String raw = "Михлин С.Г. Численная реализация вариационных методов. Москва : Наука, 1966. 432 с. URL: https : //publ.lib.ru/ARCHIVES/MIHLIN";
+    var merge =
+        HybridMergePolicy.merge(
+            raw,
+            fieldMap(ReferenceField.PAGES, "432", ReferenceField.PAGE_MEANING, "Общий объём"),
+            fieldMap(ReferenceField.PAGES, "432", ReferenceField.PAGE_MEANING, "Общий объём"));
+    assertEquals("Общий объём", merge.fields().get(ReferenceField.PAGE_MEANING));
+    assertEquals("432", merge.fields().get(ReferenceField.PAGES));
+  }
+
+  @Test
+  void realDelimiterStillWorksWithAndWithoutSpacesWhenUrlFollows() {
+    String spaced = "Иванов И.И. Доклад // Журнал. 2021. С. 10–20. URL: https://example.org/a";
+    var spacedMerge =
+        HybridMergePolicy.merge(
+            spaced,
+            fieldMap(ReferenceField.PAGES, "10–20", ReferenceField.PAGE_MEANING, "Общий объём"),
+            fieldMap(ReferenceField.PAGES, "10–20", ReferenceField.PAGE_MEANING, "Общий объём"));
+    assertEquals("Указатель страниц", spacedMerge.fields().get(ReferenceField.PAGE_MEANING));
+    assertEquals("10–20", spacedMerge.fields().get(ReferenceField.PAGES));
+
+    String unspaced = "Иванов И.И. Доклад//Журнал. 2021. С. 10–20. URL: https://example.org/a";
+    var unspacedMerge =
+        HybridMergePolicy.merge(
+            unspaced,
+            fieldMap(ReferenceField.PAGES, "10–20", ReferenceField.PAGE_MEANING, "Общий объём"),
+            fieldMap(ReferenceField.PAGES, "10–20", ReferenceField.PAGE_MEANING, "Общий объём"));
+    assertEquals("Указатель страниц", unspacedMerge.fields().get(ReferenceField.PAGE_MEANING));
+    assertEquals("10–20", unspacedMerge.fields().get(ReferenceField.PAGES));
+  }
+
+  @Test
+  void urlWithPathDoubleSlashDoesNotBecomeBibliographicSeparator() {
+    String raw = "Петров П.П. Основы анализа. М.: Наука, 2019. 320 с. URL: https://example.org/a//b";
+    var merge =
+        HybridMergePolicy.merge(
+            raw,
+            fieldMap(ReferenceField.PAGES, "320", ReferenceField.PAGE_MEANING, "Общий объём"),
+            fieldMap(ReferenceField.PAGES, "320", ReferenceField.PAGE_MEANING, "Общий объём"));
+    assertEquals("Общий объём", merge.fields().get(ReferenceField.PAGE_MEANING));
+    assertEquals("320", merge.fields().get(ReferenceField.PAGES));
+  }
 }

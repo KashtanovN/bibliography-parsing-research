@@ -76,7 +76,23 @@ java -jar ../research-runs/dev-hybrid/frozen-protocol/application.jar \
   --output=../research-runs/test-hybrid
 ```
 
-Для hybrid фиксация требует, чтобы DEV-прогон записал `implementation`, `hybridImplementation` и `timeoutSeconds`, и сверяет их с текущим кодом и тайм-аутом до создания протокола. Протокол фиксирует оба отпечатка и проверяет совпадение модели/digest Ollama, `hybrid-rules-llm-v1`, `hybrid-merge-v1`, тайм-аута и данных; TEST с методом hybrid не принимается без `hybridImplementation` в `run.json` и протоколе. Старые протоколы четырёх методов не меняются; исторический прогон от 31.10.2026 остаётся привязанным к прежнему SHA. Техническую проверку на синтетике следует выполнить до полного DEV/TEST.
+Для hybrid фиксация требует, чтобы DEV-прогон записал `implementation`, `hybridImplementation` и `timeoutSeconds`, и сверяет их с текущим кодом и тайм-аутом до создания протокола. Протокол фиксирует оба отпечатка и проверяет совпадение модели/digest Ollama, `hybrid-rules-llm-v1`, `hybrid-merge-v2`, тайм-аута и данных; TEST с методом hybrid не принимается без `hybridImplementation` в `run.json` и протоколе. Старые протоколы четырёх методов не меняются; исторический прогон от 31.10.2026 остаётся привязанным к прежнему SHA. Техническую проверку на синтетике следует выполнить до полного DEV/TEST.
+
+`hybrid-merge-v2` исправляет только выделение библиографического разделителя `//`: маркер схемы `http://`/`https://`, в том числе с ошибочным пробелом после схемы, не считается разделителем и не отрезает `PAGES`/`PAGE_MEANING` перед URL или DOI. Настоящие разделители `//` со пробелами и без сохраняют прежнее поведение; `//` внутри URL также пропускается. История `hybrid-merge-v1` остаётся в сохранённых DEV/TEST и в Git.
+
+### Offline replay сохранённого hybrid
+
+Новая политика оценивается повторно на уже сохранённых trace без запросов к Qwen и без изменения эталона:
+
+```sh
+cd backend
+java -jar target/bibliography-1.0.0.jar \
+  --replay-hybrid=../research-runs/dev-hybrid \
+  --dataset=../Dataset.xlsx \
+  --output=../research-runs/dev-hybrid-replay-v2
+```
+
+Команда читает `run.json`, `summary.json`, `hybrid.jsonl` и, при наличии, `protocol`, сверяет SHA датасета, split, число/состав/порядок ID и исходные строки, требует trace `hybrid-trace-v1`/`MODEL_SUCCESS`, а затем вызывает только текущий `HybridMergePolicy.merge(raw, ruleFields, modelFields)`. Результат записывается в новую папку; существующая выходная папка отклоняется. В `run.json` фиксируются SHA исходников, параметры исходной модели, `hybrid-merge-v1` и текущая `hybrid-merge-v2`; длительность Qwen не подменяет длительность replay.
 
 Прерывание потока при обращении к Ollama не превращается в fallback-ответ: флаг `interrupted` восстанавливается, исключение пробрасывается выше, и запись не помечается `SUCCESS`. Обычная ошибка ввода-вывода или некорректный ответ Ollama по-прежнему сохраняет предварительные правила с явной ошибкой/предупреждением `hybrid-fallback`.
 

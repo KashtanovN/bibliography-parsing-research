@@ -1,0 +1,2 @@
+"method","records","errors","micro_precision","micro_recall","micro_F1","macro_F1","fully_correct_extraction","eligible_records","fully_correct_rate","extra_filled_fields","conflicting_fields"
+"hybrid","90","0","0.983908","0.959641","0.971623","0.973007","67","90","0.744444","0","14"

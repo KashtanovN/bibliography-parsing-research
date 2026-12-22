@@ -1,0 +1,166 @@
+{
+  "v1/dev/run.json": {
+    "source": "research-runs/dev-hybrid/run.json",
+    "sha256": "4735333fc426118a4ff8178c65013534eff068950af6f2d9af01ce4be872941c"
+  },
+  "v1/dev/summary.json": {
+    "source": "research-runs/dev-hybrid/summary.json",
+    "sha256": "e7abbcd300bcea391e8fc6d11f2a9e3803dfc4d56222f23145cf6170fd559bfe"
+  },
+  "v1/dev/evaluation/metrics.json": {
+    "source": "research-runs/dev-hybrid/evaluation/metrics.json",
+    "sha256": "45eaffd523dbba516f44a1d34dcda058ee01a7463ed31321d8192b46fb444103"
+  },
+  "v1/dev/evaluation/field_metrics.csv": {
+    "source": "research-runs/dev-hybrid/evaluation/field_metrics.csv",
+    "sha256": "ccdd38eab8c8aca937dde9ae7ee82f79d4e88279d1e1601b83068df923a2d3ce"
+  },
+  "v1/dev/evaluation/differences.csv": {
+    "source": "research-runs/dev-hybrid/evaluation/differences.csv",
+    "sha256": "29b50fd314a698341b2bdc40eb5d95a75fb2d87304e6d7a0a3220177d0e1beaa"
+  },
+  "v1/dev/evaluation/comparison.csv": {
+    "source": "research-runs/dev-hybrid/evaluation/comparison.csv",
+    "sha256": "c1d7976c9c235a511ba8500ca77b369b9572268e47bb067c9691e67a25d49a59"
+  },
+  "v1/dev/evaluation/report.md": {
+    "source": "research-runs/dev-hybrid/evaluation/report.md",
+    "sha256": "b1cef168579ae40ea5ef000412182ddedca1b6962843a3aaaa1baf998eb61295"
+  },
+  "v1/dev/frozen-protocol/protocol.json": {
+    "source": "research-runs/dev-hybrid/frozen-protocol/protocol.json",
+    "sha256": "c7a8a81c1f9e7e173512fa6ed45cead18eb0067ac71ce6b4cdeff0e80979e554"
+  },
+  "v1/dev/frozen-protocol/protocol.sha256": {
+    "source": "research-runs/dev-hybrid/frozen-protocol/protocol.sha256",
+    "sha256": "66ef3b40130e15f2aed8b5252933ac4ed0fa505e173e9f2244312af81443b2d4"
+  },
+  "v1/dev/frozen-protocol/EVALUATION.md": {
+    "source": "research-runs/dev-hybrid/frozen-protocol/EVALUATION.md",
+    "sha256": "c499f9b397d19a09a4d2800ea2cd98c69fdb8f8a53c26b826e1ebd81f1ebd527"
+  },
+  "v1/dev/frozen-protocol/FORMATTING.md": {
+    "source": "research-runs/dev-hybrid/frozen-protocol/FORMATTING.md",
+    "sha256": "c2c8c7ec4221d713f96163e4fe07a436f5a5f769f17ee4f81e5a22bb20b07f06"
+  },
+  "v1/dev/frozen-protocol/QUALITY_REVIEW.md": {
+    "source": "research-runs/dev-hybrid/frozen-protocol/QUALITY_REVIEW.md",
+    "sha256": "7f6f8ec143ca61c97f99faf84e8cd8b4cfa909d1fac32b9c48eda53e26c19153"
+  },
+  "v1/dev/hybrid.jsonl.gz": {
+    "source": "research-runs/dev-hybrid/hybrid.jsonl",
+    "sha256": "5311e6a1ed5615488f09f3a1e7a9a28a11507fd9abac8a6dc87ec54253cf845e",
+    "uncompressed_sha256": "92d5994e020a5ad520f69885047f0f654477f0b05069e700ac65831991fdd671"
+  },
+  "v1/test/run.json": {
+    "source": "research-runs/test-hybrid/run.json",
+    "sha256": "a21b5c985afb69f819aad6b4fd7f700b84dd0074ff63775f1d2feb2314a60637"
+  },
+  "v1/test/summary.json": {
+    "source": "research-runs/test-hybrid/summary.json",
+    "sha256": "76374f65028e7af14ffc8a4968909dab571cdec4c060ced24e633b14b3020ae9"
+  },
+  "v1/test/evaluation/metrics.json": {
+    "source": "research-runs/test-hybrid/evaluation/metrics.json",
+    "sha256": "28502c7533e14cbdcf0f18593b61266a1e209c2d33bf320ca965a2239613591c"
+  },
+  "v1/test/evaluation/field_metrics.csv": {
+    "source": "research-runs/test-hybrid/evaluation/field_metrics.csv",
+    "sha256": "1984bff19a3d92e4492443c3d502aa45b3dd50c2dfc9456a42fb5baa9b760947"
+  },
+  "v1/test/evaluation/differences.csv": {
+    "source": "research-runs/test-hybrid/evaluation/differences.csv",
+    "sha256": "0ca9007696d5955f2674a7f06c381663d7063a7e665c79f02f514b8e23cc097f"
+  },
+  "v1/test/evaluation/comparison.csv": {
+    "source": "research-runs/test-hybrid/evaluation/comparison.csv",
+    "sha256": "955a159357549b6c067ba41fed5dc6977ced55ee751ec4f6bd5060d10dd990c3"
+  },
+  "v1/test/evaluation/report.md": {
+    "source": "research-runs/test-hybrid/evaluation/report.md",
+    "sha256": "b51cae3c81155e33bd665bbdc9f9221ba9cd86f1fa8ee9a2a037578abcbdf22d"
+  },
+  "v1/test/protocol/protocol.json": {
+    "source": "research-runs/test-hybrid/protocol/protocol.json",
+    "sha256": "c7a8a81c1f9e7e173512fa6ed45cead18eb0067ac71ce6b4cdeff0e80979e554"
+  },
+  "v1/test/protocol/protocol.sha256": {
+    "source": "research-runs/test-hybrid/protocol/protocol.sha256",
+    "sha256": "66ef3b40130e15f2aed8b5252933ac4ed0fa505e173e9f2244312af81443b2d4"
+  },
+  "v1/test/protocol/EVALUATION.md": {
+    "source": "research-runs/test-hybrid/protocol/EVALUATION.md",
+    "sha256": "c499f9b397d19a09a4d2800ea2cd98c69fdb8f8a53c26b826e1ebd81f1ebd527"
+  },
+  "v1/test/protocol/FORMATTING.md": {
+    "source": "research-runs/test-hybrid/protocol/FORMATTING.md",
+    "sha256": "c2c8c7ec4221d713f96163e4fe07a436f5a5f769f17ee4f81e5a22bb20b07f06"
+  },
+  "v1/test/protocol/QUALITY_REVIEW.md": {
+    "source": "research-runs/test-hybrid/protocol/QUALITY_REVIEW.md",
+    "sha256": "7f6f8ec143ca61c97f99faf84e8cd8b4cfa909d1fac32b9c48eda53e26c19153"
+  },
+  "v1/test/hybrid.jsonl.gz": {
+    "source": "research-runs/test-hybrid/hybrid.jsonl",
+    "sha256": "b5b962591edb32699dbe030e458be77a576961f3958a2afa1fe483d506eff96a",
+    "uncompressed_sha256": "d0cc20dfbfdeeb7ee96f8e844a7934244181f283d96124e9443799be03fd1820"
+  },
+  "v2/dev/run.json": {
+    "source": "research-runs/dev-hybrid-replay-v2/run.json",
+    "sha256": "9547e5b13709c4e8373a009acc66008c960f384dcec8a50be253320479976aae"
+  },
+  "v2/dev/summary.json": {
+    "source": "research-runs/dev-hybrid-replay-v2/summary.json",
+    "sha256": "09fc43d8905af4353c3b148a069410c5f1f068611cbd74072c9b0b0ef5ec7e19"
+  },
+  "v2/dev/evaluation/metrics.json": {
+    "source": "research-runs/dev-hybrid-replay-v2/evaluation/metrics.json",
+    "sha256": "79a4ea6a1e6fa017817baaff359b58d774a9d0f104b0fb7046e3a8604b81c1e4"
+  },
+  "v2/dev/evaluation/field_metrics.csv": {
+    "source": "research-runs/dev-hybrid-replay-v2/evaluation/field_metrics.csv",
+    "sha256": "dc39c5d99dd64814b5f6cd38c468f707b9ebdc06cec677c11f48638278c1f207"
+  },
+  "v2/dev/evaluation/differences.csv": {
+    "source": "research-runs/dev-hybrid-replay-v2/evaluation/differences.csv",
+    "sha256": "693cd961364ed84060b5817aab12474f9e31b62636f210c3bf91dfa3395147c7"
+  },
+  "v2/dev/evaluation/summary.csv": {
+    "source": "research-runs/dev-hybrid-replay-v2/evaluation/summary.csv",
+    "sha256": "a15e6610e0b857a99c7c8387e289ed27c83e7cfe74fd9927947424fd444f7807"
+  },
+  "v2/dev/hybrid.jsonl.gz": {
+    "source": "research-runs/dev-hybrid-replay-v2/hybrid.jsonl",
+    "sha256": "d7cc3d4f55f8ca60391f052f8e92fca18113866b55818d05de08c42bb9ef2506",
+    "uncompressed_sha256": "1566d37689b75825e8389712a030abab1360c1a70cdac486c469d08ef7766016"
+  },
+  "v2/test/run.json": {
+    "source": "research-runs/test-hybrid-replay-v2/run.json",
+    "sha256": "e9ac99d4b650831b422524ec12bd1ac721f1a89444152cc13b7ba12900ffe250"
+  },
+  "v2/test/summary.json": {
+    "source": "research-runs/test-hybrid-replay-v2/summary.json",
+    "sha256": "d1a64475c1bdd26d6d865ed1960aa50d2cb636035b54a288117f7cacfb5e4244"
+  },
+  "v2/test/evaluation/metrics.json": {
+    "source": "research-runs/test-hybrid-replay-v2/evaluation/metrics.json",
+    "sha256": "f7f12b9dfdeb52f8a1fcfaaddccd7165617856aaa84d439aa3200eabda1f10f8"
+  },
+  "v2/test/evaluation/field_metrics.csv": {
+    "source": "research-runs/test-hybrid-replay-v2/evaluation/field_metrics.csv",
+    "sha256": "ed872ff19018cdd1ac2a9d50ac5ab0fb2b7a1d2100ab38104b322b2ac5dbcd68"
+  },
+  "v2/test/evaluation/differences.csv": {
+    "source": "research-runs/test-hybrid-replay-v2/evaluation/differences.csv",
+    "sha256": "6afee159740be1d8151276c4284785f73a3702258f9f19c9a0da4641754c009a"
+  },
+  "v2/test/evaluation/summary.csv": {
+    "source": "research-runs/test-hybrid-replay-v2/evaluation/summary.csv",
+    "sha256": "2e3942b429c0aa255a2fbdb138f1b73454d46066e066667686342bdf36020648"
+  },
+  "v2/test/hybrid.jsonl.gz": {
+    "source": "research-runs/test-hybrid-replay-v2/hybrid.jsonl",
+    "sha256": "9876f28bf4b72ec72609ed02d4c95d72b0d65d17db84a7a10c64ec807c646b79",
+    "uncompressed_sha256": "5a05fc886825c378541bd28bde4f048009335b2ec463129dee1aafce3b6decbb"
+  }
+}

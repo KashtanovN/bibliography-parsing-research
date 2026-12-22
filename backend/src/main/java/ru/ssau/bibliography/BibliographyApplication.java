@@ -71,6 +71,15 @@ public class BibliographyApplication {
       }
       return;
     }
+    if (Arrays.stream(args).anyMatch(a -> a.startsWith("--replay-hybrid="))) {
+      try {
+        ru.ssau.bibliography.research.HybridReplayCommand.run(args);
+      } catch (java.io.IOException | IllegalArgumentException e) {
+        System.err.println("Ошибка offline replay: " + e.getMessage());
+        System.exit(2);
+      }
+      return;
+    }
     if (Arrays.stream(args)
         .anyMatch(a -> a.startsWith("--parse-dataset=") || a.startsWith("--parse-text="))) {
       try {

@@ -92,7 +92,7 @@ class HybridCliAndProtocolTest {
     assertEquals(1, protocol.path("methods").size());
     JsonNode hybrid = protocol.path("methods").path("hybrid");
     assertEquals("hybrid-rules-llm-v1", hybrid.path("promptVersion").asText());
-    assertEquals("hybrid-merge-v1", hybrid.path("mergePolicyVersion").asText());
+    assertEquals("hybrid-merge-v2", hybrid.path("mergePolicyVersion").asText());
     assertEquals("hybrid-trace-v1", hybrid.path("traceVersion").asText());
     assertEquals("rules-v1", hybrid.path("rulesVersion").asText());
     assertEquals(MODEL, hybrid.path("model").asText());
@@ -330,7 +330,7 @@ class HybridCliAndProtocolTest {
     assertEquals(1, manifest.path("records").asInt());
     assertEquals(17, manifest.path("methods").path("hybrid").path("schema").path("required").size());
     assertEquals("hybrid-rules-llm-v1", manifest.path("methods").path("hybrid").path("promptVersion").asText());
-    assertEquals("hybrid-merge-v1", manifest.path("methods").path("hybrid").path("mergePolicyVersion").asText());
+    assertEquals("hybrid-merge-v2", manifest.path("methods").path("hybrid").path("mergePolicyVersion").asText());
     assertEquals(0, manifest.path("methods").path("hybrid").path("settings").path("temperature").asInt());
     assertEquals(42, manifest.path("methods").path("hybrid").path("settings").path("seed").asInt());
     assertTrue(manifest.has("hybridImplementation"));

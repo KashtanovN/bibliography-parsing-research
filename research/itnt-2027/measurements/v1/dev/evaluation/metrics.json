@@ -1,0 +1,535 @@
+{
+  "createdAt" : "2026-12-21T21:56:47.454639Z",
+  "datasetSha256" : "0b2f9cb80ef53994e608f61677f7bc1b9d807b7bfcdcd08a97202d8d6f7a168d",
+  "split" : "dev",
+  "records" : 90,
+  "normalizationVersion" : "field-evaluation-v2",
+  "results" : {
+    "hybrid" : {
+      "summary" : {
+        "records" : 90,
+        "success" : 90,
+        "empty" : 0,
+        "errors" : 0,
+        "tp" : 856,
+        "fp" : 14,
+        "fn" : 36,
+        "precision" : 0.9839080459770115,
+        "recall" : 0.9596412556053812,
+        "microF1" : 0.9716231555051078,
+        "macroF1" : 0.9730070066628848,
+        "macroFields" : 16,
+        "fullyCorrect" : 67,
+        "fullyCorrectEligible" : 90,
+        "fullyCorrectExcludedAmbiguous" : 0,
+        "fullyCorrectRate" : 0.7444444444444445,
+        "extraFilledFields" : 0,
+        "conflictingFields" : 14
+      },
+      "fields" : {
+        "AUTHORS" : {
+          "tp" : 84,
+          "fp" : 1,
+          "fn" : 2,
+          "excludedAmbiguous" : 0,
+          "comparedNonEmptyPairs" : 86,
+          "precision" : 0.9882352941176471,
+          "recall" : 0.9767441860465116,
+          "f1" : 0.9824561403508771
+        },
+        "TITLE" : {
+          "tp" : 86,
+          "fp" : 4,
+          "fn" : 4,
+          "excludedAmbiguous" : 0,
+          "comparedNonEmptyPairs" : 90,
+          "precision" : 0.9555555555555556,
+          "recall" : 0.9555555555555556,
+          "f1" : 0.9555555555555556
+        },
+        "CONTAINER_TITLE" : {
+          "tp" : 62,
+          "fp" : 4,
+          "fn" : 4,
+          "excludedAmbiguous" : 0,
+          "comparedNonEmptyPairs" : 66,
+          "precision" : 0.9393939393939394,
+          "recall" : 0.9393939393939394,
+          "f1" : 0.9393939393939394
+        },
+        "YEAR" : {
+          "tp" : 86,
+          "fp" : 0,
+          "fn" : 0,
+          "excludedAmbiguous" : 0,
+          "comparedNonEmptyPairs" : 86,
+          "precision" : 1.0,
+          "recall" : 1.0,
+          "f1" : 1.0
+        },
+        "VOLUME" : {
+          "tp" : 32,
+          "fp" : 0,
+          "fn" : 0,
+          "excludedAmbiguous" : 0,
+          "comparedNonEmptyPairs" : 32,
+          "precision" : 1.0,
+          "recall" : 1.0,
+          "f1" : 1.0
+        },
+        "ISSUE" : {
+          "tp" : 60,
+          "fp" : 1,
+          "fn" : 2,
+          "excludedAmbiguous" : 0,
+          "comparedNonEmptyPairs" : 62,
+          "precision" : 0.9836065573770492,
+          "recall" : 0.967741935483871,
+          "f1" : 0.975609756097561
+        },
+        "PAGES" : {
+          "tp" : 82,
+          "fp" : 0,
+          "fn" : 3,
+          "excludedAmbiguous" : 0,
+          "comparedNonEmptyPairs" : 85,
+          "precision" : 1.0,
+          "recall" : 0.9647058823529412,
+          "f1" : 0.9820359281437125
+        },
+        "PAGE_MEANING" : {
+          "tp" : 77,
+          "fp" : 0,
+          "fn" : 8,
+          "excludedAmbiguous" : 0,
+          "comparedNonEmptyPairs" : 85,
+          "precision" : 1.0,
+          "recall" : 0.9058823529411765,
+          "f1" : 0.9506172839506173
+        },
+        "PUBLISHER" : {
+          "tp" : 20,
+          "fp" : 0,
+          "fn" : 2,
+          "excludedAmbiguous" : 0,
+          "comparedNonEmptyPairs" : 22,
+          "precision" : 1.0,
+          "recall" : 0.9090909090909091,
+          "f1" : 0.9523809523809523
+        },
+        "CITY" : {
+          "tp" : 20,
+          "fp" : 0,
+          "fn" : 5,
+          "excludedAmbiguous" : 0,
+          "comparedNonEmptyPairs" : 25,
+          "precision" : 1.0,
+          "recall" : 0.8,
+          "f1" : 0.8888888888888888
+        },
+        "EDITION" : {
+          "tp" : 0,
+          "fp" : 0,
+          "fn" : 0,
+          "excludedAmbiguous" : 0,
+          "comparedNonEmptyPairs" : 0,
+          "precision" : null,
+          "recall" : null,
+          "f1" : null
+        },
+        "ISBN" : {
+          "tp" : 2,
+          "fp" : 0,
+          "fn" : 0,
+          "excludedAmbiguous" : 0,
+          "comparedNonEmptyPairs" : 2,
+          "precision" : 1.0,
+          "recall" : 1.0,
+          "f1" : 1.0
+        },
+        "URL" : {
+          "tp" : 53,
+          "fp" : 0,
+          "fn" : 0,
+          "excludedAmbiguous" : 0,
+          "comparedNonEmptyPairs" : 53,
+          "precision" : 1.0,
+          "recall" : 1.0,
+          "f1" : 1.0
+        },
+        "ACCESS_DATE" : {
+          "tp" : 6,
+          "fp" : 0,
+          "fn" : 0,
+          "excludedAmbiguous" : 0,
+          "comparedNonEmptyPairs" : 6,
+          "precision" : 1.0,
+          "recall" : 1.0,
+          "f1" : 1.0
+        },
+        "DOI" : {
+          "tp" : 43,
+          "fp" : 0,
+          "fn" : 0,
+          "excludedAmbiguous" : 0,
+          "comparedNonEmptyPairs" : 43,
+          "precision" : 1.0,
+          "recall" : 1.0,
+          "f1" : 1.0
+        },
+        "EDN" : {
+          "tp" : 58,
+          "fp" : 0,
+          "fn" : 1,
+          "excludedAmbiguous" : 0,
+          "comparedNonEmptyPairs" : 59,
+          "precision" : 1.0,
+          "recall" : 0.9830508474576272,
+          "f1" : 0.9914529914529915
+        },
+        "DOCUMENT_TYPE" : {
+          "tp" : 85,
+          "fp" : 4,
+          "fn" : 5,
+          "excludedAmbiguous" : 0,
+          "comparedNonEmptyPairs" : 90,
+          "precision" : 0.9550561797752809,
+          "recall" : 0.9444444444444444,
+          "f1" : 0.9497206703910615
+        }
+      },
+      "bySourceType" : {
+        "Журнальная статья" : {
+          "records" : 78,
+          "success" : 78,
+          "empty" : 0,
+          "errors" : 0,
+          "tp" : 800,
+          "fp" : 8,
+          "fn" : 19,
+          "precision" : 0.9900990099009901,
+          "recall" : 0.9768009768009768,
+          "microF1" : 0.9834050399508297,
+          "macroF1" : 0.9851353770048785,
+          "macroFields" : 16,
+          "fullyCorrect" : 65,
+          "fullyCorrectEligible" : 78,
+          "fullyCorrectExcludedAmbiguous" : 0,
+          "fullyCorrectRate" : 0.8333333333333334,
+          "extraFilledFields" : 0,
+          "conflictingFields" : 8
+        },
+        "ВКР" : {
+          "records" : 12,
+          "success" : 12,
+          "empty" : 0,
+          "errors" : 0,
+          "tp" : 56,
+          "fp" : 6,
+          "fn" : 17,
+          "precision" : 0.9032258064516129,
+          "recall" : 0.7671232876712328,
+          "microF1" : 0.8296296296296296,
+          "macroF1" : 0.7859464207290294,
+          "macroFields" : 11,
+          "fullyCorrect" : 2,
+          "fullyCorrectEligible" : 12,
+          "fullyCorrectExcludedAmbiguous" : 0,
+          "fullyCorrectRate" : 0.16666666666666666,
+          "extraFilledFields" : 0,
+          "conflictingFields" : 6
+        }
+      },
+      "differences" : [ {
+        "id" : "R047",
+        "field" : "ISSUE",
+        "kind" : "WRONG",
+        "expected" : "6-2 (15)",
+        "predicted" : "6-2",
+        "rawCitation" : "Московая И.В., Лазарева Л.П. Анализ эффективности применения ветро-пылезащитных экранов на открытых складах угольных терминалов // Евразийский Союз Ученых. 2015. № 6-2 (15). С. 140–144. EDN: WXFOUZ",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R095",
+        "field" : "PAGE_MEANING",
+        "kind" : "MISSING",
+        "expected" : "Общий объём",
+        "predicted" : null,
+        "rawCitation" : "Вирсански Э. Генетические алгоритмы на Python. Москва : ДМК Пресс, 2020. 286 с. URL: https://e.lanbook.com/book/179496 (дата обращения: 12.09.2024).",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R116",
+        "field" : "CONTAINER_TITLE",
+        "kind" : "WRONG",
+        "expected" : "Труды VIII Межвузовской научной школы молодых специалистов «Концентрированные потоки энергии в космической технике, электронике, экологии и медицине» (19-20 ноября 2007)",
+        "predicted" : "Труды VIII Межвузовской научной школы молодых специалистов «Концентрированные потоки энергии в космической технике, электронике, экологии и медицине» (19-20 ноября 2007). Москва : НИИЯФ МГУ",
+        "rawCitation" : "Акишин А.И. Работоспособность космического оборудования при воздействии собственной внешней атмосферы аппарата // Труды VIII Межвузовской научной школы молодых специалистов «Концентрированные потоки энергии в космической технике, электронике, экологии и медицине» (19-20 ноября 2007). Москва : НИИЯФ МГУ, 2007. С. 15-19. URL: http://nuclphys.sinp.msu.ru/school/s07/s07_03.pdf (дата обращения: 15.06.2023).",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R116",
+        "field" : "DOCUMENT_TYPE",
+        "kind" : "WRONG",
+        "expected" : "Материал сборника",
+        "predicted" : "Журнальная статья",
+        "rawCitation" : "Акишин А.И. Работоспособность космического оборудования при воздействии собственной внешней атмосферы аппарата // Труды VIII Межвузовской научной школы молодых специалистов «Концентрированные потоки энергии в космической технике, электронике, экологии и медицине» (19-20 ноября 2007). Москва : НИИЯФ МГУ, 2007. С. 15-19. URL: http://nuclphys.sinp.msu.ru/school/s07/s07_03.pdf (дата обращения: 15.06.2023).",
+        "lexicalPresence" : "DERIVED_FIELD"
+      }, {
+        "id" : "R137",
+        "field" : "PAGE_MEANING",
+        "kind" : "MISSING",
+        "expected" : "Общий объём",
+        "predicted" : null,
+        "rawCitation" : "Алифанов О.М. Обратные задачи теплообмена. Москва : Машиностроение, 1988. 280 с. URL: https://djvu.online/file/AxCbSvCpvgR0Q (дата обращения: 27.08.2025).",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R163",
+        "field" : "CONTAINER_TITLE",
+        "kind" : "WRONG",
+        "expected" : "Ценностные основы развития российского образования: теория и практика: монография",
+        "predicted" : "Ценностные основы развития российского образования: теория и практика: монография. М.: МАКС Пресс",
+        "rawCitation" : "Калашников П.К., Мартынов В.Г., Подуфалов Н.Д., Савенков А.И. Формирование общей теории и дидактики высшего профессионального образования в условиях цифровой трансформации / под ред. В.П. Борисенкова, М.Л. Левицкого // Ценностные основы развития российского образования: теория и практика: монография. М.: МАКС Пресс, 2023. С. 71-79.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R163",
+        "field" : "DOCUMENT_TYPE",
+        "kind" : "WRONG",
+        "expected" : "Раздел книги",
+        "predicted" : "Журнальная статья",
+        "rawCitation" : "Калашников П.К., Мартынов В.Г., Подуфалов Н.Д., Савенков А.И. Формирование общей теории и дидактики высшего профессионального образования в условиях цифровой трансформации / под ред. В.П. Борисенкова, М.Л. Левицкого // Ценностные основы развития российского образования: теория и практика: монография. М.: МАКС Пресс, 2023. С. 71-79.",
+        "lexicalPresence" : "DERIVED_FIELD"
+      }, {
+        "id" : "R185",
+        "field" : "PAGE_MEANING",
+        "kind" : "MISSING",
+        "expected" : "Общий объём",
+        "predicted" : null,
+        "rawCitation" : "Шугаль Н.Б., Варламова Т.А. Подготовка высококвалифицированных кадров в области искусственного интеллекта. М. : ИСИЭЗ ВШЭ, 2024. 60 с. https://doi.org/10.17323/978-5-7598-3024-5",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R217",
+        "field" : "DOCUMENT_TYPE",
+        "kind" : "WRONG",
+        "expected" : "Раздел книги",
+        "predicted" : "Журнальная статья",
+        "rawCitation" : "Шелер М. Положение человека в Космосе / пер. с нем. А.Ф. Филиппова // Проблема человека в западной философии : Переводы / сост. и послесл. П.С. Гуревича; общ. ред. Ю.Н. Попова. Москва : Прогресс, 1988. С. 31-95.",
+        "lexicalPresence" : "DERIVED_FIELD"
+      }, {
+        "id" : "R219",
+        "field" : "ISSUE",
+        "kind" : "MISSING",
+        "expected" : "2-3",
+        "predicted" : null,
+        "rawCitation" : "Мних Р. Рецепция Кассирера в России в свете некоторых особенностей русской философии // Revue des études slaves. 2003. Vol. 74. N 2-3. P. 563-575. https://doi.org/10.3406/slave.2002.6823",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R261",
+        "field" : "CONTAINER_TITLE",
+        "kind" : "WRONG",
+        "expected" : "Технология разработки психодиагностических методик",
+        "predicted" : "Технология разработки психодиагностических методик. Челябинск : Изд-во ЮУрГУ",
+        "rawCitation" : "Батурин Н.А., Мельникова Н.Н. Временный стандарт требований к психодиагностическим методикам и процедура сертификации методик // Технология разработки психодиагностических методик. Челябинск : Изд-во ЮУрГУ, 2012. С. 126–128. EDN: QYFAMR",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R261",
+        "field" : "PUBLISHER",
+        "kind" : "MISSING",
+        "expected" : "Изд-во ЮУрГУ",
+        "predicted" : null,
+        "rawCitation" : "Батурин Н.А., Мельникова Н.Н. Временный стандарт требований к психодиагностическим методикам и процедура сертификации методик // Технология разработки психодиагностических методик. Челябинск : Изд-во ЮУрГУ, 2012. С. 126–128. EDN: QYFAMR",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R261",
+        "field" : "CITY",
+        "kind" : "MISSING",
+        "expected" : "Челябинск",
+        "predicted" : null,
+        "rawCitation" : "Батурин Н.А., Мельникова Н.Н. Временный стандарт требований к психодиагностическим методикам и процедура сертификации методик // Технология разработки психодиагностических методик. Челябинск : Изд-во ЮУрГУ, 2012. С. 126–128. EDN: QYFAMR",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R261",
+        "field" : "DOCUMENT_TYPE",
+        "kind" : "WRONG",
+        "expected" : "Раздел книги",
+        "predicted" : "Журнальная статья",
+        "rawCitation" : "Батурин Н.А., Мельникова Н.Н. Временный стандарт требований к психодиагностическим методикам и процедура сертификации методик // Технология разработки психодиагностических методик. Челябинск : Изд-во ЮУрГУ, 2012. С. 126–128. EDN: QYFAMR",
+        "lexicalPresence" : "DERIVED_FIELD"
+      }, {
+        "id" : "R288",
+        "field" : "PAGE_MEANING",
+        "kind" : "MISSING",
+        "expected" : "Общий объём",
+        "predicted" : null,
+        "rawCitation" : "Мухаев Р.Т. Государственное и муниципальное управление. М. : ИНФРА-М, 2024. 477 с. https://doi.org/10.12737/2125206 EDN: WYNWSA",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R353",
+        "field" : "PAGE_MEANING",
+        "kind" : "MISSING",
+        "expected" : "Общий объём",
+        "predicted" : null,
+        "rawCitation" : "Галлагер Р. Метод конечных элементов. Основы. Москва : Мир, 1984. 429 с. URL: https://dwg.ru/dnl/3236 (дата обращения: 02.03.2025).",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R354",
+        "field" : "PAGES",
+        "kind" : "MISSING",
+        "expected" : "446",
+        "predicted" : null,
+        "rawCitation" : "Бате К., Вилсон Е. Численные методы анализа и метод конечных элементов. Москва : Стройиздат, 1982. 446 c. URL: https://dwg.ru/dnl/407 (дата обращения: 02.03.2025).",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R354",
+        "field" : "PAGE_MEANING",
+        "kind" : "MISSING",
+        "expected" : "Общий объём",
+        "predicted" : null,
+        "rawCitation" : "Бате К., Вилсон Е. Численные методы анализа и метод конечных элементов. Москва : Стройиздат, 1982. 446 c. URL: https://dwg.ru/dnl/407 (дата обращения: 02.03.2025).",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R355",
+        "field" : "EDN",
+        "kind" : "MISSING",
+        "expected" : "TVXXYV",
+        "predicted" : null,
+        "rawCitation" : "Косицын С.Б., Акулич В.Ю. Численный анализ НДС ортогонально пересекающихся цилиндрических оболочек, взаимодействующих с основанием, с учетом изменения расчетной модели во времени // Строительная механика инженерных конструкций и сооружений. 2024. Т. 20. № 4. С. 303-310. https://doi.org/10.22363/1815-5235-2024-20-4-303-310 EDN TVXXYV",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R444",
+        "field" : "CITY",
+        "kind" : "MISSING",
+        "expected" : "М.",
+        "predicted" : null,
+        "rawCitation" : "Баландин Д., Кочеткова М. Создание и ведение школьного сайта\nс помощью программы \"Конструктор школьных сайтов\". – М: 2001. – 210 с.",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R445",
+        "field" : "CONTAINER_TITLE",
+        "kind" : "WRONG",
+        "expected" : "Педагогика",
+        "predicted" : "Педагогика. – Москва",
+        "rawCitation" : "Бородовский Г.А., Извозчиков В.А. Новые технологии обучения:\nВопросы терминологии// Педагогика. – Москва, 1993. - №5. – с.12-15",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R445",
+        "field" : "CITY",
+        "kind" : "MISSING",
+        "expected" : "Москва",
+        "predicted" : null,
+        "rawCitation" : "Бородовский Г.А., Извозчиков В.А. Новые технологии обучения:\nВопросы терминологии// Педагогика. – Москва, 1993. - №5. – с.12-15",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R446",
+        "field" : "TITLE",
+        "kind" : "WRONG",
+        "expected" : "CMS – системы управления контентом: учебное пособие",
+        "predicted" : "CMS",
+        "rawCitation" : "Гениатулина, Е. В. CMS – системы управления контентом:\nучебное пособие / Е. В. Гениатулина. – Новосибирск: НГТУ, 2015. – 63 с.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R448",
+        "field" : "AUTHORS",
+        "kind" : "WRONG",
+        "expected" : "Довек Ж. | Леви Ж.-Ж.",
+        "predicted" : "Довек Ж.",
+        "rawCitation" : "Довек, Ж. Введение в теорию языков программирования / Ж.\nДовек, Ж.-Ж. Леви. – Москва: ДМК, 2016. – 134 c.",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R448",
+        "field" : "PAGES",
+        "kind" : "MISSING",
+        "expected" : "134",
+        "predicted" : null,
+        "rawCitation" : "Довек, Ж. Введение в теорию языков программирования / Ж.\nДовек, Ж.-Ж. Леви. – Москва: ДМК, 2016. – 134 c.",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R448",
+        "field" : "PAGE_MEANING",
+        "kind" : "MISSING",
+        "expected" : "Общий объём",
+        "predicted" : null,
+        "rawCitation" : "Довек, Ж. Введение в теорию языков программирования / Ж.\nДовек, Ж.-Ж. Леви. – Москва: ДМК, 2016. – 134 c.",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R450",
+        "field" : "AUTHORS",
+        "kind" : "MISSING",
+        "expected" : "Душкин А. В. | [и др.]",
+        "predicted" : null,
+        "rawCitation" : "Информатика и информационные технологии в\nпрофессиональной деятельности: учебник / А. В. Душкин [и др.] ; под ред. В.\nП. Корячко, М. И. Купцова. – Рязань: Академия ФСИН России, 2016. – 354 с.",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R450",
+        "field" : "PUBLISHER",
+        "kind" : "MISSING",
+        "expected" : "Академия ФСИН России",
+        "predicted" : null,
+        "rawCitation" : "Информатика и информационные технологии в\nпрофессиональной деятельности: учебник / А. В. Душкин [и др.] ; под ред. В.\nП. Корячко, М. И. Купцова. – Рязань: Академия ФСИН России, 2016. – 354 с.",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R450",
+        "field" : "CITY",
+        "kind" : "MISSING",
+        "expected" : "Рязань",
+        "predicted" : null,
+        "rawCitation" : "Информатика и информационные технологии в\nпрофессиональной деятельности: учебник / А. В. Душкин [и др.] ; под ред. В.\nП. Корячко, М. И. Купцова. – Рязань: Академия ФСИН России, 2016. – 354 с.",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R451",
+        "field" : "PAGES",
+        "kind" : "MISSING",
+        "expected" : "320",
+        "predicted" : null,
+        "rawCitation" : "Мэтью, Д. HTML5. Разработка веб-приложений / Д. Мэтью. –\nМосква: Рид Групп, 2012 – 320 c.",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R451",
+        "field" : "PAGE_MEANING",
+        "kind" : "MISSING",
+        "expected" : "Общий объём",
+        "predicted" : null,
+        "rawCitation" : "Мэтью, Д. HTML5. Разработка веб-приложений / Д. Мэтью. –\nМосква: Рид Групп, 2012 – 320 c.",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R452",
+        "field" : "CITY",
+        "kind" : "MISSING",
+        "expected" : "М.",
+        "predicted" : null,
+        "rawCitation" : "Рогачева, Г.И. Современные информационные образовательные\nресурсы / Г.И. Рогачева. – М., 2006. – 61 с.",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R452",
+        "field" : "DOCUMENT_TYPE",
+        "kind" : "MISSING",
+        "expected" : "Книга",
+        "predicted" : null,
+        "rawCitation" : "Рогачева, Г.И. Современные информационные образовательные\nресурсы / Г.И. Рогачева. – М., 2006. – 61 с.",
+        "lexicalPresence" : "NO_PREDICTION"
+      }, {
+        "id" : "R456",
+        "field" : "TITLE",
+        "kind" : "WRONG",
+        "expected" : "Wix.com – Конструктор сайтов",
+        "predicted" : "Wix.com",
+        "rawCitation" : "Wix.com – Конструктор сайтов – Режим доступа:\nhttps://ru.wix.com/",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R458",
+        "field" : "TITLE",
+        "kind" : "WRONG",
+        "expected" : "Joomla.ru – система управления сайтом",
+        "predicted" : "Joomla.ru",
+        "rawCitation" : "Joomla.ru – система управления сайтом – Режим доступа:\nhttp://joomla.ru/",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      }, {
+        "id" : "R459",
+        "field" : "TITLE",
+        "kind" : "WRONG",
+        "expected" : "WordPress – Легендарная платформа",
+        "predicted" : "WordPress",
+        "rawCitation" : "WordPress – Легендарная платформа – Режим доступа:\nhttps://ru.wordpress.org/",
+        "lexicalPresence" : "LEXICALLY_PRESENT"
+      } ]
+    }
+  },
+  "scope" : "Extraction only, not GOST formatting correctness. EXTRA fields are candidates for manual review, not automatically proven hallucinations."
+}
