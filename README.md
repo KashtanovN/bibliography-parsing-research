@@ -68,6 +68,8 @@ curl -X POST http://localhost:8080/api/format/ \
 
 ## Разработка и проверки
 
+В [README бэкенда](backend/README.md) описано, как подготовить PostgreSQL, настроить сервер и запустить его отдельно или в Docker Compose.
+
 Для локального запуска нужны JDK 17+, Node.js 24 и PostgreSQL 17. Из каталога `backend/`:
 
 ```sh
