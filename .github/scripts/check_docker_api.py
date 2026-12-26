@@ -123,7 +123,7 @@ def command(*args, env=None, check=True):
     return output if result.returncode == 0 else None
 
 
-def request(port, operation, payload, passwords):
+def read_response(port, operation, payload, passwords, timeout):
     path = f"/api/{operation}/"
     method = "GET" if payload is None else "POST"
     data = None if payload is None else json.dumps(payload, ensure_ascii=False).encode()
@@ -131,7 +131,7 @@ def request(port, operation, payload, passwords):
     if data is not None:
         headers["Content-Type"] = "application/json"
     print(f"+ {method} http://{HOST}:{port}{path} {payload or ''}", flush=True)
-    connection = http.client.HTTPConnection(HOST, port, timeout=35)
+    connection = http.client.HTTPConnection(HOST, port, timeout=timeout)
     try:
         connection.request(method, path, body=data, headers=headers)
         response = connection.getresponse()
@@ -142,12 +142,17 @@ def request(port, operation, payload, passwords):
             if password:
                 safe_body = safe_body.replace(password, "[redacted]")
         print(f"HTTP {response.status} {content_type} {safe_body}", flush=True)
-        require(response.status == 200, f"{operation}: expected HTTP 200")
         require(content_type.split(";")[0].strip().lower() == "application/json",
                 f"{operation}: expected application/json")
-        return json.loads(body)
+        return response.status, json.loads(body)
     finally:
         connection.close()
+
+
+def request(port, operation, payload, passwords):
+    status, body = read_response(port, operation, payload, passwords, timeout=35)
+    require(status == 200, f"{operation}: expected HTTP 200")
+    return body
 
 
 def compare(frontend, jar, live_imports, passwords):
@@ -181,16 +186,24 @@ def wait_for_postgres(db):
     raise TimeoutError("PostgreSQL did not accept TCP connections")
 
 
-def wait_for_java(process, port):
+def wait_for_java(process, port, passwords):
     deadline = time.monotonic() + 90
-    while time.monotonic() < deadline:
+    while (remaining := deadline - time.monotonic()) > 0:
         require(process.poll() is None, f"java -jar exited with {process.returncode}")
         try:
-            with socket.create_connection((HOST, port), timeout=1):
-                return
+            status, body = read_response(port, "health", None, passwords, timeout=min(35, remaining))
         except ConnectionRefusedError:
-            time.sleep(0.5)
-    raise TimeoutError("java -jar did not open its port")
+            pass
+        else:
+            if status == 200:
+                validate("health", None, body)
+                if time.monotonic() >= deadline:
+                    break
+                return
+            require(status == 503 and body == {"status": "not_ready"},
+                    f"java -jar: unexpected health response (HTTP {status})")
+        time.sleep(min(0.5, max(0, deadline - time.monotonic())))
+    raise TimeoutError("java -jar did not become ready within 90 seconds")
 
 
 def check(live_imports):
@@ -234,8 +247,9 @@ def check(live_imports):
             print("+", shlex.join(args), f"on {HOST}:{java_port}", flush=True)
             process = subprocess.Popen(args, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.STDOUT)
             try:
-                wait_for_java(process, java_port)
-                compare(int(port), java_port, live_imports, (password, os.getenv("POSTGRES_PASSWORD")))
+                passwords = (password, os.getenv("POSTGRES_PASSWORD"))
+                wait_for_java(process, java_port, passwords)
+                compare(int(port), java_port, live_imports, passwords)
             finally:
                 process.terminate()
                 try:
